@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "hand-written",
+  "project": "RISC-V INT8 Accelerator Benchmark",
+  "repository": "https://github.com/sajedulislam5840/riscv-int8-benchmark",
+  "current_day": 1,
+  "day_note": "The day number is maintained by the owner in this file. It is not computed from the clock, and no phase changes status because a date passed.",
+  "updated": "2026-12-01",
+  "last_verified_remote": {
+    "commit": "5f8025cbd08e24808d9546609a71c0c2e2e681d0",
+    "verified_on": "2026-12-01",
+    "method": "git clone of main and git ls-remote, then the repository page loaded in a browser"
+  },
+  "headline": "Planning stage. The repository and a website skeleton exist. No dataset has been downloaded, no model trained, no hardware integrated and no experiment run, so this project has no results.",
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Cleanup and documentation",
+      "track": "setup",
+      "days": {
+        "start": 1,
+        "end": 2
+      },
+      "status": "in_progress",
+      "evidence": [
+        "P0.1-A to P0.1-C complete; P0.2-A awaiting owner review."
+      ],
+      "subphases": [
+        {
+          "id": "P0.1-A",
+          "name": "Read-only audit of the previous repository contents",
+          "status": "complete",
+          "evidence": [
+            "Audit report reviewed by the owner; decisions recorded in PROGRESS.md."
+          ]
+        },
+        {
+          "id": "P0.1-B",
+          "name": "Local backup and documentation package",
+          "status": "complete",
+          "evidence": [
+            "Backup verified and kept outside this repository; documentation package version 2 approved by the owner (PROGRESS.md)."
+          ]
+        },
+        {
+          "id": "P0.1-C",
+          "name": "Existing repository cleanup and reset",
+          "status": "complete",
+          "evidence": [
+            "Remote main fetched and inspected on 2026-12-01: one commit, 17 tracked files (six documentation files, ten README SVG assets, one generator script).",
+            "GitHub repository page loaded in a browser on 2026-12-01: README text and all README images display. Mermaid diagrams could not be confirmed from the build sandbox (the Mermaid script host is blocked there)."
+          ]
+        },
+        {
+          "id": "P0.2-A",
+          "name": "Website scaffolding",
+          "status": "awaiting_review",
+          "evidence": [
+            "Scaffold implemented and checked locally; not deployed; waiting for the owner's review (PROGRESS.md)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "Dataset and environment verification",
+      "track": "setup",
+      "days": {
+        "start": 3,
+        "end": 5
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P1-A",
+          "name": "Dataset provenance and licence check",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P1-B",
+          "name": "TPU smoke test and persistence test (early)",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P1-C",
+          "name": "RISC-V toolchain smoke test (early)",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P1-D",
+          "name": "Preprocessing specification",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P1-E",
+          "name": "Data pipeline implementation, check and dataset statistics",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "TPU training and FP32 evaluation",
+      "track": "model",
+      "days": {
+        "start": 6,
+        "end": 10
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P2-A",
+          "name": "Model definition and architecture freeze",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P2-B",
+          "name": "Medium TPU training (mandatory M1)",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P2-C",
+          "name": "Medium FP32 evaluation and export (mandatory M1)",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P2-D",
+          "name": "Extended training: Small, Large and additional seeds (E1, E2)",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P2-E",
+          "name": "Report notes for training",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "INT8 quantization and verification",
+      "track": "model",
+      "days": {
+        "start": 11,
+        "end": 13
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P3-A",
+          "name": "Quantization specification",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P3-B",
+          "name": "Quantization implementation",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P3-C",
+          "name": "Integer reference model",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P3-D",
+          "name": "FP32 versus INT8 evaluation",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P3-E",
+          "name": "Test-vector freeze and browser export",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Generalized scalar inference engine",
+      "track": "hardware",
+      "days": {
+        "start": 14,
+        "end": 17
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P4-A",
+          "name": "Pin the hardware submodule and set up the simulation toolchain",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P4-B",
+          "name": "Firmware generator design",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P4-C",
+          "name": "Scalar kernel and runtime",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P4-D",
+          "name": "Bit-exact verification of scalar firmware",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P4-E",
+          "name": "Scalar baseline measurements and memory fit",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Custom SIMD integration",
+      "track": "hardware",
+      "days": {
+        "start": 18,
+        "end": 20
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P5-A",
+          "name": "SIMD instruction and interface review",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P5-B",
+          "name": "SIMD kernel",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P5-C",
+          "name": "Bit-exact verification of SIMD firmware",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P5-D",
+          "name": "Functional SIMD measurements",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Hardware performance experiments",
+      "track": "hardware",
+      "days": {
+        "start": 21,
+        "end": 24
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P6-A",
+          "name": "Experiment protocol freeze",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P6-B",
+          "name": "Cycle and instruction sweeps",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P6-C",
+          "name": "Memory analysis",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P6-D",
+          "name": "Resource cost and clock-frequency effect",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P6-E",
+          "name": "Analysis",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "name": "Website finalization and deployment",
+      "track": "delivery",
+      "days": {
+        "start": 25,
+        "end": 26
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P7-A",
+          "name": "Data binding and static sections",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P7-B",
+          "name": "Four-lane SIMD MAC playground (section 6)",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P7-C",
+          "name": "Trained-model inference playground (section 8)",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P7-D",
+          "name": "Deployment",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "name": "Technical report",
+      "track": "delivery",
+      "days": {
+        "start": 27,
+        "end": 29
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P8-A",
+          "name": "Outline and figures",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P8-B",
+          "name": "Writing",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P8-C",
+          "name": "Reproducibility audit",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "P9",
+      "name": "Final release",
+      "track": "delivery",
+      "days": {
+        "start": 30,
+        "end": 30
+      },
+      "status": "pending",
+      "evidence": [],
+      "subphases": [
+        {
+          "id": "P9-A",
+          "name": "Final verification",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "id": "P9-B",
+          "name": "Release",
+          "status": "pending",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    "Mermaid rendering on GitHub has not been confirmed from the build environment.",
+    "SOP links to this repository and daily availability for the 30-day plan are unconfirmed.",
+    "TPU quota and runtime for the extended milestones are unknown."
+  ]
+}

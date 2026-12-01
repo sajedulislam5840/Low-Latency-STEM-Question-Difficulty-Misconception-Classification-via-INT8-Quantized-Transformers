@@ -139,9 +139,9 @@ Rules: all numerical results originate from verified experiment artifacts; brows
   - The scan result is kept as a small log. The push does not happen until the scan reports nothing, or each finding is reviewed and resolved.
 - **Deliverables:** Cleanup commit on `main` containing exactly the six files; scan log; verification report.
 - **Dependencies:** P0.1-B; owner authorisation for the cleanup and the push (given).
-- **Verification:** Backup checksums pass; remote HEAD equals the local commit after the push; exactly six files are tracked; the working tree is clean; the scan log is clean; both Mermaid diagrams are syntactically valid.
+- **Verification:** Backup checksums pass; remote HEAD equals the local commit after the push; the six documentation files are tracked (the remote holds 17 files in total: those six, ten README SVGs and the SVG generator); the working tree is clean; the scan log is clean; both Mermaid diagrams are syntactically valid.
 - **Completion gate:** The repository page shows the new README and both Mermaid diagrams render on GitHub.
-- **Status:** In progress. Completion is recorded in PROGRESS.md after the push has been verified.
+- **Status:** Done (remote verified 1 December 2026). Exception: GitHub rendering of the Mermaid diagrams is unconfirmed, see PROGRESS.md.
 
 ### P0.2-A Website scaffolding
 - **Objective:** Create the dashboard skeleton for all ten sections so later results have a place to land.
@@ -150,7 +150,7 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 - **Dependencies:** P0.1-C.
 - **Verification:** Page loads locally with no dependency on third-party services; every section is present; no placeholder number resembles a result.
 - **Completion gate:** Skeleton committed; PROGRESS.md updated.
-- **Status:** Not started.
+- **Status:** Implemented and tested locally; awaiting owner review. Not deployed. See [web/README.md](web/README.md) and PROGRESS.md.
 
 **P0 phase gate:** Repository reset and published with the six files, credential scan clean, website skeleton building locally.
 

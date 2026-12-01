@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/training-results.schema.json",
+  "title": "Training results",
+  "description": "One entry per training run. Floating-point training is reproducible only within documented tolerances (class R3), so each run records its seed and platform.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "runs"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["run_id", "model_id", "seed", "status", "platform", "duration", "epochs", "final", "checkpoint"],
+        "properties": {
+          "run_id": { "$ref": "common.schema.json#/$defs/Id" },
+          "model_id": { "$ref": "common.schema.json#/$defs/ModelId" },
+          "seed": { "type": "integer" },
+          "status": { "enum": ["planned", "running", "completed", "failed", "stopped"] },
+          "platform": {
+            "type": "object",
+            "required": ["accelerator_type", "runtime", "framework"],
+            "properties": {
+              "accelerator_type": { "$ref": "common.schema.json#/$defs/Statement" },
+              "runtime": { "$ref": "common.schema.json#/$defs/Statement" },
+              "framework": { "$ref": "common.schema.json#/$defs/Statement" },
+              "precision": { "$ref": "common.schema.json#/$defs/Statement" }
+            },
+            "additionalProperties": false
+          },
+          "duration": { "$ref": "common.schema.json#/$defs/Quantity" },
+          "epochs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["epoch", "train_loss", "val_loss", "train_accuracy", "val_accuracy"],
+              "properties": {
+                "epoch": { "type": "integer", "minimum": 1 },
+                "train_loss": { "$ref": "common.schema.json#/$defs/Quantity" },
+                "val_loss": { "$ref": "common.schema.json#/$defs/Quantity" },
+                "train_accuracy": { "$ref": "common.schema.json#/$defs/Quantity" },
+                "val_accuracy": { "$ref": "common.schema.json#/$defs/Quantity" },
+                "val_roc_auc": { "$ref": "common.schema.json#/$defs/Quantity" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "final": {
+            "type": "object",
+            "properties": {
+              "val_accuracy": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "val_roc_auc": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "test_accuracy": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "test_roc_auc": { "$ref": "common.schema.json#/$defs/Quantity" }
+            },
+            "additionalProperties": false
+          },
+          "checkpoint": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": { "enum": ["none", "saved", "restore_verified"] },
+              "artifact": { "$ref": "common.schema.json#/$defs/Id" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

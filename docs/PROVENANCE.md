@@ -47,6 +47,8 @@ This project records its own versions when each tool is first used (P1-B, P1-C, 
 |---|---|
 | Repository | https://github.com/sajedulislam5840/riscv-int8-benchmark (this repository) |
 | History | On 1 December 2026 the repository's earlier contents and history were removed by owner decision. The history starts with this project's documentation. |
+| Verified remote state | `main` = `5f8025cbd08e24808d9546609a71c0c2e2e681d0`, one commit, 17 tracked files, checked on 1 December 2026. |
+| Earlier commits | Not ancestors of `main`. Commits that existed before the restart may remain fetchable by SHA on GitHub until it garbage-collects them. One of them was amended earlier to remove automatically added co-author trailers. See PROGRESS.md. |
 | Backup | A private backup of the previous contents exists outside this repository. It is not part of this project and is not published. |
 | Licence | MIT, see `LICENSE`. |
 | Reuse | Nothing from the previous contents is used by this project. |

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/model-architectures.schema.json",
+  "title": "Model architectures",
+  "description": "Layer widths of the MLPs. Only the configuration is stored. Parameter counts, MACs and weight bytes are derived from the widths by the website and by the report scripts, so they cannot disagree with the widths.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "status", "freeze_phase", "models"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["provisional", "frozen"] },
+    "freeze_phase": { "type": "string", "pattern": "^P[0-9]$" },
+    "activation": { "type": "string" },
+    "ram_region_bytes": { "type": "integer", "minimum": 1, "description": "The RAM region in the reference project's linker script. Used only for an arithmetic share, not as a fit verdict." },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "milestone", "layer_widths"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/ModelId" },
+          "name": { "type": "string" },
+          "milestone": { "enum": ["mandatory", "extended"] },
+          "layer_widths": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 1 } },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

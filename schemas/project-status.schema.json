@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/project-status.schema.json",
+  "title": "Project status",
+  "description": "Phase and sub-phase status. Status is recorded by hand from verified evidence. It is never computed from the calendar. A phase or sub-phase may be `complete` only if it lists evidence.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "project", "repository", "current_day", "day_note", "updated", "last_verified_remote", "headline", "phases"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "project": { "type": "string" },
+    "repository": { "type": "string", "format": "uri" },
+    "current_day": { "type": "integer", "minimum": 1, "maximum": 30 },
+    "day_note": { "type": "string", "description": "States that the day number is maintained by the owner and not derived from the clock." },
+    "updated": { "$ref": "common.schema.json#/$defs/Date" },
+    "last_verified_remote": {
+      "type": "object",
+      "required": ["commit", "verified_on", "method"],
+      "properties": {
+        "commit": { "$ref": "common.schema.json#/$defs/Sha1" },
+        "verified_on": { "$ref": "common.schema.json#/$defs/Date" },
+        "method": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "headline": { "type": "string", "description": "One plain sentence on what exists and what does not." },
+    "phases": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "$ref": "#/$defs/Phase" }
+    },
+    "blockers": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Status": { "enum": ["complete", "in_progress", "awaiting_review", "pending"] },
+    "Evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "Subphase": {
+      "type": "object",
+      "required": ["id", "name", "status", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^P[0-9](\\.[0-9])?-[A-Z]$" },
+        "name": { "type": "string" },
+        "status": { "$ref": "#/$defs/Status" },
+        "evidence": { "$ref": "#/$defs/Evidence" }
+      },
+      "allOf": [{ "if": { "properties": { "status": { "const": "complete" } }, "required": ["status"] }, "then": { "properties": { "evidence": { "minItems": 1 } } } }],
+      "additionalProperties": false
+    },
+    "Phase": {
+      "type": "object",
+      "required": ["id", "name", "track", "days", "status", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^P[0-9]$" },
+        "name": { "type": "string" },
+        "track": { "enum": ["setup", "model", "hardware", "delivery"] },
+        "days": {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": { "start": { "type": "integer", "minimum": 1, "maximum": 30 }, "end": { "type": "integer", "minimum": 1, "maximum": 30 } },
+          "additionalProperties": false
+        },
+        "status": { "$ref": "#/$defs/Status" },
+        "evidence": { "$ref": "#/$defs/Evidence" },
+        "subphases": { "type": "array", "items": { "$ref": "#/$defs/Subphase" } }
+      },
+      "allOf": [{ "if": { "properties": { "status": { "const": "complete" } }, "required": ["status"] }, "then": { "properties": { "evidence": { "minItems": 1 } } } }],
+      "additionalProperties": false
+    }
+  }
+}

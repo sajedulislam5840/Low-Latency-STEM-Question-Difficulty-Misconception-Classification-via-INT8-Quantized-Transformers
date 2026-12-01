@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/dataset-statistics.schema.json",
+  "title": "Dataset statistics",
+  "description": "Facts about the dataset after verification (P1-A) and preprocessing (P1/P2). Counts are written by a script that read the data, never typed.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "dataset", "counts"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "dataset": {
+      "type": "object",
+      "required": ["name", "provenance_status", "source_url", "licence", "citation"],
+      "properties": {
+        "name": { "type": "string" },
+        "provenance_status": { "enum": ["pending_verification", "verified"] },
+        "source_url": { "$ref": "common.schema.json#/$defs/Statement" },
+        "licence": { "$ref": "common.schema.json#/$defs/Statement" },
+        "citation": { "$ref": "common.schema.json#/$defs/Statement" },
+        "split_convention": { "$ref": "common.schema.json#/$defs/Statement" }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "samples": { "$ref": "common.schema.json#/$defs/Quantity" },
+        "features": { "$ref": "common.schema.json#/$defs/Quantity" },
+        "classes": { "$ref": "common.schema.json#/$defs/Quantity" },
+        "train_samples": { "$ref": "common.schema.json#/$defs/Quantity" },
+        "validation_samples": { "$ref": "common.schema.json#/$defs/Quantity" },
+        "test_samples": { "$ref": "common.schema.json#/$defs/Quantity" }
+      },
+      "additionalProperties": false
+    },
+    "class_balance": {
+      "type": "object",
+      "properties": {
+        "positive_fraction": { "$ref": "common.schema.json#/$defs/Quantity" },
+        "negative_fraction": { "$ref": "common.schema.json#/$defs/Quantity" }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "name"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "name": { "type": "string" },
+          "mean": { "$ref": "common.schema.json#/$defs/Quantity" },
+          "std": { "$ref": "common.schema.json#/$defs/Quantity" },
+          "min": { "$ref": "common.schema.json#/$defs/Quantity" },
+          "max": { "$ref": "common.schema.json#/$defs/Quantity" },
+          "missing_fraction": { "$ref": "common.schema.json#/$defs/Quantity" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "preprocessing": {
+      "type": "object",
+      "properties": {
+        "description": { "$ref": "common.schema.json#/$defs/Statement" },
+        "artifact": { "$ref": "common.schema.json#/$defs/Id" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

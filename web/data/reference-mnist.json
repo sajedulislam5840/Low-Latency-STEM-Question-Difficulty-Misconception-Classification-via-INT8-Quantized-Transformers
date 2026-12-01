@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "hand-written, quoted from the pinned reference commit; not re-run",
+  "group": "reference",
+  "workload": "MNIST 784-128-10 MLP, 101,632 MACs per inference (riscv-edge-ai, not this project's workload)",
+  "reference_source": {
+    "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+    "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+    "document": "BENCHMARKS.md and README.md"
+  },
+  "entries": [
+    {
+      "id": "cycles-scalar-w0",
+      "metric": "cycles",
+      "subject": "scalar_unrolled",
+      "wait_states": 0,
+      "quantity": {
+        "kind": "reference",
+        "value": 2583289,
+        "unit": "cycles",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "cycles-simd-w0",
+      "metric": "cycles",
+      "subject": "simd_unrolled",
+      "wait_states": 0,
+      "quantity": {
+        "kind": "reference",
+        "value": 577451,
+        "unit": "cycles",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "cycles-scalar-w16",
+      "metric": "cycles",
+      "subject": "scalar_unrolled",
+      "wait_states": 16,
+      "quantity": {
+        "kind": "reference",
+        "value": 12744953,
+        "unit": "cycles",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "README.md"
+        }
+      }
+    },
+    {
+      "id": "cycles-simd-w16",
+      "metric": "cycles",
+      "subject": "simd_unrolled",
+      "wait_states": 16,
+      "quantity": {
+        "kind": "reference",
+        "value": 2981931,
+        "unit": "cycles",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "README.md"
+        }
+      }
+    },
+    {
+      "id": "instructions-scalar",
+      "metric": "instructions",
+      "subject": "scalar_unrolled",
+      "quantity": {
+        "kind": "reference",
+        "value": 435282,
+        "unit": "instructions",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "README.md"
+        }
+      }
+    },
+    {
+      "id": "instructions-simd",
+      "metric": "instructions",
+      "subject": "simd_unrolled",
+      "quantity": {
+        "kind": "reference",
+        "value": 95120,
+        "unit": "instructions",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "README.md"
+        }
+      }
+    },
+    {
+      "id": "cycle-speedup-w0",
+      "metric": "cycle_speedup",
+      "subject": "simd_vs_scalar_unrolled",
+      "wait_states": 0,
+      "quantity": {
+        "kind": "reference",
+        "value": 4.47,
+        "unit": "x",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "cycle-speedup-w16",
+      "metric": "cycle_speedup",
+      "subject": "simd_vs_scalar_unrolled",
+      "wait_states": 16,
+      "quantity": {
+        "kind": "reference",
+        "value": 4.27,
+        "unit": "x",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "instruction-ratio",
+      "metric": "instruction_ratio",
+      "subject": "simd_vs_scalar_unrolled",
+      "quantity": {
+        "kind": "reference",
+        "value": 4.58,
+        "unit": "x",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "lut4-unit-alone",
+      "metric": "lut4",
+      "subject": "unit_alone",
+      "quantity": {
+        "kind": "reference",
+        "value": 419,
+        "unit": "LUT4",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "ff-unit-alone",
+      "metric": "flip_flops",
+      "subject": "unit_alone",
+      "quantity": {
+        "kind": "reference",
+        "value": 34,
+        "unit": "flip-flops",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "dsp-unit-alone",
+      "metric": "dsp_blocks",
+      "subject": "unit_alone",
+      "quantity": {
+        "kind": "reference",
+        "value": 4,
+        "unit": "DSP blocks",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "lut4-core-without-unit",
+      "metric": "lut4",
+      "subject": "core_without_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 1942,
+        "unit": "LUT4",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "ff-core-without-unit",
+      "metric": "flip_flops",
+      "subject": "core_without_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 924,
+        "unit": "flip-flops",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "dsp-core-without-unit",
+      "metric": "dsp_blocks",
+      "subject": "core_without_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 4,
+        "unit": "DSP blocks",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "lut4-core-with-unit",
+      "metric": "lut4",
+      "subject": "core_with_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 2487,
+        "unit": "LUT4",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "ff-core-with-unit",
+      "metric": "flip_flops",
+      "subject": "core_with_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 958,
+        "unit": "flip-flops",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "dsp-core-with-unit",
+      "metric": "dsp_blocks",
+      "subject": "core_with_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 8,
+        "unit": "DSP blocks",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "lut4-integration-increment",
+      "metric": "lut4",
+      "subject": "integration_increment",
+      "quantity": {
+        "kind": "derived",
+        "value": 545,
+        "unit": "LUT4",
+        "formula": "core_with_unit minus core_without_unit, from the two quoted rows (2,487 - 1,942)"
+      }
+    },
+    {
+      "id": "ff-integration-increment",
+      "metric": "flip_flops",
+      "subject": "integration_increment",
+      "quantity": {
+        "kind": "derived",
+        "value": 34,
+        "unit": "flip-flops",
+        "formula": "core_with_unit minus core_without_unit (958 - 924)"
+      }
+    },
+    {
+      "id": "dsp-integration-increment",
+      "metric": "dsp_blocks",
+      "subject": "integration_increment",
+      "quantity": {
+        "kind": "derived",
+        "value": 4,
+        "unit": "DSP blocks",
+        "formula": "core_with_unit minus core_without_unit (8 - 4)"
+      }
+    },
+    {
+      "id": "fmax-core-without-unit",
+      "metric": "fmax",
+      "subject": "core_without_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 84.8,
+        "unit": "MHz",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        },
+        "note": "Best of three placement seeds. The reported range is 82.1 to 84.8 MHz. A place-and-route estimate, not a silicon measurement."
+      }
+    },
+    {
+      "id": "fmax-core-with-unit",
+      "metric": "fmax",
+      "subject": "core_with_unit",
+      "quantity": {
+        "kind": "reference",
+        "value": 72.8,
+        "unit": "MHz",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        },
+        "note": "Best of three placement seeds. The reported range is 69.7 to 72.8 MHz. A place-and-route estimate, not a silicon measurement."
+      }
+    },
+    {
+      "id": "fmax-penalty",
+      "metric": "fmax_penalty",
+      "subject": "core_with_unit_vs_without",
+      "quantity": {
+        "kind": "reference",
+        "value": 14,
+        "unit": "%",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        }
+      }
+    },
+    {
+      "id": "latency-scalar",
+      "metric": "latency",
+      "subject": "scalar_unrolled",
+      "wait_states": 0,
+      "quantity": {
+        "kind": "estimated",
+        "value": 30.5,
+        "unit": "ms",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md",
+          "locator": "timing section"
+        },
+        "basis": "2,583,289 cycles at 84.8 MHz, as computed by the reference project. No memory system is modelled."
+      }
+    },
+    {
+      "id": "latency-simd",
+      "metric": "latency",
+      "subject": "simd_unrolled",
+      "wait_states": 0,
+      "quantity": {
+        "kind": "estimated",
+        "value": 7.9,
+        "unit": "ms",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md",
+          "locator": "timing section"
+        },
+        "basis": "577,451 cycles at 72.8 MHz, as computed by the reference project. No memory system is modelled."
+      }
+    },
+    {
+      "id": "time-speedup",
+      "metric": "estimated_time_speedup",
+      "subject": "simd_vs_scalar_unrolled",
+      "wait_states": 0,
+      "quantity": {
+        "kind": "estimated",
+        "value": 3.8,
+        "unit": "x",
+        "source": {
+          "repository": "https://github.com/sajedulislam5840/riscv-edge-ai",
+          "commit": "da25928bd626115e85e95f6d3b799fc4e7ff1d14",
+          "document": "BENCHMARKS.md"
+        },
+        "basis": "Cycle speed-up multiplied by the clock-frequency ratio (72.8 / 84.8), as computed by the reference project, best seed of three."
+      }
+    }
+  ]
+}

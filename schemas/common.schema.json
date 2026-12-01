@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/common.schema.json",
+  "title": "Shared definitions for all result contracts",
+  "description": "Every number or text value that describes the project carries a `kind` that says where it came from. A value that does not exist is kind `missing` with `value: null` and a `reason`. Zero is never used to mean 'not measured'.",
+  "$defs": {
+    "ValueKind": {
+      "description": "planned: intended, not yet produced. derived: computed from other values by a stated formula (architectural arithmetic). reference: quoted from another source, not re-run here. measured: produced by this project's own experiment and traceable to an artifact. estimated: computed from measured and/or reference values by a stated method, not a direct measurement. missing: does not exist yet.",
+      "enum": ["planned", "derived", "reference", "measured", "estimated", "missing"]
+    },
+    "Sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "Sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "Date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "Id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "Source": {
+      "description": "Where a `reference` value was quoted from. The commit pins the exact revision.",
+      "type": "object",
+      "required": ["repository", "commit", "document"],
+      "properties": {
+        "repository": { "type": "string", "format": "uri" },
+        "commit": { "$ref": "#/$defs/Sha1" },
+        "document": { "type": "string", "minLength": 1 },
+        "locator": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "Quantity": {
+      "description": "A numeric value with provenance. See ValueKind.",
+      "type": "object",
+      "required": ["kind", "value", "unit"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/ValueKind" },
+        "value": { "type": ["number", "null"] },
+        "unit": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/Source" },
+        "artifact": { "$ref": "#/$defs/Id", "description": "Id of the entry in artifact-provenance that produced a measured value." },
+        "formula": { "type": "string", "minLength": 1 },
+        "basis": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "missing" } }, "required": ["kind"] },
+          "then": { "properties": { "value": { "type": "null" } }, "required": ["reason"] },
+          "else": { "properties": { "value": { "type": "number" } } }
+        },
+        { "if": { "properties": { "kind": { "const": "measured" } }, "required": ["kind"] }, "then": { "required": ["artifact"] } },
+        { "if": { "properties": { "kind": { "const": "reference" } }, "required": ["kind"] }, "then": { "required": ["source"] } },
+        { "if": { "properties": { "kind": { "const": "derived" } }, "required": ["kind"] }, "then": { "required": ["formula"] } },
+        { "if": { "properties": { "kind": { "const": "estimated" } }, "required": ["kind"] }, "then": { "required": ["basis"] } }
+      ],
+      "additionalProperties": false
+    },
+    "Statement": {
+      "description": "A text value with provenance, for facts that are not numbers (device name, runtime, licence).",
+      "type": "object",
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/ValueKind" },
+        "value": { "type": ["string", "null"] },
+        "source": { "$ref": "#/$defs/Source" },
+        "artifact": { "$ref": "#/$defs/Id" },
+        "reason": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "missing" } }, "required": ["kind"] },
+          "then": { "properties": { "value": { "type": "null" } }, "required": ["reason"] },
+          "else": { "properties": { "value": { "type": "string" } } }
+        },
+        { "if": { "properties": { "kind": { "const": "measured" } }, "required": ["kind"] }, "then": { "required": ["artifact"] } },
+        { "if": { "properties": { "kind": { "const": "reference" } }, "required": ["kind"] }, "then": { "required": ["source"] } }
+      ],
+      "additionalProperties": false
+    },
+    "ModelId": { "type": "string", "enum": ["small", "medium", "large"] },
+    "Header": {
+      "description": "Fields every results file starts with.",
+      "type": "object",
+      "required": ["schema_version", "generated_by"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "generated_by": {
+          "description": "The command that wrote the file, or the literal 'hand-written' for planning files with no experiment behind them.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

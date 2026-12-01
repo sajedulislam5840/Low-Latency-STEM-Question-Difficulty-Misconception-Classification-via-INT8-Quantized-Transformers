@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "hand-written",
+  "status": "provisional",
+  "freeze_phase": "P2",
+  "activation": "ReLU on hidden layers",
+  "ram_region_bytes": 1048576,
+  "models": [
+    {
+      "id": "small",
+      "name": "Small",
+      "milestone": "extended",
+      "layer_widths": [
+        28,
+        64,
+        64,
+        2
+      ]
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "milestone": "mandatory",
+      "layer_widths": [
+        28,
+        256,
+        256,
+        128,
+        2
+      ]
+    },
+    {
+      "id": "large",
+      "name": "Large",
+      "milestone": "extended",
+      "layer_widths": [
+        28,
+        512,
+        512,
+        512,
+        256,
+        2
+      ]
+    }
+  ]
+}

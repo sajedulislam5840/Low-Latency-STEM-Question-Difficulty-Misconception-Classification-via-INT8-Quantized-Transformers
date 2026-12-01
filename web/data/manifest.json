@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "hand-written",
+  "note": "Lists every data contract the site can read. The loader fetches only entries with available true, so a missing results file never causes a failed request. Switch an entry to available true in the same commit that adds its file.",
+  "datasets": [
+    {
+      "id": "project_status",
+      "title": "Project status",
+      "contract": "project-status",
+      "path": "project-status.json",
+      "available": true,
+      "producer": "owner, by hand"
+    },
+    {
+      "id": "model_architectures",
+      "title": "Model architectures",
+      "contract": "model-architectures",
+      "path": "model-configs.json",
+      "available": true,
+      "producer": "owner, by hand until the P2-A freeze"
+    },
+    {
+      "id": "hardware_reference",
+      "title": "Reference measurements (riscv-edge-ai, MNIST)",
+      "contract": "hardware-benchmarks",
+      "path": "reference-mnist.json",
+      "available": true,
+      "producer": "quoted from the pinned reference commit"
+    },
+    {
+      "id": "dataset_statistics",
+      "title": "Dataset statistics",
+      "contract": "dataset-statistics",
+      "path": "results/dataset-statistics.json",
+      "available": false,
+      "producer": "P1-E"
+    },
+    {
+      "id": "training_results",
+      "title": "Training results",
+      "contract": "training-results",
+      "path": "results/training-results.json",
+      "available": false,
+      "producer": "P2-B to P2-D"
+    },
+    {
+      "id": "quantization_results",
+      "title": "Quantization results",
+      "contract": "quantization-results",
+      "path": "results/quantization-results.json",
+      "available": false,
+      "producer": "P3-D"
+    },
+    {
+      "id": "hardware_benchmarks",
+      "title": "Hardware benchmarks",
+      "contract": "hardware-benchmarks",
+      "path": "results/hardware-benchmarks.json",
+      "available": false,
+      "producer": "P4-E to P6-D"
+    },
+    {
+      "id": "verification_results",
+      "title": "Verification results",
+      "contract": "verification-results",
+      "path": "results/verification-results.json",
+      "available": false,
+      "producer": "P3-C, P4-D, P5-C"
+    },
+    {
+      "id": "artifact_provenance",
+      "title": "Artifact provenance",
+      "contract": "artifact-provenance",
+      "path": "results/artifact-provenance.json",
+      "available": false,
+      "producer": "every phase that writes an artifact"
+    }
+  ]
+}

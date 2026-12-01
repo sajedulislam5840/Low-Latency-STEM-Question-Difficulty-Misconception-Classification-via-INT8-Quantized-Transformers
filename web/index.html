@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="An experimental study of custom RISC-V SIMD instructions for quantized neural network inference. Research dashboard in planning stage: no results yet.">
+  <title>RISC-V INT8 Accelerator Benchmark · research dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1220'/%3E%3Cpath d='M7 16h6l3-7 4 14 3-7h2' fill='none' stroke='%233dd9f0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="RISC-V INT8 Accelerator Benchmark, top of page">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="bm-bg"/><path d="M7 16h6l3-7 4 14 3-7h2" class="bm-line"/></svg>
+      <span class="brand-text"><strong>RISC-V INT8</strong><span>Accelerator Benchmark</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sitenav" hidden>Sections</button>
+  </header>
+
+  <nav class="sidenav" id="sitenav" aria-label="Sections">
+    <ol>
+      <li><a href="#overview"><span class="nav-no">01</span>Project overview</a></li>
+      <li><a href="#dataset"><span class="nav-no">02</span>Dataset explorer</a></li>
+      <li><a href="#training"><span class="nav-no">03</span>TPU training</a></li>
+      <li><a href="#models"><span class="nav-no">04</span>Model architectures</a></li>
+      <li><a href="#quantization"><span class="nav-no">05</span>Quantization lab</a></li>
+      <li><a href="#simd"><span class="nav-no">06</span>SIMD MAC playground</a></li>
+      <li><a href="#benchmarks"><span class="nav-no">07</span>Hardware benchmarks</a></li>
+      <li><a href="#inference"><span class="nav-no">08</span>Inference demo</a></li>
+      <li><a href="#timeline"><span class="nav-no">09</span>Development timeline</a></li>
+      <li><a href="#report"><span class="nav-no">10</span>Technical report</a></li>
+    </ol>
+    <p class="nav-foot"><span class="dot dot-live" aria-hidden="true"></span><span id="nav-status">Planning stage, Day 01 of 30</span></p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div id="top"></div>
+    <noscript><p class="notice notice-warn">JavaScript is off. The text of every section is shown, but the status, timeline, model calculator and reference tables are filled in by script from the data files.</p></noscript>
+    <p class="notice notice-warn" id="data-warning" role="alert" hidden></p>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Computer architecture research · 30-day study</p>
+        <h1 id="hero-title">Accelerating Intelligence at the Instruction Level.</h1>
+        <p class="hero-sub">An experimental study of custom RISC-V SIMD instructions for quantized neural network inference.</p>
+        <p class="hero-status" id="hero-status"><span class="dot dot-live" aria-hidden="true"></span>Planning stage. Day 01 of 30. No experiment results exist yet.</p>
+        <p class="hero-actions"><a class="btn btn-primary" href="#overview">Read the plan</a> <a class="btn" href="#timeline">See actual progress</a></p>
+      </div>
+      <div class="hero-art" aria-hidden="true"></div>
+    </section>
+
+    <section class="honesty" aria-label="How to read this site">
+      <h2 class="visually-hidden">How to read this site</h2>
+      <ul class="legend-row">
+        <li><span class="badge badge-pending">Pending</span> nothing has been produced yet</li>
+        <li><span class="badge badge-planned">Planned</span> intended, not yet produced or verified</li>
+        <li><span class="badge badge-derived">Derived</span> arithmetic from stated inputs</li>
+        <li><span class="badge badge-reference">Reference</span> quoted from another project</li>
+        <li><span class="badge badge-estimated">Estimate</span> computed, not directly measured</li>
+        <li><span class="badge badge-measured">Measured</span> produced by this project's own experiment</li>
+      </ul>
+      <p class="muted">Today no value on this site is of the last kind. A missing result is shown as missing, never as zero.</p>
+    </section>
+
+    <!-- 01 ------------------------------------------------------------ -->
+    <section id="overview" class="panel" aria-labelledby="overview-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">01</span><h2 id="overview-h">Project overview</h2></header>
+      <p class="lead">Does a custom 4-lane INT8 SIMD multiply-accumulate instruction keep paying off as the neural network grows? This study measures it on complete multi-layer perceptron (MLP) inference over a large scientific dataset.</p>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Research motivation</h3>
+          <p>Many embedded and edge processors have no floating-point unit. Integer arithmetic is cheaper for them, and the inner loop of a neural network, the multiply-accumulate (MAC), maps well to integers. A 32-bit register holds four 8-bit values, but a plain RV32IM core multiplies one pair at a time. A SIMD MAC instruction can do four products and their sum in one step.</p>
+        </article>
+        <article class="card">
+          <h3>Why RISC-V</h3>
+          <p>The instruction set is open and reserves opcode space for custom instructions, so one instruction can be added without breaking standard software. That allows a controlled comparison: same core, same firmware generator, same compiler, with and without the instruction.</p>
+          <p class="muted">Openness alone does not make results reproducible. Pinned tool versions and documented procedures do.</p>
+        </article>
+        <article class="card">
+          <h3>The previous accelerator</h3>
+          <p>The hardware is the SIMD MAC from <a href="https://github.com/sajedulislam5840/riscv-edge-ai">riscv-edge-ai</a>, pinned at commit <code>da25928</code> and used unmodified. It was measured on one small MNIST network. One network is a thin basis for a general claim, so this project tests other sizes, another dataset, and memory and clock effects.</p>
+          <p class="muted">Its figures appear only in the labelled reference block of <a href="#benchmarks">section 7</a>.</p>
+        </article>
+      </div>
+
+      <h3 class="sub">End-to-end pipeline</h3>
+      <figure class="figure">
+        <img src="assets/pipeline.svg" width="1200" height="390" alt="Planned pipeline: HIGGS data, a Keras MLP trained on a Colab TPU in floating point, INT8 quantization, an integer reference, scalar and SIMD firmware on a PicoRV32 simulation, then cycle counts, a dashboard and a report. Every stage is planned and none has run.">
+        <figcaption>Planned pipeline. Scalar and SIMD outputs must equal the integer reference exactly. No stage has run yet.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="assets/scalar-vs-simd.svg" width="1000" height="430" alt="Idealised sketch: a scalar core needs four multiply-add steps for four INT8 products, the SIMD MAC needs one. A concept sketch, not a measurement.">
+        <figcaption>Idealised inner loop. A concept sketch, not a measurement.</figcaption>
+      </figure>
+
+      <h3 class="sub">Current development status</h3>
+      <div class="stat-row" id="status-tiles" aria-live="polite">
+        <div class="stat"><span class="stat-label">Day</span><span class="stat-value mono">01 / 30</span></div>
+        <div class="stat"><span class="stat-label">Sub-phases complete</span><span class="stat-value mono">—</span></div>
+        <div class="stat"><span class="stat-label">Awaiting owner review</span><span class="stat-value mono">—</span></div>
+        <div class="stat"><span class="stat-label">Experiment results</span><span class="stat-value mono">none</span></div>
+      </div>
+      <p id="status-headline" class="muted">Planning stage. No dataset downloaded, no model trained, no hardware integrated, no experiment run.</p>
+      <p class="muted">Status comes from <code>data/project-status.json</code>, written by hand from verified evidence. See <a href="#timeline">section 9</a>.</p>
+    </section>
+
+    <!-- 02 ------------------------------------------------------------ -->
+    <section id="dataset" class="panel" aria-labelledby="dataset-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">02</span><h2 id="dataset-h">Dataset explorer</h2></header>
+      <p class="lead">The study plans to use HIGGS, a binary classification dataset of simulated particle-collision events. <strong>The dataset has not been downloaded</strong> and its provenance has not been verified.</p>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Planned dataset facts</h3>
+          <dl class="facts" id="dataset-facts">
+            <div><dt>Name</dt><dd>HIGGS</dd></div>
+            <div><dt>Samples</dt><dd class="mono">about 11,000,000 <span class="badge badge-planned">Planned</span></dd></div>
+            <div><dt>Input features</dt><dd class="mono">28 numerical <span class="badge badge-planned">Planned</span></dd></div>
+            <div><dt>Task</dt><dd>Binary classification <span class="badge badge-planned">Planned</span></dd></div>
+            <div><dt>Source and licence</dt><dd><span class="badge badge-pending">Pending</span> verified in sub-phase P1-A</dd></div>
+            <div><dt>Train / validation / test split</dt><dd><span class="badge badge-pending">Pending</span> fixed in P1-D</dd></div>
+          </dl>
+          <p class="muted">These figures are the plan, not a verification. Counts will be written by a script that reads the data (P1-E).</p>
+        </article>
+        <article class="card">
+          <h3>Why this dataset</h3>
+          <p>A large, real scientific dataset gives the networks a meaningful task and lets model size vary without the data becoming the limit. The study is about the hardware, not about a better classifier: accuracy is reported so the networks are shown to be meaningful, and it is not the goal.</p>
+          <p class="muted">Nothing is downloaded by this site or by the repository. Raw data never goes into Git.</p>
+        </article>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="slot" data-dataset="dataset_statistics">
+          <header><h3>Feature distributions</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Feature value" data-y="Count" role="img" aria-label="Empty chart reserved for feature distributions. No data yet.">No data yet</div>
+          <p class="slot-meta">Reserved. Source <code>results/dataset-statistics.json</code>, produced in P1-E.</p>
+          <p class="slot-state" data-state-for="dataset_statistics" aria-live="polite"></p>
+        </article>
+        <article class="slot" data-dataset="dataset_statistics">
+          <header><h3>Class balance</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Class" data-y="Fraction" role="img" aria-label="Empty chart reserved for class balance. No data yet.">No data yet</div>
+          <p class="slot-meta">Reserved. Same source file, produced in P1-E.</p>
+          <p class="slot-state" data-state-for="dataset_statistics" aria-live="polite"></p>
+        </article>
+        <article class="slot" data-dataset="dataset_statistics">
+          <header><h3>Preprocessing results</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Preprocessing results table, empty">
+            <table class="table-empty">
+              <thead><tr><th scope="col">Step</th><th scope="col">Rows in</th><th scope="col">Rows out</th></tr></thead>
+              <tbody><tr><td colspan="3">No preprocessing has been run.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="slot-meta">Reserved. Specified in P1-D, run in P1-E.</p>
+          <p class="slot-state" data-state-for="dataset_statistics" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 ------------------------------------------------------------ -->
+    <section id="training" class="panel" aria-labelledby="training-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">03</span><h2 id="training-h">TPU training dashboard</h2></header>
+      <p class="lead">Training happens in floating point on a Google Colab TPU. The TPU is used for training only. Inference on the RISC-V core is integer-only and does not use it. <strong>No model has been trained</strong>, so every value below is pending.</p>
+
+      <div class="grid grid-2">
+        <article class="slot" data-dataset="training_results">
+          <header><h3>Training and validation loss</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="line" data-x="Epoch" data-y="Loss" role="img" aria-label="Empty chart reserved for training and validation loss against epoch. No data yet.">No data yet</div>
+          <p class="slot-meta">Will show measured values per epoch. Source <code>results/training-results.json</code>, produced in P2-B.</p>
+          <p class="slot-state" data-state-for="training_results" aria-live="polite"></p>
+        </article>
+        <article class="slot" data-dataset="training_results">
+          <header><h3>Training and validation accuracy</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="line" data-x="Epoch" data-y="Accuracy" role="img" aria-label="Empty chart reserved for training and validation accuracy against epoch. No data yet.">No data yet</div>
+          <p class="slot-meta">Will show measured values per epoch. Same source file.</p>
+          <p class="slot-state" data-state-for="training_results" aria-live="polite"></p>
+        </article>
+        <article class="slot" data-dataset="training_results">
+          <header><h3>ROC-AUC</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="line" data-x="Epoch" data-y="ROC-AUC" role="img" aria-label="Empty chart reserved for validation ROC-AUC against epoch. No data yet.">No data yet</div>
+          <p class="slot-meta">Validation and test ROC-AUC per model. Produced in P2-C.</p>
+          <p class="slot-state" data-state-for="training_results" aria-live="polite"></p>
+        </article>
+        <article class="slot" data-dataset="training_results">
+          <header><h3>Epoch history</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Epoch history table, empty">
+            <table class="table-empty">
+              <thead><tr><th scope="col">Epoch</th><th scope="col">Train loss</th><th scope="col">Val loss</th><th scope="col">Train acc.</th><th scope="col">Val acc.</th></tr></thead>
+              <tbody><tr><td colspan="5">No epochs recorded.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="slot-meta">One row per epoch, per run and seed.</p>
+          <p class="slot-state" data-state-for="training_results" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <div class="stat-row stat-row-pending">
+        <div class="stat"><span class="stat-label">Training duration</span><span class="stat-value mono">—</span><span class="badge badge-pending">Pending</span></div>
+        <div class="stat"><span class="stat-label">Runtime</span><span class="stat-value mono">—</span><span class="badge badge-pending">Pending</span></div>
+        <div class="stat"><span class="stat-label">Accelerator type</span><span class="stat-value mono">—</span><span class="badge badge-pending">Pending</span></div>
+        <div class="stat"><span class="stat-label">Checkpoint status</span><span class="stat-value mono">none</span><span class="badge badge-pending">Pending</span></div>
+      </div>
+      <p class="muted">Plan: TPU is the primary training target, with no silent fall-back to another device. Checkpoints are written during training to storage outside the Colab runtime, and each checkpoint's SHA-256 is recorded in an artifact manifest. Floating-point training is expected to repeat only within documented tolerances, not bit for bit.</p>
+    </section>
+
+    <!-- 04 ------------------------------------------------------------ -->
+    <section id="models" class="panel" aria-labelledby="models-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">04</span><h2 id="models-h">Model architecture explorer</h2></header>
+      <p class="lead">Three provisional MLPs. Pick one to inspect its layers and theoretical cost. <span class="badge badge-derived">Derived</span> Everything on this panel is arithmetic on the layer widths, not a measurement, and the architectures are not implemented yet.</p>
+
+      <div class="explorer" id="explorer">
+        <fieldset class="segmented" id="model-picker">
+          <legend>Select a model</legend>
+          <label><input type="radio" name="model" value="small"><span>Small <em>extended</em></span></label>
+          <label><input type="radio" name="model" value="medium" checked><span>Medium <em>mandatory</em></span></label>
+          <label><input type="radio" name="model" value="large"><span>Large <em>extended</em></span></label>
+        </fieldset>
+
+        <div class="explorer-body" aria-live="polite">
+          <div class="explorer-head">
+            <h3 id="model-title">Medium</h3>
+            <p class="mono" id="model-shape">28 → 256 → 256 → 128 → 2</p>
+            <p id="model-milestone"></p>
+          </div>
+          <div class="net-wrap"><svg id="net-diagram" role="img" aria-label="Network diagram of the selected model" viewBox="0 0 640 220" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <div class="stat-row" id="model-stats"></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Layer table for the selected model">
+            <table id="layer-table">
+              <caption>Layers of the selected model. All values derived from the layer widths.</caption>
+              <thead><tr><th scope="col">Layer</th><th scope="col">Shape (in → out)</th><th scope="col">Weights</th><th scope="col">Biases</th><th scope="col">MACs</th><th scope="col">INT8 weight bytes</th><th scope="col">Input ÷ 4</th></tr></thead>
+              <tbody></tbody>
+              <tfoot></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">All three models</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of the three models">
+        <table id="compare-table">
+          <caption>Derived comparison. Weight storage is INT8 weights only, one byte each.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Widths</th><th scope="col">Milestone</th><th scope="col">Parameters</th><th scope="col">MACs per inference</th><th scope="col">INT8 weights</th><th scope="col">Share of 1 MiB RAM region</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="chart-card"><svg id="macs-chart" role="img" aria-label="Bar chart of MACs per inference for the three models on one linear scale" viewBox="0 0 640 150"></svg></div>
+
+      <details class="more">
+        <summary>How these numbers are calculated</summary>
+        <ul class="plain">
+          <li>Weights of a layer = inputs × outputs. Biases = outputs. Parameters = weights + biases.</li>
+          <li>MACs per inference (one sample) = total weights. Bias additions and activation functions are not counted as MACs.</li>
+          <li>INT8 weight bytes = weights × 1. INT32 bias bytes = biases × 4. FP32 parameter bytes = parameters × 4.</li>
+          <li>The SIMD unit consumes four inputs of one neuron per instruction, so each layer's <em>input</em> width should be a multiple of four. Output widths have no such constraint.</li>
+          <li>The share of the 1 MiB RAM region is plain division by the linker-script size in the reference project. It does <strong>not</strong> say whether the model fits once code, activations and stack are added. That is checked in P4-E.</li>
+          <li>The widths are provisional until the architecture freeze in P2-A.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 05 ------------------------------------------------------------ -->
+    <section id="quantization" class="panel" aria-labelledby="quantization-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">05</span><h2 id="quantization-h">Quantization lab</h2></header>
+      <p class="lead">Training uses 32-bit floating point (FP32). The RISC-V core runs 8-bit integers (INT8) with 32-bit integer (INT32) accumulation. This section explains the conversion. <strong>No quantizer is implemented yet</strong> and the scheme is specified in P3-A.</p>
+
+      <figure class="figure">
+        <svg class="flow" viewBox="0 0 900 170" role="img" aria-label="Quantization dataflow: FP32 values are quantized to INT8, INT8 weights and activations are multiplied and summed into an INT32 accumulator, and the accumulator is requantized back to INT8 for the next layer.">
+          <defs><marker id="qa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="flow-arrow"/></marker></defs>
+          <g class="flow-box"><rect x="10" y="50" width="130" height="64" rx="10"/><text x="75" y="80" class="ft-strong" text-anchor="middle">FP32</text><text x="75" y="100" class="ft" text-anchor="middle">trained values</text></g>
+          <path d="M140 82H200" class="flow-line" marker-end="url(#qa)"/><text x="170" y="70" class="ft" text-anchor="middle">quantize</text>
+          <g class="flow-box"><rect x="200" y="50" width="130" height="64" rx="10"/><text x="265" y="80" class="ft-strong" text-anchor="middle">INT8</text><text x="265" y="100" class="ft" text-anchor="middle">weights, activations</text></g>
+          <path d="M330 82H390" class="flow-line" marker-end="url(#qa)"/><text x="360" y="70" class="ft" text-anchor="middle">× and +</text>
+          <g class="flow-box flow-accent"><rect x="390" y="50" width="150" height="64" rx="10"/><text x="465" y="80" class="ft-strong" text-anchor="middle">INT32 accumulator</text><text x="465" y="100" class="ft" text-anchor="middle">exact integer sum</text></g>
+          <path d="M540 82H610" class="flow-line" marker-end="url(#qa)"/><text x="575" y="70" class="ft" text-anchor="middle">requantize</text>
+          <g class="flow-box"><rect x="610" y="50" width="130" height="64" rx="10"/><text x="675" y="80" class="ft-strong" text-anchor="middle">INT8</text><text x="675" y="100" class="ft" text-anchor="middle">next layer input</text></g>
+          <path d="M740 82H790" class="flow-line" marker-end="url(#qa)"/>
+          <g class="flow-box"><rect x="790" y="50" width="100" height="64" rx="10"/><text x="840" y="80" class="ft-strong" text-anchor="middle">Output</text><text x="840" y="100" class="ft" text-anchor="middle">2 classes</text></g>
+        </svg>
+        <figcaption>Dataflow inside one layer. No floating-point operation runs on the target.</figcaption>
+      </figure>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>FP32 and INT8</h3>
+          <p>FP32 stores each weight in 4 bytes with a wide dynamic range. INT8 stores it in 1 byte as an integer from −128 to 127, together with a scale that maps it back to a real value. The mapping is approximate: this is where accuracy can be lost.</p>
+        </article>
+        <article class="card">
+          <h3>INT32 accumulation</h3>
+          <p>Multiplying two INT8 values gives a result up to 16,384 in size. A layer sums many such products, so the sum is kept in 32 bits to avoid overflow. The panel below computes how much headroom each planned model has.</p>
+        </article>
+        <article class="card">
+          <h3>Requantization</h3>
+          <p>After accumulation, the INT32 sum is scaled back to INT8 with an integer multiplier and shift, so the next layer again receives 8-bit inputs. The exact scheme and rounding rule are fixed in P3-A, before any result is inspected.</p>
+        </article>
+        <article class="card">
+          <h3>Trade-offs to be measured</h3>
+          <p>INT8 weights need a quarter of the memory of FP32 weights. That part is arithmetic and is shown below. Whether accuracy and ROC-AUC change, and by how much, is a measurement in P3-D, judged against a tolerance fixed in advance.</p>
+        </article>
+      </div>
+
+      <h3 class="sub">Derived: storage and accumulator headroom <span class="badge badge-derived">Derived</span></h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Derived storage and accumulator headroom for the three models">
+        <table id="quant-table">
+          <caption>Arithmetic on the layer widths. No quantizer was run.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">FP32 weights</th><th scope="col">INT8 weights</th><th scope="col">Ratio</th><th scope="col">Widest layer input</th><th scope="col">Worst-case sum</th><th scope="col">Share of INT32 range</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted">Worst case assumes every product has the largest possible size (−128 × −128 = 16,384) in the widest layer. Real sums are far smaller.</p>
+
+      <div class="grid grid-3">
+        <article class="slot" data-dataset="quantization_results">
+          <header><h3>Accuracy: FP32 vs INT8</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model" data-y="Accuracy" role="img" aria-label="Empty chart reserved for FP32 versus INT8 accuracy. No data yet.">No data yet</div>
+          <p class="slot-meta">Source <code>results/quantization-results.json</code>, produced in P3-D.</p>
+          <p class="slot-state" data-state-for="quantization_results" aria-live="polite"></p>
+        </article>
+        <article class="slot" data-dataset="quantization_results">
+          <header><h3>ROC-AUC: FP32 vs INT8</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model" data-y="ROC-AUC" role="img" aria-label="Empty chart reserved for FP32 versus INT8 ROC-AUC. No data yet.">No data yet</div>
+          <p class="slot-meta">Same source file.</p>
+          <p class="slot-state" data-state-for="quantization_results" aria-live="polite"></p>
+        </article>
+        <article class="slot" data-dataset="quantization_results">
+          <header><h3>Difference against tolerance</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model" data-y="Difference" role="img" aria-label="Empty chart reserved for the accuracy difference against the pre-set tolerance. No data yet.">No data yet</div>
+          <p class="slot-meta">The tolerance is fixed before INT8 results are inspected.</p>
+          <p class="slot-state" data-state-for="quantization_results" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 ------------------------------------------------------------ -->
+    <section id="simd" class="panel" aria-labelledby="simd-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">06</span><h2 id="simd-h">Four-lane SIMD MAC playground</h2></header>
+      <p class="notice notice-block"><strong>Not implemented.</strong> This is the layout of a planned demonstration. It performs no arithmetic and is not hardware. The working version is scheduled for sub-phase P7-B, after the instruction interface review (P5-A), and will be checked against the NumPy MAC model.</p>
+
+      <div class="grid grid-2">
+        <form class="playground" aria-describedby="sim-note">
+          <fieldset disabled>
+            <legend>Four signed INT8 activations</legend>
+            <div class="lane-inputs">
+              <label>a0<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Activation 0, signed 8-bit, not yet available"></label>
+              <label>a1<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Activation 1, signed 8-bit, not yet available"></label>
+              <label>a2<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Activation 2, signed 8-bit, not yet available"></label>
+              <label>a3<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Activation 3, signed 8-bit, not yet available"></label>
+            </div>
+          </fieldset>
+          <fieldset disabled>
+            <legend>Four signed INT8 weights</legend>
+            <div class="lane-inputs">
+              <label>w0<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Weight 0, signed 8-bit, not yet available"></label>
+              <label>w1<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Weight 1, signed 8-bit, not yet available"></label>
+              <label>w2<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Weight 2, signed 8-bit, not yet available"></label>
+              <label>w3<input class="mono" type="text" inputmode="numeric" placeholder="−128 … 127" aria-label="Weight 3, signed 8-bit, not yet available"></label>
+            </div>
+          </fieldset>
+          <fieldset disabled>
+            <legend>INT32 accumulator</legend>
+            <div class="lane-inputs lane-inputs-one">
+              <label>acc in<input class="mono" type="text" inputmode="numeric" placeholder="INT32" aria-label="Accumulator input, signed 32-bit, not yet available"></label>
+              <label>acc out<output class="mono out-empty">—</output></label>
+            </div>
+          </fieldset>
+          <button class="btn" type="button" disabled>Compute one SIMD MAC (not available)</button>
+          <p id="sim-note" class="muted">Inputs are reserved and disabled on purpose. No value is computed, so none is shown.</p>
+        </form>
+
+        <article class="card">
+          <h3>What the finished demonstration will show</h3>
+          <svg class="lanes" viewBox="0 0 420 250" role="img" aria-label="Layout of four lanes. Each lane has an activation and a weight feeding a multiplier, then all four products feed an adder and the INT32 accumulator. All values are empty.">
+            <g class="lane-g">
+              <rect x="10" y="14" width="64" height="26" rx="6"/><text x="42" y="32" text-anchor="middle">a0 —</text>
+              <rect x="10" y="62" width="64" height="26" rx="6"/><text x="42" y="80" text-anchor="middle">a1 —</text>
+              <rect x="10" y="110" width="64" height="26" rx="6"/><text x="42" y="128" text-anchor="middle">a2 —</text>
+              <rect x="10" y="158" width="64" height="26" rx="6"/><text x="42" y="176" text-anchor="middle">a3 —</text>
+              <rect x="90" y="14" width="64" height="26" rx="6"/><text x="122" y="32" text-anchor="middle">w0 —</text>
+              <rect x="90" y="62" width="64" height="26" rx="6"/><text x="122" y="80" text-anchor="middle">w1 —</text>
+              <rect x="90" y="110" width="64" height="26" rx="6"/><text x="122" y="128" text-anchor="middle">w2 —</text>
+              <rect x="90" y="158" width="64" height="26" rx="6"/><text x="122" y="176" text-anchor="middle">w3 —</text>
+            </g>
+            <g class="lane-line"><path d="M154 27H176M154 75H176M154 123H176M154 171H176"/><path d="M74 27H90M74 75H90M74 123H90M74 171H90"/>
+              <path d="M226 27C262 27 262 100 286 100M226 75C262 75 262 100 286 100M226 123C262 123 262 100 286 100M226 171C262 171 262 100 286 100"/><path d="M322 100H346"/></g>
+            <g class="lane-op"><circle cx="201" cy="27" r="15"/><circle cx="201" cy="75" r="15"/><circle cx="201" cy="123" r="15"/><circle cx="201" cy="171" r="15"/><circle cx="304" cy="100" r="18"/></g>
+            <g class="lane-op-t" text-anchor="middle"><text x="201" y="33">×</text><text x="201" y="81">×</text><text x="201" y="129">×</text><text x="201" y="177">×</text><text x="304" y="107">Σ</text></g>
+            <g class="lane-g"><rect x="346" y="84" width="66" height="32" rx="6"/><text x="379" y="105" text-anchor="middle">acc —</text></g>
+            <text x="210" y="226" class="lane-cap" text-anchor="middle">Layout only. No arithmetic is performed.</text>
+          </svg>
+          <ul class="plain">
+            <li>Four signed INT8 activations and four signed INT8 weights, one pair per lane.</li>
+            <li>Four per-lane products, then their sum added into an INT32 accumulator.</li>
+            <li>Edge cases such as −128 and 127.</li>
+            <li>A statement on the page that it illustrates the arithmetic and is not hardware execution.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 07 ------------------------------------------------------------ -->
+    <section id="benchmarks" class="panel" aria-labelledby="benchmarks-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">07</span><h2 id="benchmarks-h">Hardware benchmark dashboard</h2></header>
+      <p class="lead"><strong>This project has no benchmark results.</strong> The slots below are reserved. Cycle counts will be measured in RTL simulation. Clock frequency comes from place and route, so anything that uses it is an estimate.</p>
+
+      <div class="grid grid-2" id="bench-slots">
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Scalar vs SIMD cycles</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model size" data-y="Cycles" role="img" aria-label="Empty chart reserved for scalar versus SIMD cycles. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be <strong>measured</strong>: per model and wait-state setting. Produced in P4-E and P5-D.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Instruction counts</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model size" data-y="Instructions" role="img" aria-label="Empty chart reserved for instruction counts. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be <strong>measured</strong>: instruction-set simulator and RTL simulation.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Cycle speed-up</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model size" data-y="Speed-up" role="img" aria-label="Empty chart reserved for cycle speed-up. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be <strong>derived</strong> from measured cycles: scalar ÷ SIMD. Tests hypothesis H1.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Estimated time speed-up</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model size" data-y="Speed-up" role="img" aria-label="Empty chart reserved for estimated time speed-up. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be an <strong>estimate</strong>: cycle speed-up × clock-frequency ratio.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Memory wait-state analysis</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="line" data-x="Wait states" data-y="Cycle speed-up" role="img" aria-label="Empty chart reserved for the wait-state sweep. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be <strong>measured</strong>, at least 0 and 16 wait states. Tests hypothesis H2.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Model memory footprint</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Model size" data-y="Bytes" role="img" aria-label="Empty chart reserved for model memory footprint. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be <strong>measured</strong> from link reports. Tests hypothesis H3. Weight sizes derived from the widths are in <a href="#models">section 4</a>.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Hardware resource utilization</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Configuration" data-y="Resources" role="img" aria-label="Empty chart reserved for LUT, flip-flop and DSP use. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be <strong>measured</strong> from synthesis: the unit alone and its integration cost, reported separately.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+        <article class="slot" data-dataset="hardware_benchmarks"><header><h3>Frequency trade-offs</h3><span class="badge badge-pending">Pending</span></header>
+          <div class="chart-frame" data-chart="bars" data-x="Configuration" data-y="Fmax" role="img" aria-label="Empty chart reserved for clock frequency. No data yet.">No data yet</div>
+          <p class="slot-meta">Will be an <strong>estimate</strong> from place and route. Tests hypothesis H4.</p><p class="slot-state" data-state-for="hardware_benchmarks" aria-live="polite"></p></article>
+      </div>
+
+      <details class="more">
+        <summary>Hypotheses the benchmarks are designed to test (not findings)</summary>
+        <ul class="plain">
+          <li><strong>H1.</strong> The cycle speed-up depends on model size, because fixed per-layer overhead is a different share of the run time for different sizes.</li>
+          <li><strong>H2.</strong> The cycle speed-up changes with memory wait states, by a different amount for different model sizes.</li>
+          <li><strong>H3.</strong> The Large model's INT8 weights are close to the 1 MiB RAM region, so capacity may limit what can be run without a larger memory map.</li>
+          <li><strong>H4.</strong> For a given pair of processor configurations the clock-frequency ratio is a property of the hardware, so the unit gains in estimated time only if its cycle speed-up exceeds that ratio.</li>
+        </ul>
+      </details>
+
+      <section class="reference" aria-labelledby="ref-h" id="reference">
+        <header>
+          <p class="eyebrow">Separate from this project's results</p>
+          <h3 id="ref-h">Reference: previously reported results of riscv-edge-ai <span class="badge badge-reference">Reference</span></h3>
+        </header>
+        <p>Quoted, not re-run. Workload: <strong id="ref-workload">MNIST 784-128-10 MLP, 101,632 MACs per inference</strong>, which is not a workload of this project. Do not compare these figures directly with future results here.</p>
+        <p class="muted" id="ref-source">Source: <a href="https://github.com/sajedulislam5840/riscv-edge-ai/tree/da25928bd626115e85e95f6d3b799fc4e7ff1d14">riscv-edge-ai at commit da25928bd626115e85e95f6d3b799fc4e7ff1d14</a>, BENCHMARKS.md and README.md.</p>
+        <div id="ref-tables"><p class="muted">Loading reference data… (needs JavaScript and the data file <code>data/reference-mnist.json</code>.)</p></div>
+      </section>
+    </section>
+
+    <!-- 08 ------------------------------------------------------------ -->
+    <section id="inference" class="panel" aria-labelledby="inference-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">08</span><h2 id="inference-h">Trained-model inference demo</h2></header>
+      <p class="notice notice-block"><strong>Not available.</strong> No model has been trained, quantized or exported, so there is nothing to run and no prediction is shown.</p>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>What it will be</h3>
+          <p>A demonstration that runs an exported, trained INT8 model in the browser, with integer arithmetic only, on test samples taken from the frozen and verified vector set. It will show each layer's output and the final decision.</p>
+          <p><strong>It will be a software demonstration. It is not execution on physical RISC-V hardware.</strong> Hardware cycle counts come only from the RTL simulation results in section 7.</p>
+          <p class="muted">Planned in sub-phase P7-C, after the web export (P3-E). A test will compare every layer output with the integer reference on all frozen vectors, with zero mismatches allowed.</p>
+        </article>
+        <div class="playground demo-placeholder" role="group" aria-label="Inference demo placeholder, disabled">
+          <fieldset disabled>
+            <legend>Placeholder (disabled)</legend>
+            <label class="block">Test sample<select aria-label="Test sample, not yet available"><option>No samples available</option></select></label>
+            <button class="btn" type="button">Run integer inference (not available)</button>
+          </fieldset>
+          <dl class="facts">
+            <div><dt>Predicted class</dt><dd class="mono out-empty">—</dd></div>
+            <div><dt>Reference integer output</dt><dd class="mono out-empty">—</dd></div>
+            <div><dt>Match</dt><dd class="mono out-empty">—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 ------------------------------------------------------------ -->
+    <section id="timeline" class="panel" aria-labelledby="timeline-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">09</span><h2 id="timeline-h">Development timeline</h2></header>
+      <p class="lead">The approved 30-day roadmap, ten phases. Status is recorded from verified evidence by the owner. It does not change because a date passed.</p>
+      <ul class="legend-row" aria-label="Status legend">
+        <li><span class="status status-complete"><span class="status-ico" aria-hidden="true">✓</span>Complete</span></li>
+        <li><span class="status status-in_progress"><span class="status-ico" aria-hidden="true">◐</span>In progress</span></li>
+        <li><span class="status status-awaiting_review"><span class="status-ico" aria-hidden="true">⧖</span>Awaiting owner review</span></li>
+        <li><span class="status status-pending"><span class="status-ico" aria-hidden="true">○</span>Pending</span></li>
+      </ul>
+      <div class="gantt-wrap" tabindex="0" role="region" aria-label="Roadmap chart, scrolls sideways on narrow screens">
+        <div id="gantt" class="gantt" aria-hidden="true"></div>
+      </div>
+      <p class="muted" id="gantt-note">Day marker: set by the owner in <code>data/project-status.json</code>.</p>
+      <div id="phase-list" class="phase-list"><p class="muted">Phase list loads from <code>data/project-status.json</code> (needs JavaScript).</p></div>
+    </section>
+
+    <!-- 10 ----------------------------------------------------------- -->
+    <section id="report" class="panel" aria-labelledby="report-h">
+      <header class="panel-head"><span class="panel-no" aria-hidden="true">10</span><h2 id="report-h">Technical report</h2></header>
+      <p class="lead">A written report with the author's full name, built from sources kept in the repository. <strong>It has not been written or published.</strong></p>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Planned structure</h3>
+          <ol class="plain">
+            <li>Introduction</li><li>Background</li><li>Methodology</li><li>Results</li><li>Trade-off analysis</li><li>Threats to validity</li><li>Limitations</li><li>Reproducibility appendix (classes R1 to R3 and environment versions)</li>
+          </ol>
+          <p class="muted">Every number in the report must trace to a results file and the command that produced it. The report and this site read the same results files.</p>
+        </article>
+        <article class="card">
+          <h3>Research methodology in brief</h3>
+          <ul class="plain">
+            <li>Six verification levels: FP32 model, INT8 against FP32, integer reference, scalar firmware, SIMD firmware, browser integer inference.</li>
+            <li>Same networks, weights, vectors, compiler and flags for scalar and SIMD. The fair baseline is an unrolled scalar loop.</li>
+            <li>Measured cycles are kept apart from estimated time. Negative results are kept.</li>
+            <li>R1 bit-exact integer checks, R2 repeatable cycle counts, R3 floating-point training within tolerances.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Source repositories</h3>
+          <ul class="plain">
+            <li><a href="https://github.com/sajedulislam5840/riscv-int8-benchmark">riscv-int8-benchmark</a>: this project.</li>
+            <li><a href="https://github.com/sajedulislam5840/riscv-edge-ai">riscv-edge-ai</a>: reference hardware, pinned at <a href="https://github.com/sajedulislam5840/riscv-edge-ai/tree/da25928bd626115e85e95f6d3b799fc4e7ff1d14"><code>da25928</code></a>, not modified.</li>
+          </ul>
+          <p class="muted">Project documents: <a href="https://github.com/sajedulislam5840/riscv-int8-benchmark/blob/main/ROADMAP.md">ROADMAP</a> · <a href="https://github.com/sajedulislam5840/riscv-int8-benchmark/blob/main/PROGRESS.md">PROGRESS</a> · <a href="https://github.com/sajedulislam5840/riscv-int8-benchmark/blob/main/docs/PROVENANCE.md">PROVENANCE</a></p>
+        </article>
+        <article class="card">
+          <h3>Report download</h3>
+          <p><button class="btn" type="button" disabled>Report PDF: not published yet</button></p>
+          <p class="muted">There is no link on purpose. A download will appear here when a real file exists.</p>
+        </article>
+      </div>
+
+      <h3 class="sub">Data files this site can read</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Data files and their availability">
+        <table id="data-table">
+          <caption>From <code>data/manifest.json</code>. A file is requested only if it is marked available.</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Contract</th><th scope="col">State</th><th scope="col">Produced in</th></tr></thead>
+          <tbody><tr><td colspan="4">Loading manifest…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <p>Mir Mohammad Sajedul Islam · MIT licence · A static page with no tracking, no cookies and no third-party requests.</p>
+      <p class="muted">Pending means pending. Nothing on this site is a result unless it is labelled Measured.</p>
+    </footer>
+  </main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

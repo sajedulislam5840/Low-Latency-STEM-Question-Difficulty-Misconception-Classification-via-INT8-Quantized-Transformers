@@ -4,7 +4,7 @@
 
 <p align="center"><b>A 30-day, measurement-first study of whether a custom RISC-V instruction keeps paying off as the neural network grows.</b></p>
 
-> **Status: planning.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. There is no live demo, CI badge or published report yet, and none is linked.
+> **Status: planning.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. A static dashboard skeleton exists in `web/` but is not deployed. There is no live demo, CI badge or published report yet, and none is linked.
 
 > **About this repository.** It previously held an unrelated project. By owner decision on 1 December 2026 that project and its history were removed, so the history here starts with this project's documentation. See [docs/PROVENANCE.md](docs/PROVENANCE.md).
 
@@ -389,7 +389,7 @@ As of Day 01 of 30:
 | Repository renamed to `riscv-int8-benchmark` | Done |
 | Repository reset to documentation only (P0.1-C) | Done: the history starts with this project's documentation |
 | Documentation package | Done |
-| Website | Not started |
+| Website scaffold (P0.2-A) | Built and tested locally, not deployed, awaiting owner review: see [web/README.md](web/README.md) |
 | Dataset | Not downloaded |
 | Models | Not trained |
 | Hardware submodule | Not added |
@@ -422,7 +422,7 @@ Full history is in [PROGRESS.md](PROGRESS.md).
 
 ## 14. Planned repository layout
 
-This layout is a plan. Most of these paths do not exist yet.
+This layout is a plan. Paths marked present exist; the others do not yet.
 
 ```
 README.md  ROADMAP.md  PROGRESS.md  LICENSE  .gitignore
@@ -438,7 +438,10 @@ quantization/                 INT8 conversion, integer reference         (planne
 firmware/                     configurable inference engine              (planned)
 third_party/riscv-edge-ai/    pinned submodule, added in P4-A            (planned)
 experiments/                  protocols, scripts, CSV and JSON results   (planned)
-web/                          GitHub Pages dashboard                     (planned)
+web/                          static research dashboard, not deployed    (scaffold present)
+schemas/                      JSON Schemas for the data contracts, present
+tests/web/                    contract, arithmetic and browser checks, present
+.github/workflows/            manual Pages workflow, deploys nothing by itself, present
 ```
 
 Raw data, large model checkpoints, temporary files, credentials and build output are not committed.

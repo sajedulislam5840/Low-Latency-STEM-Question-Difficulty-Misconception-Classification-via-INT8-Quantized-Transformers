@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="t d">
+<title id="t">Scalar versus SIMD inner loop</title><desc id="d">A scalar core needs four multiply-add steps for four INT8 products; the SIMD MAC needs one. Idealised sketch, not a measurement.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141b3a"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f9bc0"/></marker>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}</style>
+<rect width="1000" height="430" rx="18" fill="url(#bg)"/><rect width="1000" height="430" rx="18" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="999" height="429" rx="18" fill="none" stroke="#2a3560"/>
+<text x="500" y="48" font-size="28" fill="#e8ecf8" font-weight="800" text-anchor="middle" >Same work, fewer steps</text>
+<text x="500" y="76" font-size="14" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >Idealised inner loop for four INT8 products. A concept sketch, not a measurement.</text>
+<text x="40" y="148" font-size="17" fill="#fb7185" font-weight="700" text-anchor="start" >Scalar RV32IM</text><text x="40" y="168" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="start" >one pair at a time</text>
+<text x="40" y="268" font-size="17" fill="#22d3ee" font-weight="700" text-anchor="start" >SIMD MAC</text><text x="40" y="288" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="start" >four pairs at once</text>
+<rect x="230" y="120" width="130" height="56" rx="10" fill="#fb7185" fill-opacity=".2" stroke="#fb7185"><animate attributeName="fill-opacity" values="0.18;0.18;0.6;0.6;0.18" keyTimes="0;0.013;0.043;.97;1" dur="6.0s" repeatCount="indefinite"/></rect>
+<text x="295" y="144" font-size="15" fill="#e8ecf8" font-weight="700" text-anchor="middle" class="m" >mul + add</text><text x="295" y="163" font-size="12" fill="#dfe5fa" font-weight="normal" text-anchor="middle" >pair 0</text>
+<rect x="380" y="120" width="130" height="56" rx="10" fill="#fb7185" fill-opacity=".2" stroke="#fb7185"><animate attributeName="fill-opacity" values="0.18;0.18;0.6;0.6;0.18" keyTimes="0;0.210;0.240;.97;1" dur="6.0s" repeatCount="indefinite"/></rect>
+<text x="445" y="144" font-size="15" fill="#e8ecf8" font-weight="700" text-anchor="middle" class="m" >mul + add</text><text x="445" y="163" font-size="12" fill="#dfe5fa" font-weight="normal" text-anchor="middle" >pair 1</text>
+<rect x="530" y="120" width="130" height="56" rx="10" fill="#fb7185" fill-opacity=".2" stroke="#fb7185"><animate attributeName="fill-opacity" values="0.18;0.18;0.6;0.6;0.18" keyTimes="0;0.407;0.437;.97;1" dur="6.0s" repeatCount="indefinite"/></rect>
+<text x="595" y="144" font-size="15" fill="#e8ecf8" font-weight="700" text-anchor="middle" class="m" >mul + add</text><text x="595" y="163" font-size="12" fill="#dfe5fa" font-weight="normal" text-anchor="middle" >pair 2</text>
+<rect x="680" y="120" width="130" height="56" rx="10" fill="#fb7185" fill-opacity=".2" stroke="#fb7185"><animate attributeName="fill-opacity" values="0.18;0.18;0.6;0.6;0.18" keyTimes="0;0.603;0.633;.97;1" dur="6.0s" repeatCount="indefinite"/></rect>
+<text x="745" y="144" font-size="15" fill="#e8ecf8" font-weight="700" text-anchor="middle" class="m" >mul + add</text><text x="745" y="163" font-size="12" fill="#dfe5fa" font-weight="normal" text-anchor="middle" >pair 3</text>
+<rect x="230" y="240" width="130" height="56" rx="10" fill="#22d3ee" fill-opacity=".2" stroke="#22d3ee"><animate attributeName="fill-opacity" values="0.18;0.18;0.6;0.6;0.18" keyTimes="0;0.013;0.043;.97;1" dur="6.0s" repeatCount="indefinite"/></rect>
+<text x="295" y="264" font-size="15" fill="#e8ecf8" font-weight="700" text-anchor="middle" class="m" >simd_mac</text><text x="295" y="283" font-size="12" fill="#dfe5fa" font-weight="normal" text-anchor="middle" >pairs 0 to 3</text>
+<path d="M220 345 L840 345" stroke="#8f9bc0" stroke-width="1.5" marker-end="url(#arr)"/><text x="840" y="366" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="end" >time</text>
+<g><line x1="0" y1="100" x2="0" y2="345" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/><circle cx="0" cy="345" r="5" fill="#fbbf24"/><animateTransform attributeName="transform" type="translate" values="220 0;830 0;830 0" keyTimes="0;.8;1" dur="6.0s" repeatCount="indefinite"/></g>
+<text x="905" y="157" font-size="32" font-weight="800" fill="#fb7185" text-anchor="middle" opacity="0">4 steps<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.8;.84;.97;1" dur="6.0s" repeatCount="indefinite"/></text>
+<text x="905" y="277" font-size="32" font-weight="800" fill="#22d3ee" text-anchor="middle" opacity="0">1 step<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.05;.09;.97;1" dur="6.0s" repeatCount="indefinite"/></text>
+<text x="500" y="396" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >Real programs also spend cycles on loads, loop control and memory, so the real ratio is not exactly 4.</text>
+<text x="500" y="416" font-size="13" fill="#fbbf24" font-weight="normal" text-anchor="middle" >The earlier project measured 4.47× fewer cycles on one network (quoted, not reproduced here).</text>
+</svg>

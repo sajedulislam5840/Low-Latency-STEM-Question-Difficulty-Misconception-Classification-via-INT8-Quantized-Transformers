@@ -1,0 +1,67 @@
+# Manual-only workflow for the static site in web/.
+# It never runs on push or pull request. Nothing is deployed unless an owner starts it
+# by hand AND sets "deploy" to true. Real deployment is planned for phase P7; running
+# it earlier needs the owner's explicit approval and Pages enabled in repository settings
+# (Settings -> Pages -> Source: GitHub Actions). This file does not change any setting.
+name: Deploy site to GitHub Pages (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Publish to GitHub Pages after verification (default: verify only)"
+        type: boolean
+        default: false
+
+# Least privilege: the workflow gets no token permissions by default.
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify site and data contracts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # Action pins resolved to commit SHAs on 2026-12-01 (tags: checkout v4, setup-node v4, configure-pages v5,
+      # upload-pages-artifact v3, deploy-pages v4). Re-resolve before any real deployment.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Model arithmetic and loader tests (no dependencies)
+        run: node --test "tests/web/*.test.mjs"
+      - name: Site contains no external requests
+        run: |
+          if grep -RIEn "https?://(cdn|fonts|unpkg|cdnjs|ajax)\." web/index.html web/css web/js; then
+            echo "External CDN reference found"; exit 1
+          fi
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: ${{ inputs.deploy }}
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

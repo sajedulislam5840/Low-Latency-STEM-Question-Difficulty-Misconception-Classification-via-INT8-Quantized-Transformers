@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/quantization-results.schema.json",
+  "title": "Quantization results",
+  "description": "FP32 against INT8 comparison per model. The accuracy tolerance is fixed before the INT8 results are looked at, so it is recorded as a planned value first.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "models"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model_id", "scheme", "tolerance", "fp32", "int8", "storage"],
+        "properties": {
+          "model_id": { "$ref": "common.schema.json#/$defs/ModelId" },
+          "scheme": { "$ref": "common.schema.json#/$defs/Statement" },
+          "tolerance": {
+            "type": "object",
+            "required": ["max_accuracy_drop", "fixed_before_evaluation"],
+            "properties": {
+              "max_accuracy_drop": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "fixed_before_evaluation": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          },
+          "fp32": {
+            "type": "object",
+            "properties": {
+              "accuracy": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "roc_auc": { "$ref": "common.schema.json#/$defs/Quantity" }
+            },
+            "additionalProperties": false
+          },
+          "int8": {
+            "type": "object",
+            "properties": {
+              "accuracy": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "roc_auc": { "$ref": "common.schema.json#/$defs/Quantity" }
+            },
+            "additionalProperties": false
+          },
+          "difference": {
+            "type": "object",
+            "properties": {
+              "accuracy": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "roc_auc": { "$ref": "common.schema.json#/$defs/Quantity" }
+            },
+            "additionalProperties": false
+          },
+          "storage": {
+            "type": "object",
+            "properties": {
+              "fp32_weight_bytes": { "$ref": "common.schema.json#/$defs/Quantity" },
+              "int8_weight_bytes": { "$ref": "common.schema.json#/$defs/Quantity" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

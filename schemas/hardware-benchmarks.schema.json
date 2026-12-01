@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/hardware-benchmarks.schema.json",
+  "title": "Hardware benchmarks",
+  "description": "One flat list of entries. `group: reference` entries are figures quoted from another project and are never mixed into this project's results. Entries in `group: this_project` may not have kind `reference`.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "group", "workload", "entries"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string", "minLength": 1 },
+    "group": { "enum": ["this_project", "reference"] },
+    "workload": { "type": "string", "description": "What was run, for example 'MNIST 784-128-10, 101,632 MACs per inference' or a model id." },
+    "reference_source": { "$ref": "common.schema.json#/$defs/Source" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "metric", "subject", "quantity"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/Id" },
+          "metric": {
+            "enum": ["cycles", "instructions", "cycle_speedup", "instruction_ratio", "estimated_time_speedup", "latency", "memory_footprint", "lut4", "flip_flops", "dsp_blocks", "fmax", "fmax_penalty"]
+          },
+          "subject": { "type": "string", "description": "Which implementation or configuration this value describes, for example scalar_unrolled, simd_unrolled, core_without_unit, core_with_unit, unit_alone." },
+          "model_id": { "$ref": "common.schema.json#/$defs/ModelId" },
+          "wait_states": { "type": "integer", "minimum": 0 },
+          "quantity": { "$ref": "common.schema.json#/$defs/Quantity" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "group": { "const": "this_project" } }, "required": ["group"] },
+      "then": { "properties": { "entries": { "items": { "properties": { "quantity": { "properties": { "kind": { "not": { "const": "reference" } } } } } } } } }
+    },
+    {
+      "if": { "properties": { "group": { "const": "reference" } }, "required": ["group"] },
+      "then": { "required": ["reference_source"] }
+    }
+  ],
+  "additionalProperties": false
+}

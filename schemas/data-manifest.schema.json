@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sajedulislam5840/riscv-int8-benchmark/schemas/data-manifest.schema.json",
+  "title": "Data manifest",
+  "description": "Index of the data files the website may load. A file is requested only when `available` is true.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "datasets"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generated_by": { "type": "string" },
+    "note": { "type": "string" },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "contract", "path", "available", "producer"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z_]+$" },
+          "title": { "type": "string" },
+          "contract": { "enum": ["project-status", "dataset-statistics", "model-architectures", "training-results", "quantization-results", "hardware-benchmarks", "verification-results", "artifact-provenance"] },
+          "path": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+\\.json$", "not": { "pattern": "^/|\\.\\." } },
+          "available": { "type": "boolean" },
+          "producer": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
