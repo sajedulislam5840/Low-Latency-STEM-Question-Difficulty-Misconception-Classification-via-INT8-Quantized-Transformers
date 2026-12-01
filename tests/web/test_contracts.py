@@ -51,6 +51,17 @@ for ph in status["phases"]:
 check([p["id"] for p in status["phases"]] == [f"P{i}" for i in range(10)], "ten phases P0..P9 in order")
 check(sum(p["days"]["end"] - p["days"]["start"] + 1 for p in status["phases"]) == 30, "phase day ranges cover exactly 30 days")
 
+def progress_consistent(st):
+    done = sum(1 for ph in st["phases"] if ph["status"] == "complete")
+    pr = st.get("progress")
+    return pr is not None and pr["completed_phases"] == done and pr["percent_of_phases"] == round(100 * done / len(st["phases"]))
+check(progress_consistent(status), "progress block (completed phases, percent) matches the phase list")
+bad = json.loads(json.dumps(status)); bad["progress"]["percent_of_phases"] += 5
+check(not progress_consistent(bad), "a progress block that disagrees with the phases is detected")
+check(all(all(sp["status"] == "complete" for sp in ph.get("subphases", [])) for ph in status["phases"] if ph["status"] == "complete"),
+      "a complete phase has only complete sub-phases")
+check("effort" in status["progress"]["note"], "the progress note says it is not a measure of effort")
+
 # 4. structural negative tests for the 'missing is never zero' contract
 Q = "common.schema.json#/$defs/Quantity"
 def q_ok(obj):

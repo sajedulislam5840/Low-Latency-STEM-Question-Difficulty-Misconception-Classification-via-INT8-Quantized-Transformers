@@ -8,7 +8,7 @@
 
 <p align="center"><b><a href="https://sajedulislam5840.github.io/riscv-int8-benchmark/">Live Research Dashboard</a></b> &middot; early preview from phase P0.2: the plan, the model arithmetic and empty result slots. It contains no results. The final dashboard is scheduled for P7.</p>
 
-> **Status: planning.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. An early preview of the dashboard is live (link above); it shows the plan and labelled empty slots, not results, and the final dashboard is scheduled for P7. There is no CI badge or published report yet, and none is linked.
+> **Status: Day 01 of 30. P0 (cleanup and documentation) is complete: 1 of 10 phases, 10% of phases and not of engineering effort. Next: P1, dataset and environment verification.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. An early preview of the dashboard is live (link above); it shows the plan and labelled empty slots, not results, and the final dashboard is scheduled for P7. There is no CI badge or published report yet, and none is linked.
 
 > **About this repository.** It previously held an unrelated project. By owner decision on 1 December 2026 that project and its history were removed, so the history here starts with this project's documentation. See [docs/PROVENANCE.md](docs/PROVENANCE.md).
 
@@ -44,11 +44,11 @@ A neural network spends most of its time on multiply-accumulate (MAC) operations
 
 ### When
 
-<p align="center"><img src="assets/roadmap.svg" alt="Roadmap: ten phases over 30 days, from cleanup on day 1 to final release on day 30" width="100%"></p>
+<p align="center"><img src="assets/roadmap.svg" alt="Roadmap: ten phases over 30 days. P0 cleanup is complete, P1 is next, final release is on day 30" width="100%"></p>
 
 ### Where things stand
 
-<p align="center"><img src="assets/status.svg" alt="Day 1 of 30. Done: audit, backup, repository reset, documentation. Planned: dataset, trained models, hardware submodule, experiments, website, technical report" width="100%"></p>
+<p align="center"><img src="assets/status.svg" alt="Day 1 of 30. P0 complete: 1 of 10 phases. Done: audit and backup, repository reset, documentation, website preview. Next: P1. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report" width="100%"></p>
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
@@ -315,8 +315,8 @@ Day 01 is 1 December 2026. Dates assume work happens on the planned days; slips 
 
 | Phase | Days | Focus | Status |
 |---|---|---|---|
-| P0 | 01-02 | Cleanup and documentation | In progress |
-| P1 | 03-05 | Dataset and environment verification (including TPU and RISC-V toolchain smoke tests) | Not started |
+| P0 | 01-02 | Cleanup and documentation | **Complete** (1 December 2026) |
+| P1 | 03-05 | Dataset and environment verification (including TPU and RISC-V toolchain smoke tests) | **Next**, not started |
 | P2 | 06-10 | TPU training and FP32 evaluation | Not started |
 | P3 | 11-13 | INT8 quantization and verification | Not started |
 | P4 | 14-17 | Generalized scalar inference engine (including the pinned hardware submodule) | Not started |
@@ -331,7 +331,7 @@ gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     section Setup
-    P0 Cleanup and documentation        :active, p0, 2026-12-01, 2d
+    P0 Cleanup and documentation        :done, p0, 2026-12-01, 2d
     P1 Dataset and environment checks   :p1, 2026-12-03, 3d
     section Model
     P2 TPU training, FP32 evaluation    :p2, 2026-12-06, 5d
@@ -384,20 +384,31 @@ A written report with the author's full name, built from sources kept in this re
 
 ## 12. Current project status
 
-As of Day 01 of 30:
+**P0 is complete as of Day 01 of 30 (1 December 2026).** That is 1 of 10 phases, or 10% of phases. The percentage counts completed phases. It is not a measure of engineering effort, and phases differ widely in size. The next phase is **P1, dataset and environment verification**, which has not been started.
+
+| Sub-phase | State |
+|---|---|
+| P0.1-A Read-only audit | Complete |
+| P0.1-B Backup and documentation package | Complete, backup kept outside this repository |
+| P0.1-C Cleanup and reset | Complete: the history starts with this project's documentation |
+| P0.2-A Website scaffold | Complete |
+| P0.2-B Early preview, link and badge | Complete: live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/> |
+
+**Day 01 accomplishments**
+
+- Audited the earlier repository and made a verified backup.
+- Restarted the repository so its history holds only this project.
+- Wrote the documentation set and ten animated README graphics.
+- Built a ten-section website with JSON data contracts, schemas, tests and a manual deployment workflow, and published it as an early preview.
 
 | Item | State |
 |---|---|
-| Read-only audit of the repository before the reset (P0.1-A) | Done |
-| Backup of the previous contents (P0.1-B) | Done, kept outside this repository |
-| Repository renamed to `riscv-int8-benchmark` | Done |
-| Repository reset to documentation only (P0.1-C) | Done: the history starts with this project's documentation |
-| Documentation package | Done |
-| Website, early preview (P0.2-A, P0.2-B) | Live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/>; plan and empty result slots only. Final dashboard is P7. See [web/README.md](web/README.md) |
+| Website | **Early preview only** (plan, derived model arithmetic, quoted reference figures, labelled empty result slots). The final dashboard is scheduled for P7. See [web/README.md](web/README.md) |
 | Dataset | Not downloaded |
 | Models | Not trained |
 | Hardware submodule | Not added |
 | Hardware experiments | Not started |
+| Results of this project | None |
 
 Full history is in [PROGRESS.md](PROGRESS.md).
 

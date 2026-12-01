@@ -291,6 +291,11 @@ def roadmap():
         x = x0 + (s - 1) * cw
         w = (e - s + 1) * cw
         b.append(f'<rect x="{x+1}" y="150" width="{w-2}" height="48" rx="8" fill="{col}" fill-opacity=".85"/>')
+        if code == "P0":  # complete: green outline and a check badge
+            b.append(f'<rect x="{x+1}" y="150" width="{w-2}" height="48" rx="8" fill="none" stroke="{GR}" stroke-width="3"/>')
+            b.append(f'<circle cx="{x+w-6}" cy="152" r="10" fill="{GR}"/><path d="M{x+w-11} 152.5 l3.6 3.6 l6.4 -7" stroke="#0b1020" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+        if code == "P1":  # next: dashed white outline
+            b.append(f'<rect x="{x-2}" y="147" width="{w+4}" height="54" rx="10" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-dasharray="5 4"><animate attributeName="stroke-opacity" values=".85;.25;.85" dur="2.4s" repeatCount="indefinite"/></rect>')
         b.append(text(x + w / 2, 180, code, 17, "#0b1020", "800", "middle"))
         cx = x + w / 2
         if code == "P8": cx = x + 34
@@ -298,18 +303,18 @@ def roadmap():
             ly, anchor, tx = 126, "end", 1140
         else:
             ly, anchor, tx = (96 if tier == 0 else 126), "middle", cx
-        label = f"{code} {name}"
+        label = f"{code} {name}" + (" (next)" if code == "P1" else "")
         b.append(text(tx, ly, label, 13, TX, "600", anchor))
         b.append(f'<line x1="{cx}" y1="{ly+6}" x2="{cx}" y2="150" stroke="{col}" stroke-opacity=".6" stroke-dasharray="3 3"/>')
     b.append(f'<rect x="0" y="146" width="40" height="56" fill="#fff" fill-opacity=".14" rx="6"><animate attributeName="x" values="{x0-40};{x0+30*cw};{x0+30*cw}" keyTimes="0;.85;1" dur="8s" repeatCount="indefinite"/></rect>')
     b.append(f'<circle cx="{x0+cw/2}" cy="254" r="5" fill="none" stroke="{AM}" stroke-width="2"><animate attributeName="r" values="5;16;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle>')
-    b.append(f'<path d="M{x0+cw/2} 290 L{x0+cw/2} 256" stroke="{AM}" stroke-width="2" marker-end="url(#arr)"/>' + text(x0 + cw / 2 + 12, 296, "Day 01: planning", 14, AM, "700"))
+    b.append(f'<path d="M{x0+cw/2} 290 L{x0+cw/2} 256" stroke="{AM}" stroke-width="2" marker-end="url(#arr)"/>' + text(x0 + cw / 2 + 12, 296, "Day 01: P0 complete (1 of 10 phases). P1 is next.", 14, AM, "700"))
     lx = 60
     for c, s in [(AM, "Setup"), (VI, "Model"), (CY, "Hardware"), (GR, "Delivery")]:
         b.append(f'<rect x="{lx}" y="330" width="14" height="14" rx="4" fill="{c}"/>' + text(lx + 22, 342, s, 13, MU, "600"))
         lx += 120
     save("roadmap.svg", "\n".join(b), W, H, "30-day roadmap",
-         "Ten phases over 30 days: P0 cleanup, P1 data and environment checks, P2 TPU training, P3 INT8 quantization, P4 scalar engine, P5 SIMD integration, P6 experiments, P7 website, P8 report, P9 release. Currently Day 01.")
+         "Ten phases over 30 days: P0 cleanup (complete), P1 data and environment checks (next), P2 TPU training, P3 INT8 quantization, P4 scalar engine, P5 SIMD integration, P6 experiments, P7 website, P8 report, P9 release. Day 01: one of ten phases complete.")
 
 
 # ---------------------------------------------------------------- questions
@@ -347,31 +352,36 @@ def questions():
 
 # ---------------------------------------------------------------- status
 def status():
-    W, H = 1100, 290
+    W, H = 1100, 352
     b = [text(40, 46, "Where things stand", 24, TX, "800"), text(1060, 46, "Day 01 of 30", 18, AM, "800", "end")]
     b.append(f'<rect x="40" y="64" width="1020" height="14" rx="7" fill="#fff" fill-opacity=".07"/>')
     fw = 1020 / 30
     b.append(f'<rect x="40" y="64" width="{fw:.1f}" height="14" rx="7" fill="{AM}"/>')
     b.append(f'<rect x="40" y="64" width="40" height="14" rx="7" fill="#fff" fill-opacity=".45"><animate attributeName="x" values="40;{40+fw-40:.1f};40" dur="2.6s" repeatCount="indefinite"/></rect>')
-    def row(y, label, items, done):
-        out = [text(40, y - 14, label, 13, GR if done else MU, "800", extra='letter-spacing="1.5"')]
+    b.append(text(40, 102, "P0 complete: 1 of 10 phases (10%). This counts phases, not engineering effort.", 14, GR, "700"))
+    def row(y, label, items, kind):
+        col = {"done": GR, "next": CY, "plan": MU}[kind]
+        out = [text(40, y - 14, label, 13, col, "800", extra='letter-spacing="1.5"')]
         x = 40
         for s in items:
             w = int(len(s) * 7.4 + 56)
-            col = GR if done else MU
-            if done:
+            if kind == "done":
                 out.append(f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="{GR}" fill-opacity=".12" stroke="{GR}" stroke-opacity=".7"/>')
                 out.append(f'<circle cx="{x+19}" cy="{y+17}" r="9" fill="{GR}"/><path d="M{x+14.5} {y+17.5} l3.2 3.2 l6 -6.4" stroke="#0b1020" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+            elif kind == "next":
+                out.append(f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="{CY}" fill-opacity=".12" stroke="{CY}"><animate attributeName="stroke-opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></rect>')
+                out.append(f'<circle cx="{x+19}" cy="{y+17}" r="9" fill="{CY}"/><path d="M{x+16} {y+12.5} l6 4.5 l-6 4.5z" fill="#0b1020"/>')
             else:
                 out.append(f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="none" stroke="{MU}" stroke-dasharray="5 4"/>')
                 out.append(f'<circle cx="{x+19}" cy="{y+17}" r="8" fill="none" stroke="{MU}" stroke-width="1.8"/>')
-            out.append(text(x + 38, y + 22, s, 14, TX if done else "#b6bfdc", "600"))
+            out.append(text(x + 38, y + 22, s, 14, TX if kind != "plan" else "#b6bfdc", "600"))
             x += w + 12
         return out
-    b += row(136, "DONE", ["Audit of earlier project", "Backup of earlier project", "Repository reset", "Documentation v3"], True)
-    b += row(222, "PLANNED", ["Dataset", "Trained models", "Hardware submodule", "Experiments", "Website", "Technical report"], False)
+    b += row(150, "DONE (P0)", ["Audit and backup", "Repository reset", "Documentation", "Website preview (live)"], "done")
+    b += row(226, "NEXT", ["P1 Dataset and environment checks"], "next")
+    b += row(302, "PLANNED", ["Dataset", "Trained models", "Hardware submodule", "Experiments", "Final dashboard (P7)", "Technical report"], "plan")
     save("status.svg", "\n".join(b), W, H, "Project status",
-         "Day 1 of 30. Done: audit, backup, repository reset, documentation. Planned: dataset, trained models, hardware submodule, experiments, website, report.")
+         "Day 1 of 30. P0 is complete: one of ten phases, 10 percent of phases and not of effort. Done: audit and backup, repository reset, documentation, website preview. Next: P1. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report.")
 
 
 # ---------------------------------------------------------------- divider (no card background)

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="t d">
-<title id="t">30-day roadmap</title><desc id="d">Ten phases over 30 days: P0 cleanup, P1 data and environment checks, P2 TPU training, P3 INT8 quantization, P4 scalar engine, P5 SIMD integration, P6 experiments, P7 website, P8 report, P9 release. Currently Day 01.</desc>
+<title id="t">30-day roadmap</title><desc id="d">Ten phases over 30 days: P0 cleanup (complete), P1 data and environment checks (next), P2 TPU training, P3 INT8 quantization, P4 scalar engine, P5 SIMD integration, P6 experiments, P7 website, P8 report, P9 release. Day 01: one of ten phases complete.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141b3a"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
@@ -44,12 +44,15 @@
 <text x="1122.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >30</text>
 <text x="60" y="244" font-size="11" fill="#8f9bc0" font-weight="normal" text-anchor="start" >1 Dec</text><text x="1140" y="244" font-size="11" fill="#8f9bc0" font-weight="normal" text-anchor="end" >30 Dec</text>
 <rect x="61" y="150" width="70" height="48" rx="8" fill="#fbbf24" fill-opacity=".85"/>
+<rect x="61" y="150" width="70" height="48" rx="8" fill="none" stroke="#34d399" stroke-width="3"/>
+<circle cx="126" cy="152" r="10" fill="#34d399"/><path d="M121 152.5 l3.6 3.6 l6.4 -7" stroke="#0b1020" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="96.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P0</text>
 <text x="96.0" y="96" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P0 Cleanup &amp; docs</text>
 <line x1="96.0" y1="102" x2="96.0" y2="150" stroke="#fbbf24" stroke-opacity=".6" stroke-dasharray="3 3"/>
 <rect x="133" y="150" width="106" height="48" rx="8" fill="#fbbf24" fill-opacity=".85"/>
+<rect x="130" y="147" width="112" height="54" rx="10" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-dasharray="5 4"><animate attributeName="stroke-opacity" values=".85;.25;.85" dur="2.4s" repeatCount="indefinite"/></rect>
 <text x="186.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P1</text>
-<text x="186.0" y="126" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P1 Data &amp; env checks</text>
+<text x="186.0" y="126" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P1 Data &amp; env checks (next)</text>
 <line x1="186.0" y1="132" x2="186.0" y2="150" stroke="#fbbf24" stroke-opacity=".6" stroke-dasharray="3 3"/>
 <rect x="241" y="150" width="178" height="48" rx="8" fill="#a78bfa" fill-opacity=".85"/>
 <text x="330.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P2</text>
@@ -85,7 +88,7 @@
 <line x1="1122.0" y1="132" x2="1122.0" y2="150" stroke="#34d399" stroke-opacity=".6" stroke-dasharray="3 3"/>
 <rect x="0" y="146" width="40" height="56" fill="#fff" fill-opacity=".14" rx="6"><animate attributeName="x" values="20;1140;1140" keyTimes="0;.85;1" dur="8s" repeatCount="indefinite"/></rect>
 <circle cx="78.0" cy="254" r="5" fill="none" stroke="#fbbf24" stroke-width="2"><animate attributeName="r" values="5;16;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle>
-<path d="M78.0 290 L78.0 256" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr)"/><text x="90.0" y="296" font-size="14" fill="#fbbf24" font-weight="700" text-anchor="start" >Day 01: planning</text>
+<path d="M78.0 290 L78.0 256" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr)"/><text x="90.0" y="296" font-size="14" fill="#fbbf24" font-weight="700" text-anchor="start" >Day 01: P0 complete (1 of 10 phases). P1 is next.</text>
 <rect x="60" y="330" width="14" height="14" rx="4" fill="#fbbf24"/><text x="82" y="342" font-size="13" fill="#8f9bc0" font-weight="600" text-anchor="start" >Setup</text>
 <rect x="180" y="330" width="14" height="14" rx="4" fill="#a78bfa"/><text x="202" y="342" font-size="13" fill="#8f9bc0" font-weight="600" text-anchor="start" >Model</text>
 <rect x="300" y="330" width="14" height="14" rx="4" fill="#22d3ee"/><text x="322" y="342" font-size="13" fill="#8f9bc0" font-weight="600" text-anchor="start" >Hardware</text>

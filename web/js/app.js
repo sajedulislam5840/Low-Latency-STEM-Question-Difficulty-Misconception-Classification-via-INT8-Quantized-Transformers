@@ -72,13 +72,17 @@ function renderStatus(ds) {
   const stat = (label, value, sub, cls) => h('div', { class: `stat ${cls || ''}` }, h('span', { class: 'stat-label' }, label), h('span', { class: 'stat-value mono' }, value), sub ? h('span', { class: 'stat-sub' }, sub) : null);
   clear(tiles).append(
     stat('Day', `${day} / 30`, 'set by the owner, not by the clock'),
-    stat('Sub-phases complete', `${count('complete')} / ${subs.length}`, 'only with recorded evidence', 'stat-complete'),
+    stat('Phases complete', st.progress ? `${st.progress.completed_phases} / ${st.progress.total_phases}` : `${st.phases.filter((p) => p.status === 'complete').length} / ${st.phases.length}`, st.progress ? `${st.progress.percent_of_phases}% of phases, not of effort` : 'counts phases, not effort', 'stat-complete'),
+    stat('Sub-phases complete', `${count('complete')} / ${subs.length}`, 'only with recorded evidence'),
     stat('Awaiting owner review', String(count('awaiting_review')), 'work stops here until approved'),
     stat('Experiment results', 'none', 'no data, model or hardware result exists'),
   );
   $('#status-headline').textContent = st.headline;
-  $('#nav-status').textContent = `Planning stage, Day ${day} of 30`;
-  $('#hero-status').lastChild.textContent = `Planning stage. Day ${day} of 30. No experiment results exist yet.`;
+  const doneN = st.phases.filter((p) => p.status === 'complete').length;
+  const next = st.phases.find((p) => p.status !== 'complete');
+  const nextTxt = next ? ` Next: ${next.id}.` : '';
+  $('#nav-status').textContent = `Day ${day} of 30 · ${doneN} of ${st.phases.length} phases complete`;
+  $('#hero-status').lastChild.textContent = `Day ${day} of 30. ${doneN} of ${st.phases.length} phases complete.${nextTxt} No experiment results exist yet.`;
 }
 
 function renderTimeline(ds) {

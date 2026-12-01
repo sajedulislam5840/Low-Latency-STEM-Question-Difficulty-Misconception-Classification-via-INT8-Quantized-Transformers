@@ -30,6 +30,18 @@
       "maxItems": 10,
       "items": { "$ref": "#/$defs/Phase" }
     },
+    "progress": {
+      "type": "object",
+      "description": "Completed phases out of ten. It counts phases, never engineering effort.",
+      "required": ["completed_phases", "total_phases", "percent_of_phases", "note"],
+      "properties": {
+        "completed_phases": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "total_phases": { "const": 10 },
+        "percent_of_phases": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
     "blockers": { "type": "array", "items": { "type": "string" } }
   },
   "additionalProperties": false,

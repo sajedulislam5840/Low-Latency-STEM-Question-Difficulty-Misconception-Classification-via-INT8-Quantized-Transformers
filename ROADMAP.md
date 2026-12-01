@@ -145,7 +145,7 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 
 ### P0.2-A Website scaffolding
 - **Objective:** Create the dashboard skeleton for all ten sections so later results have a place to land.
-- **Tasks:** Static page structure with the ten sections listed above; empty-state components that say "no data yet"; a data-loading layer that reads only committed results files; local build; a GitHub Pages workflow file (deployment itself waits for P7).
+- **Tasks:** Static page structure with the ten sections listed above; empty-state components that say "no data yet"; a data-loading layer that reads only committed results files; local build; a GitHub Pages workflow file. The workflow was added here and used once, by the owner, to publish an early preview (P0.2-B). Final deployment sign-off is P7-D.
 - **Deliverables:** `web/` skeleton that builds locally.
 - **Dependencies:** P0.1-C.
 - **Verification:** Page loads locally with no dependency on third-party services; every section is present; no placeholder number resembles a result.
@@ -158,10 +158,10 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 - **Deliverables:** README link and badge, updated progress records, a verified push.
 - **Dependencies:** P0.2-A.
 - **Verification:** Public URL returns 200 and its files match the commit; browser checks pass on the public URL; remote HEAD equals the local commit after the push; no force-push; commit metadata has no automatic co-author trailer.
-- **Completion gate:** Push verified, updated site redeployed by the owner, owner confirms.
-- **Status:** Awaiting owner confirmation. This is an **early preview**. The final dashboard (data binding, interactive SIMD demonstration, browser inference, final results, report delivery) remains the work of P7 and P8 and is not done.
+- **Completion gate:** Push verified, the repository About website URL set, owner confirms. A redeploy of later documentation commits is a routine step and is not part of the gate.
+- **Status:** Done on 1 December 2026. Evidence: remote `main` was `d9ee39c` after the owner's push; the owner reported the GitHub Actions run `46667055594` (verification and deployment jobs passed, deploying commit `1c56143`) and the About URL; the README link and badge are published. This is an **early preview**. The final dashboard (data binding, interactive SIMD demonstration, browser inference, final results, report delivery) remains the work of P7 and P8 and is not done.
 
-**P0 phase gate:** Repository reset and published, credential scan clean, website skeleton built and publicly reachable as an early preview. Met in substance on Day 01; recorded as complete only after P0.2-B is confirmed.
+**P0 phase gate:** Repository reset and published, credential scan clean, website skeleton built and publicly reachable as an early preview. **Met and closed on 1 December 2026 on the owner's authorization**, with the evidence listed under P0.1-C, P0.2-A and P0.2-B and in PROGRESS.md. P0 is 1 of 10 phases complete (10% of phases, not of effort). The next phase is P1, not started.
 
 ---
 
@@ -470,7 +470,7 @@ The scaffold exists since P0.2 and data has been added throughout. P7 finishes t
 
 ### P7-D Deployment
 - **Objective:** Publish the site.
-- **Tasks:** Enable the Pages source in repository settings (manual step by the owner); run the workflow; add the live link to the README only after it loads.
+- **Tasks:** The Pages source is already set to GitHub Actions and an early preview is live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/> (P0.2-B). For the final site: re-resolve the action pins in `.github/workflows/deploy-pages.yml`; the owner re-runs the workflow with "deploy" ticked; verify the deployed files against the commit; update the README wording from "early preview" to final only after the final results are bound.
 - **Deliverables:** Live site.
 - **Dependencies:** P7-A to P7-C; owner approval.
 - **Verification:** An automated check compares the numbers shown on the site with the results files; all links resolve; phone and desktop widths checked.

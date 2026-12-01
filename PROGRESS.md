@@ -4,10 +4,12 @@ This file records **only work that has actually been completed**, with evidence.
 
 ## Status board
 
+**Completed phases: 1 of 10 (10% of phases).** This counts completed phases. It is not a measure of engineering effort.
+
 | Phase | Days | Status |
 |---|---|---|
-| P0 Cleanup and documentation | 01-02 | Awaiting owner confirmation (P0.1-A to P0.1-C and P0.2-A complete; P0.2-B awaiting confirmation) |
-| P1 Dataset and environment verification | 03-05 | Not started |
+| P0 Cleanup and documentation | 01-02 | **Complete** (1 December 2026, closed on the owner's authorization) |
+| P1 Dataset and environment verification | 03-05 | **Next.** Not started |
 | P2 TPU training and FP32 evaluation | 06-10 | Not started |
 | P3 INT8 quantization and verification | 11-13 | Not started |
 | P4 Generalized scalar inference engine | 14-17 | Not started |
@@ -32,11 +34,15 @@ This file records **only work that has actually been completed**, with evidence.
 - **P0.1-C, closed after verification of the remote.** The restarted history was pushed by the owner. Fetched and inspected on 1 December 2026: remote `main` is `5f8025cbd08e24808d9546609a71c0c2e2e681d0`, one commit, 17 tracked files (six documentation files, ten README SVG assets in `assets/`, one generator script `tools/gen_readme_assets.py`). Earlier wording that said "exactly six files are tracked" referred to the documentation set only and is corrected in the roadmap. The README page and all its images were loaded in a browser through a proxy and display. **Mermaid diagrams were not confirmed on GitHub:** the host that serves GitHub's Mermaid renderer is blocked in the build sandbox, so only the local render (mermaid-cli) is verified.
 - **P0.2-A, website scaffold (complete).** A static research dashboard in `web/` with all ten sections, JSON data contracts in `schemas/`, a manual-only Pages workflow, and tests. Details and limitations are in [web/README.md](web/README.md). Pushed by the owner as commit `1c56143`. Verified locally: 13 Node tests (model arithmetic, loader, reference figures), 39 data-contract checks, and 81 browser checks run on Chromium behind a repository-style URL prefix. Desktop and mobile screenshots were captured. Not tested: Firefox, Safari, a real screen reader, a physical phone, or the deployed Pages URL.
 - **Early website preview, verified.** The owner set the Pages source to GitHub Actions and ran the manual workflow. On 1 December 2026 the public URL <https://sajedulislam5840.github.io/riscv-int8-benchmark/> returned HTTP 200. Twelve site files fetched from it were byte-identical to commit `1c56143`, a results path that does not exist returned 404, and the same 81 browser checks passed against the public URL. Only Chromium was used. GitHub's own deployment log was not read; deployment is inferred from the live content.
-- **P0.2-B, discoverability (awaiting confirmation).** A "Live Research Dashboard" link and a local SVG badge were added near the top of the README, and the site links back to the repository. The README graphics are unchanged: all ten existing SVGs regenerate byte-identically. The updated site goes live only when the owner re-runs the workflow with "deploy" ticked.
+- **P0.2-B, discoverability (complete).** A "Live Research Dashboard" link and a local SVG badge were added near the top of the README, and the site links back to the repository. The README graphics are unchanged: all ten existing SVGs regenerate byte-identically. The owner pushed it as commit `d9ee39c` (remote `main` confirmed at that commit on 1 December 2026).
 
 **This is an early preview, not the final dashboard.** The site shows the plan, derived model arithmetic, the quoted reference figures and labelled empty slots. Final results, the interactive SIMD demonstration, browser inference and report delivery belong to P7 and P8 and are not done.
 
-**Day 01 accomplishments:** repository audit and verified backup (P0.1-A/B); repository reset and restarted history (P0.1-C); README with ten animated SVGs; ten-section website with data contracts, schemas, tests and a manual Pages workflow (P0.2-A); public preview verified and linked (P0.2-B, pending confirmation). No research task (P1 to P9) has been started.
+**Day 01 accomplishments:** repository audit and verified backup (P0.1-A/B); repository reset and restarted history (P0.1-C); README with ten animated SVGs; ten-section website with data contracts, schemas, tests and a manual Pages workflow (P0.2-A); public preview verified and linked (P0.2-B). No research task (P1 to P9) has been started.
+
+- **P0 closure and owner approval.** On 1 December 2026 the owner authorized final closure of P0 after an independent review of the live repository and deployment workflow. The owner supplied this evidence: GitHub Actions run `46667055594` succeeded with the verification and deployment jobs passing and deployed commit `1c56143`; the repository About website URL is set to the dashboard URL; the README link and badge are published; the repository holds 46 tracked files. **Verified by this project's build environment:** remote `main` is `d9ee39c` and it has 46 tracked files. **Taken from the owner's report and not independently checked here:** the Actions run result and the About field, because GitHub's pages and API are not reachable from the build environment.
+- **Progress indicators synchronized.** `assets/status.svg`, `assets/roadmap.svg`, the README tables and Mermaid roadmap, ROADMAP.md and `web/data/project-status.json` now show P0 complete, P1 next, 1 of 10 phases (10% of phases, not of effort). The generator `tools/gen_readme_assets.py` was updated; the other nine README graphics regenerate byte-identically.
+- **Redeploy of the closure commit:** the live site still shows the previous build until the owner re-runs the manual workflow with "deploy" ticked. Not recorded as done until verified.
 
 **History and amendment record (for transparency)**
 
@@ -62,12 +68,11 @@ This file records **only work that has actually been completed**, with evidence.
 | Push of the restarted history and verification of the published README | Done and verified (1 December 2026), except Mermaid, below |
 | Mermaid rendering on GitHub | Syntax verified locally; **GitHub rendering unconfirmed** (check in a normal browser) |
 | Old commit SHAs still fetchable on GitHub | Open; needs GitHub Support or repository recreation if removal matters |
-| Pages deployment | Enabled by the owner (source: GitHub Actions). Early preview live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/>. Final deployment sign-off is P7-D |
-| Redeploy of the updated site | Pending: needs the owner to re-run the manual workflow with "deploy" ticked |
+| Pages deployment | Enabled by the owner (source: GitHub Actions); run `46667055594` succeeded (owner-reported). Early preview live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/>. Final deployment sign-off is P7-D |
+| Redeploy of the closure commit | **Pending.** Needs the owner to re-run the manual workflow with "deploy" ticked, then verification that the site shows P0 complete. Run `46667055594` deployed the earlier commit `1c56143` |
 | GitHub Contributors panel | Showed an automated co-author from the removed history, although the current history has none. Believed to be a stale cache; may need GitHub Support. Unverified from the build environment |
 | Actions tab | Still lists old workflow runs from the removed history; the owner can delete them in the GitHub UI |
-| Repository About website field | Owner action: set it to the dashboard URL (Settings icon next to About) |
-| P0.2-A owner review | Pending |
+| Repository About website field | Set to the dashboard URL (owner-reported; not independently checked from the build environment) |
 | SOP links to this repository | Unconfirmed |
 | Daily availability for the 30-day plan | Unconfirmed |
 | TPU quota and runtime for Small, Large and extra seeds | Unknown. Medium is the mandatory milestone; extended work is subject to quota and escalated if insufficient |

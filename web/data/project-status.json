@@ -7,11 +7,11 @@
   "day_note": "The day number is maintained by the owner in this file. It is not computed from the clock, and no phase changes status because a date passed.",
   "updated": "2026-12-01",
   "last_verified_remote": {
-    "commit": "1c561430a7a46b7c221c72cefd04154105c35959",
+    "commit": "d9ee39c248cf769360a165de4031cb70fba6ac89",
     "verified_on": "2026-12-01",
-    "method": "git clone of main and git ls-remote. The public site was fetched over HTTPS and compared file by file with this commit. github.com pages could not be loaded from the build environment."
+    "method": "git fetch and git ls-remote of main. The deployed site was fetched over HTTPS. github.com pages and the Actions log could not be loaded from the build environment."
   },
-  "headline": "Planning stage. An early website preview is public. No dataset has been downloaded, no model trained, no hardware integrated and no experiment run, so this project has no results.",
+  "headline": "P0 is complete. Planning stage, Day 01: 1 of 10 phases complete (10% of phases, not of effort). Next: P1. An early website preview is public. No dataset has been downloaded, no model trained, no hardware integrated and no experiment run, so this project has no results.",
   "phases": [
     {
       "id": "P0",
@@ -21,9 +21,9 @@
         "start": 1,
         "end": 2
       },
-      "status": "awaiting_review",
+      "status": "complete",
       "evidence": [
-        "P0.1-A to P0.1-C and P0.2-A complete; P0.2-B (publication of the preview link) awaiting owner confirmation."
+        "P0.1-A to P0.2-B complete. Closed on 2026-12-01 on the owner's authorization after an independent review reported by the owner; remote main d9ee39c confirmed by this project; Actions run 46667055594 and the About website URL are owner-reported."
       ],
       "subphases": [
         {
@@ -62,9 +62,9 @@
         {
           "id": "P0.2-B",
           "name": "Website preview and Day 01 closure",
-          "status": "awaiting_review",
+          "status": "complete",
           "evidence": [
-            "Dashboard link and badge added to the README and a GitHub link to the site; waiting for the push, a redeploy of the updated site, and owner confirmation."
+            "Remote main was d9ee39c after the owner's push; README link and badge published; the About website URL is set (owner-reported); Actions run 46667055594 passed and deployed 1c56143 (owner-reported). Redeploy of the closure commit is pending and is not part of this gate."
           ]
         }
       ]
@@ -418,6 +418,13 @@
   "blockers": [
     "Mermaid rendering on GitHub has not been confirmed from the build environment.",
     "SOP links to this repository and daily availability for the 30-day plan are unconfirmed.",
-    "TPU quota and runtime for the extended milestones are unknown."
-  ]
+    "TPU quota and runtime for the extended milestones are unknown.",
+    "The live site shows the previous build until the owner re-runs the manual workflow with deploy ticked."
+  ],
+  "progress": {
+    "completed_phases": 1,
+    "total_phases": 10,
+    "percent_of_phases": 10,
+    "note": "Counts completed phases only. It is not a measure of engineering effort, and phases differ widely in size."
+  }
 }

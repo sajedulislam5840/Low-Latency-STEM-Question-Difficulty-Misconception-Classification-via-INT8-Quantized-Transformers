@@ -30,8 +30,9 @@ p{margin:0 0 .9rem}
 .shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);grid-template-areas:"nav main";max-width:90rem;margin:0 auto}
 .topbar{display:none}
 .sidenav{grid-area:nav;position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:1.4rem 1rem;border-right:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
-.sidenav::before{content:"RISC-V INT8";display:block;font:700 .95rem var(--mono);color:var(--cyan);letter-spacing:.04em}
-.sidenav::after{content:"Accelerator Benchmark";display:block;font:500 .8rem var(--sans);color:var(--muted);margin:0 0 1.2rem}
+.nav-brand{margin:0 0 1.2rem;display:grid;line-height:1.3}
+.nav-brand strong{font:700 .95rem var(--mono);color:var(--cyan);letter-spacing:.04em}
+.nav-brand span{font:500 .8rem var(--sans);color:var(--muted)}
 .sidenav ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
 .sidenav a{display:flex;gap:.6rem;align-items:baseline;padding:.45rem .6rem;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.92rem;border:1px solid transparent}
 .sidenav a:hover{background:var(--panel);color:var(--text)}
@@ -243,7 +244,7 @@ fieldset{min-width:0}
   .brand-text{display:grid;line-height:1.15;font-size:.8rem;color:var(--muted)} .brand-text strong{color:var(--text);font:700 .85rem var(--mono)}
   .sidenav{position:fixed;inset:3.6rem 0 0 0;height:auto;z-index:19;border-right:0;display:none;background:var(--bg)}
   .sidenav.open{display:block}
-  .sidenav::before,.sidenav::after{display:none}
+  .nav-brand{display:none}
   .sidenav a{padding:.75rem .8rem;font-size:1rem}
   body.nav-open{overflow:hidden}
   .grid-2,.grid-3{grid-template-columns:1fr}
