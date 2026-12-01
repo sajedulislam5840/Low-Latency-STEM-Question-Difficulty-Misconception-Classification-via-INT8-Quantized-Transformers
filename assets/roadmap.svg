@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="t d">
+<title id="t">30-day roadmap</title><desc id="d">Ten phases over 30 days: P0 cleanup, P1 data and environment checks, P2 TPU training, P3 INT8 quantization, P4 scalar engine, P5 SIMD integration, P6 experiments, P7 website, P8 report, P9 release. Currently Day 01.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141b3a"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f9bc0"/></marker>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}</style>
+<rect width="1200" height="370" rx="18" fill="url(#bg)"/><rect width="1200" height="370" rx="18" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="1199" height="369" rx="18" fill="none" stroke="#2a3560"/>
+<text x="600" y="42" font-size="26" fill="#e8ecf8" font-weight="800" text-anchor="middle" >30 days, 10 phases</text>
+<text x="600" y="64" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >Day 01 is 1 December 2026. Slips are recorded, not hidden.</text>
+<text x="78.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >1</text>
+<text x="114.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >2</text>
+<text x="150.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >3</text>
+<text x="186.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >4</text>
+<text x="222.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >5</text>
+<text x="258.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >6</text>
+<text x="294.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >7</text>
+<text x="330.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >8</text>
+<text x="366.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >9</text>
+<text x="402.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >10</text>
+<text x="438.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >11</text>
+<text x="474.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >12</text>
+<text x="510.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >13</text>
+<text x="546.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >14</text>
+<text x="582.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >15</text>
+<text x="618.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >16</text>
+<text x="654.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >17</text>
+<text x="690.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >18</text>
+<text x="726.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >19</text>
+<text x="762.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >20</text>
+<text x="798.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >21</text>
+<text x="834.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >22</text>
+<text x="870.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >23</text>
+<text x="906.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >24</text>
+<text x="942.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >25</text>
+<text x="978.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >26</text>
+<text x="1014.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >27</text>
+<text x="1050.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >28</text>
+<text x="1086.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >29</text>
+<text x="1122.0" y="222" font-size="10" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >30</text>
+<text x="60" y="244" font-size="11" fill="#8f9bc0" font-weight="normal" text-anchor="start" >1 Dec</text><text x="1140" y="244" font-size="11" fill="#8f9bc0" font-weight="normal" text-anchor="end" >30 Dec</text>
+<rect x="61" y="150" width="70" height="48" rx="8" fill="#fbbf24" fill-opacity=".85"/>
+<text x="96.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P0</text>
+<text x="96.0" y="96" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P0 Cleanup &amp; docs</text>
+<line x1="96.0" y1="102" x2="96.0" y2="150" stroke="#fbbf24" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="133" y="150" width="106" height="48" rx="8" fill="#fbbf24" fill-opacity=".85"/>
+<text x="186.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P1</text>
+<text x="186.0" y="126" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P1 Data &amp; env checks</text>
+<line x1="186.0" y1="132" x2="186.0" y2="150" stroke="#fbbf24" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="241" y="150" width="178" height="48" rx="8" fill="#a78bfa" fill-opacity=".85"/>
+<text x="330.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P2</text>
+<text x="330.0" y="96" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P2 TPU training</text>
+<line x1="330.0" y1="102" x2="330.0" y2="150" stroke="#a78bfa" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="421" y="150" width="106" height="48" rx="8" fill="#a78bfa" fill-opacity=".85"/>
+<text x="474.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P3</text>
+<text x="474.0" y="126" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P3 INT8 quantization</text>
+<line x1="474.0" y1="132" x2="474.0" y2="150" stroke="#a78bfa" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="529" y="150" width="142" height="48" rx="8" fill="#22d3ee" fill-opacity=".85"/>
+<text x="600.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P4</text>
+<text x="600.0" y="96" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P4 Scalar engine</text>
+<line x1="600.0" y1="102" x2="600.0" y2="150" stroke="#22d3ee" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="673" y="150" width="106" height="48" rx="8" fill="#22d3ee" fill-opacity=".85"/>
+<text x="726.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P5</text>
+<text x="726.0" y="126" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P5 SIMD integration</text>
+<line x1="726.0" y1="132" x2="726.0" y2="150" stroke="#22d3ee" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="781" y="150" width="142" height="48" rx="8" fill="#22d3ee" fill-opacity=".85"/>
+<text x="852.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P6</text>
+<text x="852.0" y="96" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P6 Experiments</text>
+<line x1="852.0" y1="102" x2="852.0" y2="150" stroke="#22d3ee" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="925" y="150" width="70" height="48" rx="8" fill="#34d399" fill-opacity=".85"/>
+<text x="960.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P7</text>
+<text x="960.0" y="126" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P7 Website</text>
+<line x1="960.0" y1="132" x2="960.0" y2="150" stroke="#34d399" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="997" y="150" width="106" height="48" rx="8" fill="#34d399" fill-opacity=".85"/>
+<text x="1050.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P8</text>
+<text x="1030" y="96" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="middle" >P8 Report</text>
+<line x1="1030" y1="102" x2="1030" y2="150" stroke="#34d399" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="1105" y="150" width="34" height="48" rx="8" fill="#34d399" fill-opacity=".85"/>
+<text x="1122.0" y="180" font-size="17" fill="#0b1020" font-weight="800" text-anchor="middle" >P9</text>
+<text x="1140" y="126" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="end" >P9 Release</text>
+<line x1="1122.0" y1="132" x2="1122.0" y2="150" stroke="#34d399" stroke-opacity=".6" stroke-dasharray="3 3"/>
+<rect x="0" y="146" width="40" height="56" fill="#fff" fill-opacity=".14" rx="6"><animate attributeName="x" values="20;1140;1140" keyTimes="0;.85;1" dur="8s" repeatCount="indefinite"/></rect>
+<circle cx="78.0" cy="254" r="5" fill="none" stroke="#fbbf24" stroke-width="2"><animate attributeName="r" values="5;16;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle>
+<path d="M78.0 290 L78.0 256" stroke="#fbbf24" stroke-width="2" marker-end="url(#arr)"/><text x="90.0" y="296" font-size="14" fill="#fbbf24" font-weight="700" text-anchor="start" >Day 01: planning</text>
+<rect x="60" y="330" width="14" height="14" rx="4" fill="#fbbf24"/><text x="82" y="342" font-size="13" fill="#8f9bc0" font-weight="600" text-anchor="start" >Setup</text>
+<rect x="180" y="330" width="14" height="14" rx="4" fill="#a78bfa"/><text x="202" y="342" font-size="13" fill="#8f9bc0" font-weight="600" text-anchor="start" >Model</text>
+<rect x="300" y="330" width="14" height="14" rx="4" fill="#22d3ee"/><text x="322" y="342" font-size="13" fill="#8f9bc0" font-weight="600" text-anchor="start" >Hardware</text>
+<rect x="420" y="330" width="14" height="14" rx="4" fill="#34d399"/><text x="442" y="342" font-size="13" fill="#8f9bc0" font-weight="600" text-anchor="start" >Delivery</text>
+</svg>

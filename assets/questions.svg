@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" width="1100" height="340" role="img" aria-labelledby="t d">
+<title id="t">The three research questions</title><desc id="d">Does the accelerator generalise to a different task, does it scale with network size, and what do memory and clock frequency cost?</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141b3a"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f9bc0"/></marker>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}</style>
+<rect width="1100" height="340" rx="18" fill="url(#bg)"/><rect width="1100" height="340" rx="18" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="1099" height="339" rx="18" fill="none" stroke="#2a3560"/>
+<text x="550" y="44" font-size="26" fill="#e8ecf8" font-weight="800" text-anchor="middle" >Three questions this project answers</text>
+<rect x="20" y="75" width="320" height="245" rx="14" fill="#151d3a" stroke="#22d3ee" stroke-opacity=".55"/>
+<text x="180" y="222" font-size="21" fill="#e8ecf8" font-weight="800" text-anchor="middle" >Does it generalise?</text>
+<text x="180" y="247" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >A different task and dataset: particle-collision</text>
+<text x="180" y="266" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >events instead of handwritten digits.</text>
+<rect x="99.0" y="283" width="162" height="24" rx="12" fill="#22d3ee" fill-opacity=".15" stroke="#22d3ee"/><text x="180" y="300" font-size="12" fill="#22d3ee" font-weight="700" text-anchor="middle" >research question</text>
+<rect x="390" y="75" width="320" height="245" rx="14" fill="#151d3a" stroke="#34d399" stroke-opacity=".55"/>
+<text x="550" y="222" font-size="21" fill="#e8ecf8" font-weight="800" text-anchor="middle" >Does it scale?</text>
+<text x="550" y="247" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >Three network sizes, from about 6 thousand</text>
+<text x="550" y="266" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >to 670 thousand multiply-accumulates.</text>
+<rect x="529.0" y="283" width="42" height="24" rx="12" fill="#34d399" fill-opacity=".15" stroke="#34d399"/><text x="550" y="300" font-size="12" fill="#34d399" font-weight="700" text-anchor="middle" >H1</text>
+<rect x="760" y="75" width="320" height="245" rx="14" fill="#151d3a" stroke="#a78bfa" stroke-opacity=".55"/>
+<text x="920" y="222" font-size="21" fill="#e8ecf8" font-weight="800" text-anchor="middle" >What does it cost?</text>
+<text x="920" y="247" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >Memory capacity, memory latency and clock</text>
+<text x="920" y="266" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >frequency can eat into the cycle speed-up.</text>
+<rect x="859.0" y="283" width="122" height="24" rx="12" fill="#a78bfa" fill-opacity=".15" stroke="#a78bfa"/><text x="920" y="300" font-size="12" fill="#a78bfa" font-weight="700" text-anchor="middle" >H2 · H3 · H4</text>
+<rect x="60" y="105" width="95" height="62" rx="8" fill="#0b1020" stroke="#8f9bc0"/><text x="107" y="132" font-size="14" fill="#e8ecf8" font-weight="700" text-anchor="middle" >MNIST</text><text x="107" y="152" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >784 → 10</text>
+<rect x="205" y="105" width="95" height="62" rx="8" fill="#0b1020" stroke="#22d3ee"/><text x="252" y="132" font-size="14" fill="#22d3ee" font-weight="700" text-anchor="middle" >HIGGS</text><text x="252" y="152" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="middle" class="m" >28 → 2</text>
+<path d="M160 136 L200 136" stroke="#8f9bc0" stroke-width="2" marker-end="url(#arr)"/>
+<circle r="4" fill="#22d3ee" filter="url(#glow)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M160,136 L198,136"/></circle>
+<text x="180" y="190" font-size="22" fill="#22d3ee" font-weight="800" text-anchor="middle" >?</text>
+<rect x="475" y="152" width="40" height="26" rx="6" fill="#34d399" fill-opacity=".9"><animate attributeName="height" values="0;26;26;0" keyTimes="0;.4;.9;1" dur="3.4s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="y" values="178;152;152;178" keyTimes="0;.4;.9;1" dur="3.4s" begin="0.0s" repeatCount="indefinite"/></rect>
+<text x="495" y="196" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" >S</text>
+<rect x="530" y="126" width="40" height="52" rx="6" fill="#34d399" fill-opacity=".9"><animate attributeName="height" values="0;52;52;0" keyTimes="0;.4;.9;1" dur="3.4s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="y" values="178;126;126;178" keyTimes="0;.4;.9;1" dur="3.4s" begin="0.3s" repeatCount="indefinite"/></rect>
+<text x="550" y="196" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" >M</text>
+<rect x="585" y="94" width="40" height="84" rx="6" fill="#34d399" fill-opacity=".9"><animate attributeName="height" values="0;84;84;0" keyTimes="0;.4;.9;1" dur="3.4s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="y" values="178;94;94;178" keyTimes="0;.4;.9;1" dur="3.4s" begin="0.6s" repeatCount="indefinite"/></rect>
+<text x="605" y="196" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" >L</text>
+<circle cx="920" cy="138" r="38" fill="#0b1020" stroke="#a78bfa" stroke-width="2.5"/>
+<g transform="translate(920 138)"><line x1="0" y1="0" x2="0" y2="-28" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/></line><circle r="4" fill="#a78bfa"/></g>
+<rect x="810" y="118" width="46" height="40" rx="6" fill="none" stroke="#8f9bc0"/><text x="833" y="143" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" >RAM</text>
+<text x="1015" y="143" font-size="13" fill="#8f9bc0" font-weight="700" text-anchor="middle" >MHz</text>
+</svg>

@@ -1,0 +1,90 @@
+# =====================================================================
+# Rules are directory-specific on purpose. There is no global exclusion
+# of *.csv or *.log, so experiment CSV files, benchmark JSON files and
+# small verification logs stay trackable wherever they are placed,
+# except inside the excluded directories below.
+# =====================================================================
+
+# ---- Credentials (never commit) ----
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials.json
+*.token
+.github_token
+colab_secrets*
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---- Raw and processed datasets (large; fetched and produced by scripts) ----
+data/raw/
+data/processed/
+data/interim/
+data/cache/
+
+# ---- Large checkpoints and training run output ----
+# Checkpoints live on persistent storage outside Git; their SHA-256 sums go in artifacts/manifests/.
+checkpoints/
+artifacts/checkpoints/
+training/runs/
+tensorboard/
+saved_model/
+saved_models/
+*.keras
+*.h5
+*.ckpt
+*.ckpt.*
+*.tfrecord
+*.tfrecord.*
+
+# ---- Raw logs and temporary files ----
+logs/raw/
+logs/tmp/
+experiments/**/raw_logs/
+tmp/
+temp/
+*.tmp
+*.swp
+
+# ---- Build and simulation output ----
+build/
+dist/
+obj_dir/
+sim_build/
+firmware/build/
+*.o
+*.elf
+*.vcd
+*.fst
+
+# ---- Archives and backup bundles ----
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.bundle
+
+# ---- Editor and OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =====================================================================
+# Intentionally tracked (not ignored by any rule above)
+# =====================================================================
+# experiments/**/*.csv          experiment results
+# results/**/*.json             benchmark and evaluation JSON
+# logs/verification/*.log       small verification logs
+# docs/report/figures/*         generated report figures
+# artifacts/manifests/*         artifact manifests with checksums
+# web/ and generated firmware inputs small enough to review

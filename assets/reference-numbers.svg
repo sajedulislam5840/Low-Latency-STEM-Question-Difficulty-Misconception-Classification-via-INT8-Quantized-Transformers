@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" role="img" aria-labelledby="t d">
+<title id="t">Quoted reference figures and what is still unknown</title><desc id="d">Quoted from the earlier riscv-edge-ai project: 4.47x fewer cycles on one MNIST network, hardware cost and clock figures, and an estimated 3.8x time speed-up. The results for this project are not yet measured.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141b3a"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f9bc0"/></marker>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}</style>
+<rect width="1100" height="500" rx="18" fill="url(#bg)"/><rect width="1100" height="500" rx="18" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="1099" height="499" rx="18" fill="none" stroke="#2a3560"/>
+<rect x="20" y="18" width="1060" height="46" rx="10" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".7"/>
+<text x="550" y="40" font-size="15" fill="#fbbf24" font-weight="800" text-anchor="middle" letter-spacing="1">QUOTED REFERENCE: riscv-edge-ai, MNIST 784-128-10 network</text>
+<text x="550" y="57" font-size="12" fill="#e8d9a8" font-weight="normal" text-anchor="middle" >These are results of the earlier project, not of this one. They were not re-run here.</text>
+<rect x="20" y="80" width="530" height="215" rx="14" fill="#151d3a" stroke="#2a3560"/>
+<text x="40" y="108" font-size="17" fill="#e8ecf8" font-weight="700" text-anchor="start" >Clock cycles per inference</text><text x="40" y="126" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="start" >RTL simulation, no wait states. Lower is better.</text>
+<text x="40" y="156" font-size="12" fill="#8f9bc0" font-weight="600" text-anchor="start" >Scalar, unrolled</text><text x="520" y="156" font-size="13" fill="#fb7185" font-weight="800" text-anchor="end" class="m" >2,583,289</text>
+<rect x="40" y="162" width="480" height="26" rx="6" fill="#fb7185" fill-opacity=".85"><animate attributeName="width" values="0;480;480" keyTimes="0;.35;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="40" y="214" font-size="12" fill="#8f9bc0" font-weight="600" text-anchor="start" >SIMD MAC, unrolled</text><text x="520" y="214" font-size="13" fill="#22d3ee" font-weight="800" text-anchor="end" class="m" >577,451</text>
+<rect x="40" y="220" width="107" height="26" rx="6" fill="#22d3ee"><animate attributeName="width" values="0;107;107" keyTimes="0;.35;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="520" y="272" font-size="40" fill="#34d399" font-weight="800" text-anchor="end" >4.47×</text><text x="520" y="290" font-size="13" fill="#34d399" font-weight="700" text-anchor="end" >fewer cycles</text>
+<text x="40" y="282" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="start" >With 16 memory wait states: 4.27× fewer.</text>
+<rect x="570" y="80" width="510" height="215" rx="14" fill="#151d3a" stroke="#2a3560"/>
+<text x="590" y="108" font-size="17" fill="#e8ecf8" font-weight="700" text-anchor="start" >Hardware cost of the complete core</text><text x="590" y="126" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="start" >ECP5, Yosys synthesis. Fmax is the best of three placement seeds.</text>
+<text x="590" y="155" font-size="13" fill="#e8ecf8" font-weight="700" text-anchor="start" >LUT4</text><text x="590" y="169" font-size="11" fill="#22d3ee" font-weight="700" text-anchor="start" >+545</text>
+<rect x="690" y="144" width="171.8" height="9" rx="4" fill="#fff" fill-opacity=".28"/>
+<rect x="690" y="157" width="220.0" height="9" rx="4" fill="#22d3ee"><animate attributeName="width" values="0;220.0;220.0" keyTimes="0;.35;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="1065" y="161" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="end" class="m" >1,942 → 2,487</text>
+<text x="590" y="189" font-size="13" fill="#e8ecf8" font-weight="700" text-anchor="start" >Flip-flops</text><text x="590" y="203" font-size="11" fill="#22d3ee" font-weight="700" text-anchor="start" >+34</text>
+<rect x="690" y="178" width="212.2" height="9" rx="4" fill="#fff" fill-opacity=".28"/>
+<rect x="690" y="191" width="220.0" height="9" rx="4" fill="#22d3ee"><animate attributeName="width" values="0;220.0;220.0" keyTimes="0;.35;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="1065" y="195" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="end" class="m" >924 → 958</text>
+<text x="590" y="223" font-size="13" fill="#e8ecf8" font-weight="700" text-anchor="start" >DSP blocks</text><text x="590" y="237" font-size="11" fill="#22d3ee" font-weight="700" text-anchor="start" >+4</text>
+<rect x="690" y="212" width="110.0" height="9" rx="4" fill="#fff" fill-opacity=".28"/>
+<rect x="690" y="225" width="220.0" height="9" rx="4" fill="#22d3ee"><animate attributeName="width" values="0;220.0;220.0" keyTimes="0;.35;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="1065" y="229" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="end" class="m" >4 → 8</text>
+<text x="590" y="257" font-size="13" fill="#e8ecf8" font-weight="700" text-anchor="start" >Fmax</text><text x="590" y="271" font-size="11" fill="#fb7185" font-weight="700" text-anchor="start" >−14%</text>
+<rect x="690" y="246" width="220.0" height="9" rx="4" fill="#fff" fill-opacity=".28"/>
+<rect x="690" y="259" width="188.9" height="9" rx="4" fill="#fb7185"><animate attributeName="width" values="0;188.9;188.9" keyTimes="0;.35;1" dur="5s" repeatCount="indefinite"/></rect>
+<text x="1065" y="263" font-size="13" fill="#e8ecf8" font-weight="600" text-anchor="end" class="m" >84.8 → 72.8 MHz</text>
+<text x="590" y="288" font-size="11" fill="#8f9bc0" font-weight="normal" text-anchor="start" >Grey bar = core without the unit. Colour bar = core with the unit.</text>
+<rect x="20" y="312" width="530" height="170" rx="14" fill="#151d3a" stroke="#2a3560"/>
+<text x="40" y="340" font-size="17" fill="#e8ecf8" font-weight="700" text-anchor="start" >From cycles to estimated time</text>
+<text x="40" y="375" font-size="19" fill="#34d399" font-weight="800" text-anchor="start" class="m" >4.47× cycles × (72.8 ÷ 84.8 MHz) ≈ 3.8×</text>
+<text x="40" y="397" font-size="12" fill="#8f9bc0" font-weight="normal" text-anchor="start" >An estimate (30.5 ms vs 7.9 ms), not a measurement.</text>
+<text x="40" y="430" font-size="13" fill="#e8ecf8" font-weight="normal" text-anchor="start" >Break-even: the unit only wins in time if its cycle</text>
+<text x="40" y="449" font-size="13" fill="#e8ecf8" font-weight="normal" text-anchor="start" >speed-up exceeds 84.8 ÷ 72.8 = 1.16× (computed here).</text>
+<rect x="570" y="312" width="510" height="170" rx="14" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="640" y="415" font-size="86" font-weight="800" fill="#fbbf24" text-anchor="middle">?<animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></text>
+<text x="710" y="352" font-size="14" fill="#fbbf24" font-weight="800" text-anchor="start" letter-spacing="2">THIS PROJECT</text>
+<text x="710" y="382" font-size="14" fill="#e8ecf8" font-weight="600" text-anchor="start" >Cycle speed-up on HIGGS MLPs</text>
+<text x="710" y="402" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="start" >Small, Medium and Large sizes</text>
+<text x="710" y="430" font-size="14" fill="#e8ecf8" font-weight="600" text-anchor="start" >Estimated time speed-up per size</text>
+<text x="710" y="456" font-size="14" fill="#fbbf24" font-weight="700" text-anchor="start" >Status: not measured</text>
+</svg>

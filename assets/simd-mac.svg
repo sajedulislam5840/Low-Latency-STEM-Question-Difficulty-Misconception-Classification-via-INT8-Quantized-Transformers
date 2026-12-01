@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="t d">
+<title id="t">How the 4-lane SIMD MAC works</title><desc id="d">Four INT8 activation and weight pairs are multiplied in parallel and summed into one INT32 accumulator in a single instruction. Example: 60 minus 63 minus 100 plus 33 equals minus 70.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141b3a"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f9bc0"/></marker>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+</defs>
+<style>text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}</style>
+<rect width="1000" height="500" rx="18" fill="url(#bg)"/><rect width="1000" height="500" rx="18" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="999" height="499" rx="18" fill="none" stroke="#2a3560"/>
+<text x="500" y="48" font-size="28" fill="#e8ecf8" font-weight="800" text-anchor="middle" >One instruction. Four multiplies. One sum.</text>
+<text x="500" y="76" font-size="14" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >Illustrative values. A plain RV32IM core multiplies one pair at a time.</text>
+<text x="500" y="96" font-size="14" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >The custom SIMD MAC does all four products and their sum in a single instruction.</text>
+<text x="82" y="132" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" letter-spacing="1">4 × INT8 inputs</text>
+<text x="282" y="132" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" letter-spacing="1">multiply</text>
+<text x="440" y="132" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" letter-spacing="1">4 products</text>
+<text x="640" y="132" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" letter-spacing="1">add</text>
+<text x="875" y="132" font-size="12" fill="#8f9bc0" font-weight="700" text-anchor="middle" letter-spacing="1">INT32 accumulator</text>
+<rect x="40" y="143" width="84" height="23" rx="6" fill="#151d3a" stroke="#22d3ee" stroke-opacity=".6"/><text x="82" y="159" font-size="13" fill="#22d3ee" font-weight="600" text-anchor="middle" class="m" >a0 = 12</text>
+<rect x="40" y="174" width="84" height="23" rx="6" fill="#151d3a" stroke="#a78bfa" stroke-opacity=".6"/><text x="82" y="190" font-size="13" fill="#a78bfa" font-weight="600" text-anchor="middle" class="m" >w0 = 5</text>
+<path d="M124 155 L262 166 M124 185 L262 174" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<circle cx="282" cy="170" r="20" fill="#0b1020" stroke="#fbbf24" stroke-width="2"/><text x="282" y="177" font-size="22" fill="#fbbf24" font-weight="700" text-anchor="middle" >×</text>
+<path d="M302 170 L400 170" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<rect x="400" y="154" width="80" height="32" rx="7" fill="#151d3a" stroke="#fbbf24" stroke-opacity=".7"/>
+<text x="440" y="175" font-size="15" fill="#fbbf24" font-weight="700" text-anchor="middle" class="m" opacity="0">60<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.22;.27;.95;1" dur="4.5s" repeatCount="indefinite"/></text>
+<path d="M480 170 C550 170 550 275.0 612 275.0" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<rect x="40" y="213" width="84" height="23" rx="6" fill="#151d3a" stroke="#22d3ee" stroke-opacity=".6"/><text x="82" y="229" font-size="13" fill="#22d3ee" font-weight="600" text-anchor="middle" class="m" >a1 = −7</text>
+<rect x="40" y="244" width="84" height="23" rx="6" fill="#151d3a" stroke="#a78bfa" stroke-opacity=".6"/><text x="82" y="260" font-size="13" fill="#a78bfa" font-weight="600" text-anchor="middle" class="m" >w1 = 9</text>
+<path d="M124 225 L262 236 M124 255 L262 244" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<circle cx="282" cy="240" r="20" fill="#0b1020" stroke="#fbbf24" stroke-width="2"/><text x="282" y="247" font-size="22" fill="#fbbf24" font-weight="700" text-anchor="middle" >×</text>
+<path d="M302 240 L400 240" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<rect x="400" y="224" width="80" height="32" rx="7" fill="#151d3a" stroke="#fbbf24" stroke-opacity=".7"/>
+<text x="440" y="245" font-size="15" fill="#fbbf24" font-weight="700" text-anchor="middle" class="m" opacity="0">−63<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.22;.27;.95;1" dur="4.5s" repeatCount="indefinite"/></text>
+<path d="M480 240 C550 240 550 275.0 612 275.0" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<rect x="40" y="283" width="84" height="23" rx="6" fill="#151d3a" stroke="#22d3ee" stroke-opacity=".6"/><text x="82" y="299" font-size="13" fill="#22d3ee" font-weight="600" text-anchor="middle" class="m" >a2 = 25</text>
+<rect x="40" y="314" width="84" height="23" rx="6" fill="#151d3a" stroke="#a78bfa" stroke-opacity=".6"/><text x="82" y="330" font-size="13" fill="#a78bfa" font-weight="600" text-anchor="middle" class="m" >w2 = −4</text>
+<path d="M124 295 L262 306 M124 325 L262 314" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<circle cx="282" cy="310" r="20" fill="#0b1020" stroke="#fbbf24" stroke-width="2"/><text x="282" y="317" font-size="22" fill="#fbbf24" font-weight="700" text-anchor="middle" >×</text>
+<path d="M302 310 L400 310" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<rect x="400" y="294" width="80" height="32" rx="7" fill="#151d3a" stroke="#fbbf24" stroke-opacity=".7"/>
+<text x="440" y="315" font-size="15" fill="#fbbf24" font-weight="700" text-anchor="middle" class="m" opacity="0">−100<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.22;.27;.95;1" dur="4.5s" repeatCount="indefinite"/></text>
+<path d="M480 310 C550 310 550 275.0 612 275.0" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<rect x="40" y="353" width="84" height="23" rx="6" fill="#151d3a" stroke="#22d3ee" stroke-opacity=".6"/><text x="82" y="369" font-size="13" fill="#22d3ee" font-weight="600" text-anchor="middle" class="m" >a3 = 3</text>
+<rect x="40" y="384" width="84" height="23" rx="6" fill="#151d3a" stroke="#a78bfa" stroke-opacity=".6"/><text x="82" y="400" font-size="13" fill="#a78bfa" font-weight="600" text-anchor="middle" class="m" >w3 = 11</text>
+<path d="M124 365 L262 376 M124 395 L262 384" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<circle cx="282" cy="380" r="20" fill="#0b1020" stroke="#fbbf24" stroke-width="2"/><text x="282" y="387" font-size="22" fill="#fbbf24" font-weight="700" text-anchor="middle" >×</text>
+<path d="M302 380 L400 380" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<rect x="400" y="364" width="80" height="32" rx="7" fill="#151d3a" stroke="#fbbf24" stroke-opacity=".7"/>
+<text x="440" y="385" font-size="15" fill="#fbbf24" font-weight="700" text-anchor="middle" class="m" opacity="0">33<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.22;.27;.95;1" dur="4.5s" repeatCount="indefinite"/></text>
+<path d="M480 380 C550 380 550 275.0 612 275.0" stroke="#8f9bc0" stroke-opacity=".5" fill="none"/>
+<path d="M668 275.0 L790 275.0" stroke="#8f9bc0" stroke-opacity=".5" fill="none" marker-end="url(#arr)"/>
+<circle cx="640" cy="275.0" r="28" fill="#0b1020" stroke="#34d399" stroke-width="2.5"><animate attributeName="r" values="28;28;34;28;28" keyTimes="0;.42;.46;.52;1" dur="4.5s" repeatCount="indefinite"/></circle><text x="640" y="284.0" font-size="28" fill="#34d399" font-weight="700" text-anchor="middle" >Σ</text>
+<rect x="790" y="243.0" width="170" height="64" rx="10" fill="#151d3a" stroke="#34d399" stroke-width="1.5"/><text x="805" y="263.0" font-size="11" fill="#8f9bc0" font-weight="600" text-anchor="start" >acc (INT32)</text>
+<text x="875" y="297.0" font-size="28" fill="#34d399" font-weight="800" text-anchor="middle" class="m" opacity="0">−70<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.54;.6;.95;1" dur="4.5s" repeatCount="indefinite"/></text>
+<circle r="5" fill="#22d3ee" filter="url(#glow)" opacity="0"><animateMotion dur="4.5s" repeatCount="indefinite" path="M124,170 L282,170 L480,170 C550,170 550,275.0 612,275.0 L790,275.0" keyTimes="0;.55;1" keyPoints="0;1;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.52;.56;1" dur="4.5s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#22d3ee" filter="url(#glow)" opacity="0"><animateMotion dur="4.5s" repeatCount="indefinite" path="M124,240 L282,240 L480,240 C550,240 550,275.0 612,275.0 L790,275.0" keyTimes="0;.55;1" keyPoints="0;1;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.52;.56;1" dur="4.5s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#22d3ee" filter="url(#glow)" opacity="0"><animateMotion dur="4.5s" repeatCount="indefinite" path="M124,310 L282,310 L480,310 C550,310 550,275.0 612,275.0 L790,275.0" keyTimes="0;.55;1" keyPoints="0;1;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.52;.56;1" dur="4.5s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#22d3ee" filter="url(#glow)" opacity="0"><animateMotion dur="4.5s" repeatCount="indefinite" path="M124,380 L282,380 L480,380 C550,380 550,275.0 612,275.0 L790,275.0" keyTimes="0;.55;1" keyPoints="0;1;1" calcMode="linear"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.52;.56;1" dur="4.5s" repeatCount="indefinite"/></circle>
+<text x="500" y="445" font-size="22" fill="#e8ecf8" text-anchor="middle" class="m" opacity="0">60 + (−63) + (−100) + 33 = −70<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.54;.6;.95;1" dur="4.5s" repeatCount="indefinite"/></text>
+<text x="500" y="478" font-size="13" fill="#8f9bc0" font-weight="normal" text-anchor="middle" >Four 8-bit pairs in a 32-bit word become one 32-bit sum, the same result as four separate multiply-adds.</text>
+</svg>
