@@ -6,7 +6,7 @@ Day 01 is 1 December 2026, so Day 30 is 30 December 2026. The plan is indexed by
 
 ## How to read this plan
 
-**Status values:** `Not started` · `In progress` · `Done`. A sub-phase is `Done` only when its completion gate has passed and the evidence is recorded in PROGRESS.md.
+**Status values:** `Not started` · `In progress` · `Done` (shown as `Complete` with a date in the phase overview). A sub-phase is `Done` only when its completion gate has passed and the evidence is recorded in PROGRESS.md.
 
 **Sub-phase format.** Every sub-phase lists: Objective, Tasks, Deliverables, Dependencies, Verification, Completion gate.
 
@@ -97,7 +97,7 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 
 | Phase | Days | Dates | Focus | Status |
 |---|---|---|---|---|
-| P0 | 01-02 | 1-2 Dec | Cleanup and documentation | In progress |
+| P0 | 01-02 | 1-2 Dec | Cleanup and documentation | Complete — 1 December 2026 |
 | P1 | 03-05 | 3-5 Dec | Dataset and environment verification | Not started |
 | P2 | 06-10 | 6-10 Dec | TPU training and FP32 evaluation | Not started |
 | P3 | 11-13 | 11-13 Dec | INT8 quantization and verification | Not started |
