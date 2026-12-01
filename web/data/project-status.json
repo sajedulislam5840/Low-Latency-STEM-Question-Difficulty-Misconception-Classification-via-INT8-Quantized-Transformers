@@ -7,11 +7,11 @@
   "day_note": "The day number is maintained by the owner in this file. It is not computed from the clock, and no phase changes status because a date passed.",
   "updated": "2026-12-01",
   "last_verified_remote": {
-    "commit": "5f8025cbd08e24808d9546609a71c0c2e2e681d0",
+    "commit": "1c561430a7a46b7c221c72cefd04154105c35959",
     "verified_on": "2026-12-01",
-    "method": "git clone of main and git ls-remote, then the repository page loaded in a browser"
+    "method": "git clone of main and git ls-remote. The public site was fetched over HTTPS and compared file by file with this commit. github.com pages could not be loaded from the build environment."
   },
-  "headline": "Planning stage. The repository and a website skeleton exist. No dataset has been downloaded, no model trained, no hardware integrated and no experiment run, so this project has no results.",
+  "headline": "Planning stage. An early website preview is public. No dataset has been downloaded, no model trained, no hardware integrated and no experiment run, so this project has no results.",
   "phases": [
     {
       "id": "P0",
@@ -21,9 +21,9 @@
         "start": 1,
         "end": 2
       },
-      "status": "in_progress",
+      "status": "awaiting_review",
       "evidence": [
-        "P0.1-A to P0.1-C complete; P0.2-A awaiting owner review."
+        "P0.1-A to P0.1-C and P0.2-A complete; P0.2-B (publication of the preview link) awaiting owner confirmation."
       ],
       "subphases": [
         {
@@ -54,9 +54,17 @@
         {
           "id": "P0.2-A",
           "name": "Website scaffolding",
+          "status": "complete",
+          "evidence": [
+            "Scaffold published in commit 1c56143; owner ran the manual Pages workflow; the public preview was checked on 2026-12-01: HTTP 200, 12 site files byte-identical to the commit, 81 browser checks passed on the public URL (Chromium only)."
+          ]
+        },
+        {
+          "id": "P0.2-B",
+          "name": "Website preview and Day 01 closure",
           "status": "awaiting_review",
           "evidence": [
-            "Scaffold implemented and checked locally; not deployed; waiting for the owner's review (PROGRESS.md)."
+            "Dashboard link and badge added to the README and a GitHub link to the site; waiting for the push, a redeploy of the updated site, and owner confirmation."
           ]
         }
       ]

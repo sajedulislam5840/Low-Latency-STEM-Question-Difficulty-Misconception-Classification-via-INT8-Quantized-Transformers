@@ -150,9 +150,18 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 - **Dependencies:** P0.1-C.
 - **Verification:** Page loads locally with no dependency on third-party services; every section is present; no placeholder number resembles a result.
 - **Completion gate:** Skeleton committed; PROGRESS.md updated.
-- **Status:** Implemented and tested locally; awaiting owner review. Not deployed. See [web/README.md](web/README.md) and PROGRESS.md.
+- **Status:** Done. Published in commit `1c56143`; the owner ran the manual Pages workflow and the public preview was verified on 1 December 2026 (see PROGRESS.md). Evidence is limited to Chromium. See [web/README.md](web/README.md).
 
-**P0 phase gate:** Repository reset and published with the six files, credential scan clean, website skeleton building locally.
+### P0.2-B Website preview and Day 01 closure
+- **Objective:** Confirm the early preview is publicly reachable and make it discoverable, then close Day 01 truthfully.
+- **Tasks:** Verify the deployed site against the repository; add a dashboard link and badge to the README and a link back to GitHub from the site; record status; publish by a normal fast-forward push; redeploy with the existing manual workflow.
+- **Deliverables:** README link and badge, updated progress records, a verified push.
+- **Dependencies:** P0.2-A.
+- **Verification:** Public URL returns 200 and its files match the commit; browser checks pass on the public URL; remote HEAD equals the local commit after the push; no force-push; commit metadata has no automatic co-author trailer.
+- **Completion gate:** Push verified, updated site redeployed by the owner, owner confirms.
+- **Status:** Awaiting owner confirmation. This is an **early preview**. The final dashboard (data binding, interactive SIMD demonstration, browser inference, final results, report delivery) remains the work of P7 and P8 and is not done.
+
+**P0 phase gate:** Repository reset and published, credential scan clean, website skeleton built and publicly reachable as an early preview. Met in substance on Day 01; recorded as complete only after P0.2-B is confirmed.
 
 ---
 

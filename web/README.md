@@ -1,6 +1,8 @@
-# Research dashboard (P0.2-A scaffold)
+# Research dashboard (early preview)
 
-A static site: HTML, CSS and vanilla JavaScript (ES modules). No build step, no framework, no backend, no database, no API key, no third-party request. **Status: scaffold, not deployed.** This project has no results yet, so every result slot says so.
+Live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/>. This is the **early preview** from P0.2. The final dashboard is scheduled for P7.
+
+A static site: HTML, CSS and vanilla JavaScript (ES modules). No build step, no framework, no backend, no database, no API key, no third-party request. **Status: early preview, public.** This project has no results yet, so every result slot says so.
 
 ## Run locally
 
@@ -61,9 +63,9 @@ A missing value is `null` with a reason, never `0`. Verification `pass` needs a 
 2. In the same commit, set that entry's `available` to `true` in `data/manifest.json` (and make `path` point at the file).
 3. Bind the section to the data in `js/app.js` and remove the empty-state frame. The report builds from the same results file, so the site and the report cannot disagree.
 
-## Deployment (not done in P0.2-A)
+## Deployment
 
-`.github/workflows/deploy-pages.yml` runs only when started by hand. By default it runs the tests and stops. It publishes only if "deploy" is ticked, and then only if the owner has set *Settings → Pages → Source: GitHub Actions*. The workflow does not change any setting. Real deployment is sub-phase P7-D, which is a manual owner step; action pins should be re-resolved then.
+`.github/workflows/deploy-pages.yml` runs only when started by hand. By default it runs the tests and stops. It publishes only if "deploy" is ticked, and then only if the owner has set *Settings → Pages → Source: GitHub Actions*. The workflow does not change any setting. The early preview was deployed this way on 1 December 2026 (owner-run). Final deployment sign-off is sub-phase P7-D, a manual owner step; the action pins should be re-resolved then.
 
 ## Known limitations
 

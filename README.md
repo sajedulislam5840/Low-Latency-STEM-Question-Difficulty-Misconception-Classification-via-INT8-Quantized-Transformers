@@ -4,7 +4,11 @@
 
 <p align="center"><b>A 30-day, measurement-first study of whether a custom RISC-V instruction keeps paying off as the neural network grows.</b></p>
 
-> **Status: planning.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. A static dashboard skeleton exists in `web/` but is not deployed. There is no live demo, CI badge or published report yet, and none is linked.
+<p align="center"><a href="https://sajedulislam5840.github.io/riscv-int8-benchmark/"><img src="assets/badge-dashboard.svg" alt="Live research dashboard: open the project website" width="420"></a></p>
+
+<p align="center"><b><a href="https://sajedulislam5840.github.io/riscv-int8-benchmark/">Live Research Dashboard</a></b> &middot; early preview from phase P0.2: the plan, the model arithmetic and empty result slots. It contains no results. The final dashboard is scheduled for P7.</p>
+
+> **Status: planning.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. An early preview of the dashboard is live (link above); it shows the plan and labelled empty slots, not results, and the final dashboard is scheduled for P7. There is no CI badge or published report yet, and none is linked.
 
 > **About this repository.** It previously held an unrelated project. By owner decision on 1 December 2026 that project and its history were removed, so the history here starts with this project's documentation. See [docs/PROVENANCE.md](docs/PROVENANCE.md).
 
@@ -346,7 +350,7 @@ Website scaffolding begins in sub-phase P0.2, and website data is updated throug
 
 ## 10. Website plan
 
-A static research dashboard on GitHub Pages. It will not exist until it is deployed, and no link is given before then. Scaffolding begins in P0.2 with all ten sections present as clearly marked empty states. Data is added as each phase produces it.
+A static research dashboard on GitHub Pages: <https://sajedulislam5840.github.io/riscv-int8-benchmark/>. **An early preview has been live since 1 December 2026 (P0.2).** It has all ten sections as clearly marked empty states, derived model arithmetic, and the quoted reference figures in a separate labelled block. It contains no result of this project. Data is added as each phase produces it, and the **final** dashboard (data binding, interactive SIMD demonstration, browser inference, deployment sign-off) is scheduled for P7.
 
 | # | Section | Content | Data arrives |
 |---|---|---|---|
@@ -389,7 +393,7 @@ As of Day 01 of 30:
 | Repository renamed to `riscv-int8-benchmark` | Done |
 | Repository reset to documentation only (P0.1-C) | Done: the history starts with this project's documentation |
 | Documentation package | Done |
-| Website scaffold (P0.2-A) | Built and tested locally, not deployed, awaiting owner review: see [web/README.md](web/README.md) |
+| Website, early preview (P0.2-A, P0.2-B) | Live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/>; plan and empty result slots only. Final dashboard is P7. See [web/README.md](web/README.md) |
 | Dataset | Not downloaded |
 | Models | Not trained |
 | Hardware submodule | Not added |
@@ -438,7 +442,7 @@ quantization/                 INT8 conversion, integer reference         (planne
 firmware/                     configurable inference engine              (planned)
 third_party/riscv-edge-ai/    pinned submodule, added in P4-A            (planned)
 experiments/                  protocols, scripts, CSV and JSON results   (planned)
-web/                          static research dashboard, not deployed    (scaffold present)
+web/                          static research dashboard, early preview   (live; final version in P7)
 schemas/                      JSON Schemas for the data contracts, present
 tests/web/                    contract, arithmetic and browser checks, present
 .github/workflows/            manual Pages workflow, deploys nothing by itself, present

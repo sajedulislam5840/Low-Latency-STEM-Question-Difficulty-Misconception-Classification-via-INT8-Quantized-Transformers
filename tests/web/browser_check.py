@@ -1,6 +1,6 @@
 """Browser checks for the static site. Serves web/ under a repository-style prefix
 (/riscv-int8-benchmark/) to mimic GitHub Pages, then drives Chromium.
-Usage: python3 tests/web/browser_check.py [screenshot_dir]
+Usage: [SITE_URL=https://host/repo/] python3 tests/web/browser_check.py [screenshot_dir]
 """
 import http.server, os, socketserver, sys, tempfile, threading, json, re
 from pathlib import Path
@@ -23,7 +23,9 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = socketserver.TCPServer(("127.0.0.1", 0), H); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-BASE = f"http://127.0.0.1:{port}{PREFIX}"
+LIVE = os.environ.get("SITE_URL")  # e.g. https://user.github.io/repo/ to test a deployed site
+BASE = LIVE if LIVE else f"http://127.0.0.1:{port}{PREFIX}"
+ORIGIN = "/".join(BASE.split("/")[:3])
 
 NAV = ["overview","dataset","training","models","quantization","simd","benchmarks","inference","timeline","report"]
 
@@ -35,7 +37,7 @@ def new_page(b, w=1440, h=900, block=None):
     p.on("requestfailed", lambda r: log["failed"].append(r.url))
     def resp(r):
         if r.status >= 400: log["bad"].append((r.status, r.url))
-        if not r.url.startswith(f"http://127.0.0.1:{port}") and not r.url.startswith("data:"): log["external"].append(r.url)
+        if not r.url.startswith(ORIGIN) and not r.url.startswith("data:"): log["external"].append(r.url)
     p.on("response", resp)
     if block: p.route(block, lambda route: route.fulfill(status=404, body="nope"))
     return ctx, p, log

@@ -386,6 +386,26 @@ def divider():
         f.write(s)
 
 
-for fn in (hero, simd, sv, pipeline, models, reference, roadmap, questions, status, divider):
+# ---------------------------------------------------------------- dashboard badge (small, own background)
+def badge_dashboard():
+    w, h = 420, 56
+    s = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Live research dashboard: open the project website">
+<title>Live research dashboard</title>
+<style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}</style>
+<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" fill="{BG}" stroke="{CY}"/>
+<rect x="1" y="1" width="150" height="{h-2}" rx="11" fill="{PANEL}"/>
+<circle cx="26" cy="28" r="5" fill="{GR}"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
+<text x="40" y="33" font-size="13" font-weight="700" fill="{GR}" class="m" letter-spacing="1">LIVE</text>
+<text x="84" y="33" font-size="13" font-weight="700" fill="{TX}" class="m" letter-spacing="1">WEB</text>
+<text x="170" y="25" font-size="15" font-weight="700" fill="{TX}">Research Dashboard</text>
+<text x="170" y="43" font-size="12" fill="{MU}">Planning-stage preview, no results yet</text>
+<path d="M392 22l8 6-8 6" fill="none" stroke="{CY}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+'''
+    with open(os.path.join(OUT, "badge-dashboard.svg"), "w", encoding="utf-8") as f:
+        f.write(s)
+
+
+for fn in (hero, simd, sv, pipeline, models, reference, roadmap, questions, status, divider, badge_dashboard):
     fn()
 print("ok", sorted(os.listdir(OUT)))

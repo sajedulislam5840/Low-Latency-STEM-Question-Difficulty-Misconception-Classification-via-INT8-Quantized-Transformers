@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 56" width="420" height="56" role="img" aria-label="Live research dashboard: open the project website">
+<title>Live research dashboard</title>
+<style>text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.m{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}</style>
+<rect x=".5" y=".5" width="419" height="55" rx="12" fill="#0d1326" stroke="#22d3ee"/>
+<rect x="1" y="1" width="150" height="54" rx="11" fill="#151d3a"/>
+<circle cx="26" cy="28" r="5" fill="#34d399"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
+<text x="40" y="33" font-size="13" font-weight="700" fill="#34d399" class="m" letter-spacing="1">LIVE</text>
+<text x="84" y="33" font-size="13" font-weight="700" fill="#e8ecf8" class="m" letter-spacing="1">WEB</text>
+<text x="170" y="25" font-size="15" font-weight="700" fill="#e8ecf8">Research Dashboard</text>
+<text x="170" y="43" font-size="12" fill="#8f9bc0">Planning-stage preview, no results yet</text>
+<path d="M392 22l8 6-8 6" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
