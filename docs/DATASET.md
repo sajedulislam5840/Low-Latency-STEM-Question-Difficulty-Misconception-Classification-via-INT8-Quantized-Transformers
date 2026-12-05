@@ -1,6 +1,6 @@
 # HIGGS dataset: provenance
 
-**Scope of this file (Push 01 of P1-A).** Source, creators, citations, licence and official download location only. The column schema lives in [FEATURE_SCHEMA.md](FEATURE_SCHEMA.md) (Push 02). Everything else measured or specified about the data is listed in section 9 as **pending**. Nothing has been downloaded; no dataset file exists in this repository and raw data will never be committed to it.
+**Scope of this file (Push 01 of P1-A).** Source, creators, citations, licence and official download location only. The column schema lives in [FEATURE_SCHEMA.md](FEATURE_SCHEMA.md) (Push 02), and the partition convention and resource estimates in [DATA_PARTITION_AND_RESOURCES.md](DATA_PARTITION_AND_RESOURCES.md) (Push 03). Everything else measured or specified about the data is listed in section 9 as **pending**. Nothing has been downloaded; no dataset file exists in this repository and raw data will never be committed to it.
 
 **Verification date:** 4 December 2026 (UTC). Sources were read on that date; pages can change afterwards.
 
@@ -89,8 +89,8 @@ Reports and the website from this project cite the dataset using the dataset cit
 | Item | Status |
 |---|---|
 | Feature schema (names, order, label definition) | **Documented from the sources in [FEATURE_SCHEMA.md](FEATURE_SCHEMA.md) (Push 02), not yet checked against the data file.** Per-feature types, the header row and the numeric encodings stay unverified there |
-| Dataset partition protocol (train, validation, test) | **Pending** |
-| Storage and RAM requirements | **Pending** |
+| Dataset partition protocol (train, validation, test) | **Official convention documented, split proposed, not final.** UCI: the last 500,000 examples are the test set; it names no validation set. See [DATA_PARTITION_AND_RESOURCES.md](DATA_PARTITION_AND_RESOURCES.md) (Push 03). The final protocol is decided in P1-D |
+| Storage and RAM requirements | **Calculated and estimated, not measured.** Formulas, units and assumptions are in [DATA_PARTITION_AND_RESOURCES.md](DATA_PARTITION_AND_RESOURCES.md) (Push 03). Real sizes are measured after download |
 | Preprocessing specification | **Pending** |
 | Download integrity (size and checksum of the downloaded archive and file) | **Pending** |
 | Measured dataset statistics (row and column counts, class balance, ranges) | **Pending** |

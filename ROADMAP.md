@@ -174,6 +174,7 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 - **Dependencies:** P0 gate; approval to download.
 - **Verification:** Row count and column count match the documentation; checksum is recorded; the licence text is read, not assumed.
 - **Completion gate:** Licence and split convention documented; terms permit the intended use.
+- **Status (5 December 2026):** In progress. Provenance and licence (Push 01) and the feature schema (Push 02) are published. The official partition convention and resource estimates are prepared for review in [docs/DATA_PARTITION_AND_RESOURCES.md](docs/DATA_PARTITION_AND_RESOURCES.md) (Push 03). Download, checksum and row and column counts are still to do.
 
 ### P1-B TPU smoke test and persistence test (early)
 - **Objective:** Find out in Days 03-05, not Days 06-10, whether Keras training works on the Colab TPU runtime and whether checkpoints survive outside ephemeral storage.
