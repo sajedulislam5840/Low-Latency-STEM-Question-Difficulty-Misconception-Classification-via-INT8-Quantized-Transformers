@@ -179,7 +179,7 @@ Under H4, the unit gains in estimated time for a given model only if its cycle s
 
 ## 5. Dataset and training plan
 
-**Dataset: HIGGS.** A binary classification dataset of simulated particle-collision events, about 11 million samples with 28 features each. The source, licence, exact schema and recommended train/test convention will be **verified in sub-phase P1-A before anything is downloaded**. Nothing has been downloaded yet.
+**Dataset: HIGGS.** A binary classification dataset of simulated particle-collision events, about 11 million samples with 28 features each. The source, licence, exact schema and recommended train/test convention will be **verified in sub-phase P1-A before anything is downloaded**. Source, creator, citations and licence terms are recorded in [docs/DATASET.md](docs/DATASET.md); the schema and train/test convention are still pending. Nothing has been downloaded yet.
 
 **Model: multi-layer perceptron** (fully connected layers with ReLU), built in TensorFlow/Keras. Three sizes are proposed in [section 7](#7-provisional-mlp-architectures).
 
@@ -316,7 +316,7 @@ Day 01 is 1 December 2026. Dates assume work happens on the planned days; slips 
 | Phase | Days | Focus | Status |
 |---|---|---|---|
 | P0 | 01-02 | Cleanup and documentation | **Complete** (1 December 2026) |
-| P1 | 03-05 | Dataset and environment verification (including TPU and RISC-V toolchain smoke tests) | **Next**, not started |
+| P1 | 03-05 | Dataset and environment verification (including TPU and RISC-V toolchain smoke tests) | **In progress** (P1-A provenance, Push 01 under review) |
 | P2 | 06-10 | TPU training and FP32 evaluation | Not started |
 | P3 | 11-13 | INT8 quantization and verification | Not started |
 | P4 | 14-17 | Generalized scalar inference engine (including the pinned hardware submodule) | Not started |
@@ -384,7 +384,7 @@ A written report with the author's full name, built from sources kept in this re
 
 ## 12. Current project status
 
-**P0 is complete as of Day 01 of 30 (1 December 2026).** That is 1 of 10 phases, or 10% of phases. The percentage counts completed phases. It is not a measure of engineering effort, and phases differ widely in size. The next phase is **P1, dataset and environment verification**, which has not been started.
+**P0 is complete as of Day 01 of 30 (1 December 2026).** That is 1 of 10 phases, or 10% of phases. The percentage counts completed phases. It is not a measure of engineering effort, and phases differ widely in size. The next phase is **P1, dataset and environment verification**, which is in progress: sub-phase P1-A (dataset provenance) has begun and nothing has been downloaded. See [docs/DATASET.md](docs/DATASET.md).
 
 | Sub-phase | State |
 |---|---|

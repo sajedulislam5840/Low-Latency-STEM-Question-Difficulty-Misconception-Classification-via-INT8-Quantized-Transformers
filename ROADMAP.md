@@ -98,7 +98,7 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 | Phase | Days | Dates | Focus | Status |
 |---|---|---|---|---|
 | P0 | 01-02 | 1-2 Dec | Cleanup and documentation | Complete — 1 December 2026 |
-| P1 | 03-05 | 3-5 Dec | Dataset and environment verification | Not started |
+| P1 | 03-05 | 3-5 Dec | Dataset and environment verification | In progress (P1-A, Push 01 awaiting review) |
 | P2 | 06-10 | 6-10 Dec | TPU training and FP32 evaluation | Not started |
 | P3 | 11-13 | 11-13 Dec | INT8 quantization and verification | Not started |
 | P4 | 14-17 | 14-17 Dec | Generalized scalar inference engine | Not started |
@@ -161,7 +161,7 @@ Rules: all numerical results originate from verified experiment artifacts; brows
 - **Completion gate:** Push verified, the repository About website URL set, owner confirms. A redeploy of later documentation commits is a routine step and is not part of the gate.
 - **Status:** Done on 1 December 2026. Evidence: remote `main` was `d9ee39c` after the owner's push; the owner reported the GitHub Actions run `46667055594` (verification and deployment jobs passed, deploying commit `1c56143`) and the About URL; the README link and badge are published. This is an **early preview**. The final dashboard (data binding, interactive SIMD demonstration, browser inference, final results, report delivery) remains the work of P7 and P8 and is not done.
 
-**P0 phase gate:** Repository reset and published, credential scan clean, website skeleton built and publicly reachable as an early preview. **Met and closed on 1 December 2026 on the owner's authorization**, with the evidence listed under P0.1-C, P0.2-A and P0.2-B and in PROGRESS.md. P0 is 1 of 10 phases complete (10% of phases, not of effort). The next phase is P1, not started.
+**P0 phase gate:** Repository reset and published, credential scan clean, website skeleton built and publicly reachable as an early preview. **Met and closed on 1 December 2026 on the owner's authorization**, with the evidence listed under P0.1-C, P0.2-A and P0.2-B and in PROGRESS.md. P0 is 1 of 10 phases complete (10% of phases, not of effort). P1 is in progress (P1-A, Push 01 prepared and awaiting review).
 
 ---
 

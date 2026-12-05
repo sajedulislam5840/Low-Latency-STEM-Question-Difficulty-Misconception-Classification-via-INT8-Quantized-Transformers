@@ -47,7 +47,7 @@ This project records its own versions when each tool is first used (P1-B, P1-C, 
 |---|---|
 | Repository | https://github.com/sajedulislam5840/riscv-int8-benchmark (this repository) |
 | History | On 1 December 2026 the repository's earlier contents and history were removed by owner decision. The history starts with this project's documentation. |
-| Verified remote state | `main` = `5f8025cbd08e24808d9546609a71c0c2e2e681d0`, one commit, 17 tracked files, checked on 1 December 2026. |
+| Verified remote state (historical snapshot, 1 December 2026; not the current state) | `main` = `5f8025cbd08e24808d9546609a71c0c2e2e681d0`, one commit, 17 tracked files, checked on 1 December 2026. |
 | Earlier commits | Not ancestors of `main`. Commits that existed before the restart may remain fetchable by SHA on GitHub until it garbage-collects them. One of them was amended earlier to remove automatically added co-author trailers. See PROGRESS.md. |
 | Backup | A private backup of the previous contents exists outside this repository. It is not part of this project and is not published. |
 | Licence | MIT, see `LICENSE`. |
@@ -63,16 +63,23 @@ This project records its own versions when each tool is first used (P1-B, P1-C, 
 
 ## 4. Dataset
 
+Verified on 4 December 2026 (UTC) in P1-A Push 01. Full detail, limitations and source list: [DATASET.md](DATASET.md).
+
 | | |
 |---|---|
 | Name | HIGGS |
-| Expected source | UCI Machine Learning Repository |
-| Expected size | About 11 million samples, 28 features, binary label |
-| Citation (to be verified) | Baldi, Sadowski and Whiteson, "Searching for exotic particles in high-energy physics with deep learning", Nature Communications 5, 4308 (2014) |
-| Licence | **Not yet verified.** To be read from the source in P1-A before any download or redistribution. |
+| Source | UCI Machine Learning Repository, dataset ID 280: <https://archive.ics.uci.edu/dataset/280/higgs> |
+| Dataset DOI | [10.24432/C5V312](https://doi.org/10.24432/C5V312) |
+| Creator (dataset record) | Daniel Whiteson |
+| Licence | CC BY 4.0, as stated on the UCI page. This rests on that page alone: the UCI API has no licence field and DataCite lists no rights. |
+| Official download | <https://archive.ics.uci.edu/static/public/280/higgs.zip> (link checked by HEAD request only) |
 | Status | **Not downloaded.** Raw data will never be committed to this repository. |
 
-All details in this section come from prior knowledge and are unverified until P1-A. They are given as plans, not facts.
+**Dataset citation (UCI, APA):** Whiteson, D. (2014). HIGGS [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5V312.
+
+**Paper citation (separate work):** Baldi, P., Sadowski, P., & Whiteson, D. (2014). Searching for exotic particles in high-energy physics with deep learning. *Nature Communications*, 5, 4308. https://doi.org/10.1038/ncomms5308 (arXiv:1402.4735).
+
+Source-declared, not measured: 11,000,000 instances and 28 features. Feature schema, partition protocol, storage and RAM needs, preprocessing, download integrity and measured statistics are **pending** and will be recorded in later P1-A pushes. The licence of the paper itself was not verified.
 
 ## 5. Planned software (versions recorded when first used)
 

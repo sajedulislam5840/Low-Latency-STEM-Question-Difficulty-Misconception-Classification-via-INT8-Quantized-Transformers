@@ -9,7 +9,7 @@ This file records **only work that has actually been completed**, with evidence.
 | Phase | Days | Status |
 |---|---|---|
 | P0 Cleanup and documentation | 01-02 | **Complete** (1 December 2026, closed on the owner's authorization) |
-| P1 Dataset and environment verification | 03-05 | **Next.** Not started |
+| P1 Dataset and environment verification | 03-05 | **In progress.** P1-A in progress (Push 01 of 20 prepared, not yet published); P1-B to P1-E not started |
 | P2 TPU training and FP32 evaluation | 06-10 | Not started |
 | P3 INT8 quantization and verification | 11-13 | Not started |
 | P4 Generalized scalar inference engine | 14-17 | Not started |
@@ -61,6 +61,16 @@ This file records **only work that has actually been completed**, with evidence.
 - The final dashboard does not exist. Only the early preview is public.
 - No experiment has been run and this project has no results.
 
+### P1-A, Push 01 of 20: HIGGS dataset provenance (4 December 2026 UTC)
+
+**Status: P1-A in progress. Push 01 is prepared locally and awaits review; it is not published.** P1-A and P1 are not complete.
+
+- Added `docs/DATASET.md` with the dataset introduction, background, official source, creators, original paper, separate dataset and paper citations, licence and attribution terms, official download URL and source references.
+- Updated section 4 of `docs/PROVENANCE.md` with the verified source, DOI, licence and citations.
+- Source-declared facts (11,000,000 instances, 28 features) are labelled as not measured.
+- **Still pending:** feature schema, partition protocol, storage and RAM requirements, preprocessing specification, download integrity, measured statistics.
+- Nothing was downloaded. No TPU, training, preprocessing or hardware work was done. `riscv-edge-ai` is untouched.
+
 ## Open items
 
 | Item | State |
@@ -76,4 +86,4 @@ This file records **only work that has actually been completed**, with evidence.
 | SOP links to this repository | Unconfirmed |
 | Daily availability for the 30-day plan | Unconfirmed |
 | TPU quota and runtime for Small, Large and extra seeds | Unknown. Medium is the mandatory milestone; extended work is subject to quota and escalated if insufficient |
-| HIGGS licence and citation | To be verified in P1-A |
+| HIGGS licence and citation | Read from the source on 4 December 2026 (Push 01, see docs/DATASET.md). The licence rests on the UCI page alone and the paper's own licence is unverified; awaiting review |
