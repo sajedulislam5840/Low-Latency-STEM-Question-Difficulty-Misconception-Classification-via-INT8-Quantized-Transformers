@@ -8,7 +8,7 @@
 
 <p align="center"><b><a href="https://sajedulislam5840.github.io/riscv-int8-benchmark/">Live Research Dashboard</a></b> &middot; early preview from phase P0.2: the plan, the model arithmetic and empty result slots. It contains no results. The final dashboard is scheduled for P7.</p>
 
-> **Status: Day 01 of 30. P0 (cleanup and documentation) is complete: 1 of 10 phases, 10% of phases and not of engineering effort. Next: P1, dataset and environment verification.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. An early preview of the dashboard is live (link above); it shows the plan and labelled empty slots, not results, and the final dashboard is scheduled for P7. There is no CI badge or published report yet, and none is linked.
+> **Status: Day 01 of 30. P0 (cleanup and documentation) is complete: 1 of 10 phases, 10% of phases and not of engineering effort. P1, dataset and environment verification, is in progress: HIGGS provenance, licence, column schema and a proposed partition are documented, and nothing has been downloaded.** Nothing in this repository has been measured yet. The only numbers below are labelled as results of the earlier project, [`riscv-edge-ai`](https://github.com/sajedulislam5840/riscv-edge-ai), and are quoted from its documentation. They are not results of this project and were not re-run here. An early preview of the dashboard is live (link above); it shows the plan and labelled empty slots, not results, and the final dashboard is scheduled for P7. There is no CI badge or published report yet, and none is linked.
 
 > **About this repository.** It previously held an unrelated project. By owner decision on 1 December 2026 that project and its history were removed, so the history here starts with this project's documentation. See [docs/PROVENANCE.md](docs/PROVENANCE.md).
 
@@ -44,11 +44,11 @@ A neural network spends most of its time on multiply-accumulate (MAC) operations
 
 ### When
 
-<p align="center"><img src="assets/roadmap.svg" alt="Roadmap: ten phases over 30 days. P0 cleanup is complete, P1 is next, final release is on day 30" width="100%"></p>
+<p align="center"><img src="assets/roadmap.svg" alt="Roadmap: ten phases over 30 days. P0 cleanup is complete, P1 is in progress, final release is on day 30" width="100%"></p>
 
 ### Where things stand
 
-<p align="center"><img src="assets/status.svg" alt="Day 1 of 30. P0 complete: 1 of 10 phases. Done: audit and backup, repository reset, documentation, website preview. Next: P1. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report" width="100%"></p>
+<p align="center"><img src="assets/status.svg" alt="Day 1 of 30. P0 complete: 1 of 10 phases. Done: audit and backup, repository reset, documentation, website preview. In progress: P1, dataset provenance, schema and partition documented, not downloaded. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report" width="100%"></p>
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
@@ -179,7 +179,7 @@ Under H4, the unit gains in estimated time for a given model only if its cycle s
 
 ## 5. Dataset and training plan
 
-**Dataset: HIGGS.** A binary classification dataset of simulated particle-collision events, about 11 million samples with 28 features each. The source, licence, exact schema and recommended train/test convention will be **verified in sub-phase P1-A before anything is downloaded**. Source, creator, citations and licence terms are recorded in [docs/DATASET.md](docs/DATASET.md) and the column schema in [docs/FEATURE_SCHEMA.md](docs/FEATURE_SCHEMA.md); the train/test convention is still pending. Nothing has been downloaded yet.
+**Dataset: HIGGS.** A binary classification dataset of simulated particle-collision events, about 11 million samples with 28 features each. The source, creator, citations and licence terms are verified from the published sources and recorded in [docs/DATASET.md](docs/DATASET.md), the column schema in [docs/FEATURE_SCHEMA.md](docs/FEATURE_SCHEMA.md), and the official test convention (the last 500,000 examples), a provisional split and storage estimates in [docs/DATA_PARTITION_AND_RESOURCES.md](docs/DATA_PARTITION_AND_RESOURCES.md). The final partition protocol is decided in P1-D. Nothing has been downloaded yet, so the counts are source-reported, not measured.
 
 **Model: multi-layer perceptron** (fully connected layers with ReLU), built in TensorFlow/Keras. Three sizes are proposed in [section 7](#7-provisional-mlp-architectures).
 
@@ -316,7 +316,7 @@ Day 01 is 1 December 2026. Dates assume work happens on the planned days; slips 
 | Phase | Days | Focus | Status |
 |---|---|---|---|
 | P0 | 01-02 | Cleanup and documentation | **Complete** (1 December 2026) |
-| P1 | 03-05 | Dataset and environment verification (including TPU and RISC-V toolchain smoke tests) | **In progress** (P1-A provenance, Push 01 under review) |
+| P1 | 03-05 | Dataset and environment verification (including TPU and RISC-V toolchain smoke tests) | **In progress** (P1-A: provenance, schema and partition documented; download pending) |
 | P2 | 06-10 | TPU training and FP32 evaluation | Not started |
 | P3 | 11-13 | INT8 quantization and verification | Not started |
 | P4 | 14-17 | Generalized scalar inference engine (including the pinned hardware submodule) | Not started |
@@ -332,7 +332,7 @@ gantt
     axisFormat  %d %b
     section Setup
     P0 Cleanup and documentation        :done, p0, 2026-12-01, 2d
-    P1 Dataset and environment checks   :p1, 2026-12-03, 3d
+    P1 Dataset and environment checks   :active, p1, 2026-12-03, 3d
     section Model
     P2 TPU training, FP32 evaluation    :p2, 2026-12-06, 5d
     P3 INT8 quantization                :p3, 2026-12-11, 3d
@@ -384,7 +384,7 @@ A written report with the author's full name, built from sources kept in this re
 
 ## 12. Current project status
 
-**P0 is complete as of Day 01 of 30 (1 December 2026).** That is 1 of 10 phases, or 10% of phases. The percentage counts completed phases. It is not a measure of engineering effort, and phases differ widely in size. The next phase is **P1, dataset and environment verification**, which is in progress: sub-phase P1-A (dataset provenance) has begun and nothing has been downloaded. See [docs/DATASET.md](docs/DATASET.md).
+**P0 is complete as of Day 01 of 30 (1 December 2026).** That is 1 of 10 phases, or 10% of phases. The percentage counts completed phases. It is not a measure of engineering effort, and phases differ widely in size. **P1, dataset and environment verification**, is in progress. Sub-phase P1-A has documented the dataset's provenance, licence, column schema and a proposed partition ([docs/DATASET.md](docs/DATASET.md)); it is not complete, because the download, checksum and row and column counts are still to do. P1-B to P1-E have not started.
 
 | Sub-phase | State |
 |---|---|
@@ -404,7 +404,7 @@ A written report with the author's full name, built from sources kept in this re
 | Item | State |
 |---|---|
 | Website | **Early preview only** (plan, derived model arithmetic, quoted reference figures, labelled empty result slots). The final dashboard is scheduled for P7. See [web/README.md](web/README.md) |
-| Dataset | Not downloaded |
+| Dataset | Not downloaded. Provenance, licence, column schema and a proposed partition are documented (P1-A, in progress) |
 | Models | Not trained |
 | Hardware submodule | Not added |
 | Hardware experiments | Not started |

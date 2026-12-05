@@ -80,7 +80,7 @@ function renderStatus(ds) {
   $('#status-headline').textContent = st.headline;
   const doneN = st.phases.filter((p) => p.status === 'complete').length;
   const next = st.phases.find((p) => p.status !== 'complete');
-  const nextTxt = next ? ` Next: ${next.id}.` : '';
+  const nextTxt = next ? (next.status === 'in_progress' ? ` In progress: ${next.id}.` : ` Next: ${next.id}.`) : '';
   $('#nav-status').textContent = `Day ${day} of 30 · ${doneN} of ${st.phases.length} phases complete`;
   $('#hero-status').lastChild.textContent = `Day ${day} of 30. ${doneN} of ${st.phases.length} phases complete.${nextTxt} No experiment results exist yet.`;
 }

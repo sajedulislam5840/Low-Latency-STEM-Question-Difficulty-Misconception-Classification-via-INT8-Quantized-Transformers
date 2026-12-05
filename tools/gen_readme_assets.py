@@ -294,7 +294,7 @@ def roadmap():
         if code == "P0":  # complete: green outline and a check badge
             b.append(f'<rect x="{x+1}" y="150" width="{w-2}" height="48" rx="8" fill="none" stroke="{GR}" stroke-width="3"/>')
             b.append(f'<circle cx="{x+w-6}" cy="152" r="10" fill="{GR}"/><path d="M{x+w-11} 152.5 l3.6 3.6 l6.4 -7" stroke="#0b1020" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-        if code == "P1":  # next: dashed white outline
+        if code == "P1":  # in progress: dashed white outline
             b.append(f'<rect x="{x-2}" y="147" width="{w+4}" height="54" rx="10" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-dasharray="5 4"><animate attributeName="stroke-opacity" values=".85;.25;.85" dur="2.4s" repeatCount="indefinite"/></rect>')
         b.append(text(x + w / 2, 180, code, 17, "#0b1020", "800", "middle"))
         cx = x + w / 2
@@ -303,18 +303,18 @@ def roadmap():
             ly, anchor, tx = 126, "end", 1140
         else:
             ly, anchor, tx = (96 if tier == 0 else 126), "middle", cx
-        label = f"{code} {name}" + (" (next)" if code == "P1" else "")
+        label = f"{code} {name}" + (" (in progress)" if code == "P1" else "")
         b.append(text(tx, ly, label, 13, TX, "600", anchor))
         b.append(f'<line x1="{cx}" y1="{ly+6}" x2="{cx}" y2="150" stroke="{col}" stroke-opacity=".6" stroke-dasharray="3 3"/>')
     b.append(f'<rect x="0" y="146" width="40" height="56" fill="#fff" fill-opacity=".14" rx="6"><animate attributeName="x" values="{x0-40};{x0+30*cw};{x0+30*cw}" keyTimes="0;.85;1" dur="8s" repeatCount="indefinite"/></rect>')
     b.append(f'<circle cx="{x0+cw/2}" cy="254" r="5" fill="none" stroke="{AM}" stroke-width="2"><animate attributeName="r" values="5;16;5" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle>')
-    b.append(f'<path d="M{x0+cw/2} 290 L{x0+cw/2} 256" stroke="{AM}" stroke-width="2" marker-end="url(#arr)"/>' + text(x0 + cw / 2 + 12, 296, "Day 01: P0 complete (1 of 10 phases). P1 is next.", 14, AM, "700"))
+    b.append(f'<path d="M{x0+cw/2} 290 L{x0+cw/2} 256" stroke="{AM}" stroke-width="2" marker-end="url(#arr)"/>' + text(x0 + cw / 2 + 12, 296, "P0 complete (1 of 10 phases). P1 in progress.", 14, AM, "700"))
     lx = 60
     for c, s in [(AM, "Setup"), (VI, "Model"), (CY, "Hardware"), (GR, "Delivery")]:
         b.append(f'<rect x="{lx}" y="330" width="14" height="14" rx="4" fill="{c}"/>' + text(lx + 22, 342, s, 13, MU, "600"))
         lx += 120
     save("roadmap.svg", "\n".join(b), W, H, "30-day roadmap",
-         "Ten phases over 30 days: P0 cleanup (complete), P1 data and environment checks (next), P2 TPU training, P3 INT8 quantization, P4 scalar engine, P5 SIMD integration, P6 experiments, P7 website, P8 report, P9 release. Day 01: one of ten phases complete.")
+         "Ten phases over 30 days: P0 cleanup (complete), P1 data and environment checks (in progress), P2 TPU training, P3 INT8 quantization, P4 scalar engine, P5 SIMD integration, P6 experiments, P7 website, P8 report, P9 release. Day 01: one of ten phases complete.")
 
 
 # ---------------------------------------------------------------- questions
@@ -378,10 +378,10 @@ def status():
             x += w + 12
         return out
     b += row(150, "DONE (P0)", ["Audit and backup", "Repository reset", "Documentation", "Website preview (live)"], "done")
-    b += row(226, "NEXT", ["P1 Dataset and environment checks"], "next")
+    b += row(226, "IN PROGRESS", ["P1-A Dataset documented (not downloaded)"], "next")
     b += row(302, "PLANNED", ["Dataset", "Trained models", "Hardware submodule", "Experiments", "Final dashboard (P7)", "Technical report"], "plan")
     save("status.svg", "\n".join(b), W, H, "Project status",
-         "Day 1 of 30. P0 is complete: one of ten phases, 10 percent of phases and not of effort. Done: audit and backup, repository reset, documentation, website preview. Next: P1. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report.")
+         "Day 1 of 30. P0 is complete: one of ten phases, 10 percent of phases and not of effort. Done: audit and backup, repository reset, documentation, website preview. In progress: P1-A, dataset documented, not downloaded. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report.")
 
 
 # ---------------------------------------------------------------- divider (no card background)

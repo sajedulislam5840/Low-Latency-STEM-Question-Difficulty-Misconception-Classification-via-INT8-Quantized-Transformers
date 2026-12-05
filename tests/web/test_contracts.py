@@ -83,7 +83,7 @@ ver = {"schema_version": "1.0.0", "generated_by": "t", "checks": [{"id": "c", "l
        "vectors_checked": {"kind": "missing", "value": None, "unit": "vectors", "reason": "x"},
        "mismatches": {"kind": "missing", "value": None, "unit": "mismatches", "reason": "x"}}]}
 check(list(validator("verification-results").iter_errors(ver)), "verification 'pass' without a measured zero mismatch count is rejected")
-st = json.loads(json.dumps(status)); st["phases"][1]["status"] = "complete"
+st = json.loads(json.dumps(status)); st["phases"][1]["status"] = "complete"; st["phases"][1]["evidence"] = []
 check(list(validator("project-status").iter_errors(st)), "a phase marked complete without evidence is rejected")
 
 print(f"\n{len(failures)} failure(s)")

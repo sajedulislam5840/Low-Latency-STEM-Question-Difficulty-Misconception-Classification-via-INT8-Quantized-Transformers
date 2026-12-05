@@ -226,7 +226,7 @@ fieldset{min-width:0}
 .sp-list{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.4rem}
 .sp-list li{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:baseline;border-top:1px solid var(--line);padding-top:.4rem}
 .sp-id{font:600 .8rem var(--mono);color:var(--muted);min-width:4.2rem}
-.evidence{font-size:.85rem;color:var(--muted);margin:.2rem 0 .2rem 1.2rem}
+.evidence{font-size:.85rem;color:var(--muted);margin:.2rem 0 .2rem 1.2rem;overflow-wrap:anywhere}
 
 .site-foot{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 

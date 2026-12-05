@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 352" width="1100" height="352" role="img" aria-labelledby="t d">
-<title id="t">Project status</title><desc id="d">Day 1 of 30. P0 is complete: one of ten phases, 10 percent of phases and not of effort. Done: audit and backup, repository reset, documentation, website preview. Next: P1. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report.</desc>
+<title id="t">Project status</title><desc id="d">Day 1 of 30. P0 is complete: one of ten phases, 10 percent of phases and not of effort. Done: audit and backup, repository reset, documentation, website preview. In progress: P1-A, dataset documented, not downloaded. Planned: dataset, trained models, hardware submodule, experiments, final dashboard, technical report.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#141b3a"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern>
@@ -29,10 +29,10 @@
 <rect x="576" y="150" width="218" height="34" rx="17" fill="#34d399" fill-opacity=".12" stroke="#34d399" stroke-opacity=".7"/>
 <circle cx="595" cy="167" r="9" fill="#34d399"/><path d="M590.5 167.5 l3.2 3.2 l6 -6.4" stroke="#0b1020" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="614" y="172" font-size="14" fill="#e8ecf8" font-weight="600" text-anchor="start" >Website preview (live)</text>
-<text x="40" y="212" font-size="13" fill="#22d3ee" font-weight="800" text-anchor="start" letter-spacing="1.5">NEXT</text>
-<rect x="40" y="226" width="300" height="34" rx="17" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee"><animate attributeName="stroke-opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></rect>
+<text x="40" y="212" font-size="13" fill="#22d3ee" font-weight="800" text-anchor="start" letter-spacing="1.5">IN PROGRESS</text>
+<rect x="40" y="226" width="352" height="34" rx="17" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee"><animate attributeName="stroke-opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></rect>
 <circle cx="59" cy="243" r="9" fill="#22d3ee"/><path d="M56 238.5 l6 4.5 l-6 4.5z" fill="#0b1020"/>
-<text x="78" y="248" font-size="14" fill="#e8ecf8" font-weight="600" text-anchor="start" >P1 Dataset and environment checks</text>
+<text x="78" y="248" font-size="14" fill="#e8ecf8" font-weight="600" text-anchor="start" >P1-A Dataset documented (not downloaded)</text>
 <text x="40" y="288" font-size="13" fill="#8f9bc0" font-weight="800" text-anchor="start" letter-spacing="1.5">PLANNED</text>
 <rect x="40" y="302" width="107" height="34" rx="17" fill="none" stroke="#8f9bc0" stroke-dasharray="5 4"/>
 <circle cx="59" cy="319" r="8" fill="none" stroke="#8f9bc0" stroke-width="1.8"/>

@@ -24,4 +24,6 @@ Rules enforced by `tests/web/test_contracts.py`:
 - a verification `pass` needs a measured mismatch count of zero; a phase marked `complete` needs evidence;
 - no file may exist for a dataset the manifest calls unavailable.
 
-`project-status.json` is written by hand from verified evidence. The day number and every status are the owner's records. They are not computed from the date.
+`project-status.json` is written by hand from verified evidence. The day number and every status are the owner's records. They are not computed from the date. Progress counts completed phases only (1 of 10 as of 5 December 2026); published pushes inside a phase do not change it.
+
+The dataset facts shown in the dataset explorer (provenance, licence, label mapping, source-reported counts, provisional partition, derived and estimated storage) are static text in `../index.html`, taken from the documents in `../../docs/`. They are not a data file. `dataset_statistics` stays unavailable until P1-E measures the downloaded data.

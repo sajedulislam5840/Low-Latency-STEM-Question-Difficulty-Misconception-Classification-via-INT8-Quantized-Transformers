@@ -9,7 +9,7 @@ This file records **only work that has actually been completed**, with evidence.
 | Phase | Days | Status |
 |---|---|---|
 | P0 Cleanup and documentation | 01-02 | **Complete** (1 December 2026, closed on the owner's authorization) |
-| P1 Dataset and environment verification | 03-05 | **In progress.** P1-A in progress (Pushes 01 and 02 of 20 published; Push 03 prepared, awaiting review); P1-B to P1-E not started |
+| P1 Dataset and environment verification | 03-05 | **In progress.** P1-A in progress (Pushes 01 to 03 of 20 published; Push 04 prepared, awaiting review); P1-B to P1-E not started |
 | P2 TPU training and FP32 evaluation | 06-10 | Not started |
 | P3 INT8 quantization and verification | 11-13 | Not started |
 | P4 Generalized scalar inference engine | 14-17 | Not started |
@@ -83,13 +83,24 @@ This file records **only work that has actually been completed**, with evidence.
 
 ### P1-A, Push 03 of 20: HIGGS dataset partition and resource estimation (5 December 2026 UTC)
 
-**Status: prepared locally, awaiting review; not committed or published.** P1-A and P1 are not complete.
+**Status: published** as commit `88330ff39eebb6ee4b7568bdca616e52ddeedcbe` (parent `88624f0eb49096b186f92e87926c6018198c3583`). The commit was created on 5 December 2026 after the owner's review approval and published the same day. Remote `main` was confirmed at that commit when Push 04 began (fresh clone, 5 December 2026). P1-A and P1 are not complete.
 
 - Added `docs/DATA_PARTITION_AND_RESOURCES.md`: the official convention (UCI: the last 500,000 of 11,000,000 examples are the test set; no validation set is named), a proposed 10,000,000 / 500,000 / 500,000 split, a row-index protocol, leakage rules, storage and RAM tables with formulas, Colab feasibility and a recommended streaming architecture.
 - Updated `docs/DATASET.md` (pending table) and `ROADMAP.md` (P1-A status line).
 - **Proposed, not decided:** the validation selection method, the seed and the shard format go to P1-D. Preprocessing details are not specified.
 - **Calculated or estimated, not measured:** all sizes. The decompressed CSV size is unpublished and only an estimate range exists. No Colab RAM, disk or TPU figure is assumed.
 - Nothing was downloaded. No TPU, training, splitting code, preprocessing or hardware work was done. The website data was not changed (Push 04).
+
+### P1-A, Push 04 of 20: website integration and status synchronization (5 December 2026 UTC)
+
+**Status: prepared locally, awaiting review; not committed or published. Not deployed.** Starting commit `88330ff39eebb6ee4b7568bdca616e52ddeedcbe`, verified on 5 December 2026. P1-A and P1 are not complete.
+
+- `web/data/project-status.json`: P1 and P1-A set to in progress with evidence from Pushes 01 to 03; P1-B to P1-E and P2 to P9 stay pending; headline and `last_verified_remote` (88330ff, 5 December 2026) updated. Completed phases stay 1 of 10 (10%): pushes are not phases. `current_day` is the owner's and was not changed.
+- `web/index.html`, dataset explorer: verified provenance facts with source-reported counts, a provisional partition card ("Provisional — final protocol pending P1-D") and storage figures labelled derived or estimated. The documentation links are absolute GitHub URLs, because Pages publishes only `web/`. The result slots (feature distributions, class balance, preprocessing) stay empty and `dataset_statistics` stays unavailable.
+- **P1-A is kept in progress, not complete.** Its completion-gate wording is met, but its verification needs the download (checksum, row and column counts).
+- README, ROADMAP, README status graphics and the web READMEs synchronized. Website tests added.
+- **Deployment:** not triggered. On 5 December 2026 the live `index.html` and `data/project-status.json` were byte-identical to commit `1c56143` (the P0.2-A build; its status file shows P1 pending), so neither the P0 closure nor these changes are live until the owner runs the manual workflow with "deploy" ticked.
+- Nothing was downloaded. No TPU, training, preprocessing or hardware work was done.
 
 ## Open items
 
@@ -99,7 +110,7 @@ This file records **only work that has actually been completed**, with evidence.
 | Mermaid rendering on GitHub | Syntax verified locally; **GitHub rendering unconfirmed** (check in a normal browser) |
 | Old commit SHAs still fetchable on GitHub | Open; needs GitHub Support or repository recreation if removal matters |
 | Pages deployment | Enabled by the owner (source: GitHub Actions); run `46667055594` succeeded (owner-reported). Early preview live at <https://sajedulislam5840.github.io/riscv-int8-benchmark/>. Final deployment sign-off is P7-D |
-| Redeploy of the closure commit | **Pending.** Needs the owner to re-run the manual workflow with "deploy" ticked, then verification that the site shows P0 complete. Run `46667055594` deployed the earlier commit `1c56143` |
+| Redeploy of the closure commit | **Pending.** Needs the owner to re-run the manual workflow with "deploy" ticked, then verification that the site shows the current status. Run `46667055594` deployed the earlier commit `1c56143`. Checked over HTTPS on 5 December 2026: the live `index.html` and `data/project-status.json` are byte-identical to `1c56143` and differ from `main` |
 | GitHub Contributors panel | Showed an automated co-author from the removed history, although the current history has none. Believed to be a stale cache; may need GitHub Support. Unverified from the build environment |
 | Actions tab | Still lists old workflow runs from the removed history; the owner can delete them in the GitHub UI |
 | Repository About website field | Set to the dashboard URL (owner-reported; not independently checked from the build environment) |

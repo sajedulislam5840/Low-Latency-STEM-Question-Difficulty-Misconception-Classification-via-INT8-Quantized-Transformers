@@ -18,7 +18,7 @@ To check it works under a GitHub Pages style prefix (`/riscv-int8-benchmark/`), 
 ## Tests
 
 ```bash
-node --test "tests/web/*.test.mjs"      # arithmetic, loader, reference figures, asset sync (no dependencies)
+node --test "tests/web/*.test.mjs"      # arithmetic, loader, reference figures, asset sync, dataset section and status (no dependencies)
 python3 tests/web/test_contracts.py     # schemas and data files (needs: pip install jsonschema)
 python3 tests/web/browser_check.py [screenshot_dir]   # Chromium via Playwright
 ```
@@ -39,7 +39,8 @@ Decisions worth knowing:
 
 - **Why no build step:** a reviewer can read every file as shipped, and nothing can break at deploy time.
 - **Why inline SVG instead of a chart library:** no dependency, and no chart is drawn from invented data.
-- **Planned dataset facts** (HIGGS, about 11 million samples, 28 features) are written in `index.html` and labelled *Planned*. They are the plan, not read from a data file. When P1-E produces `results/dataset-statistics.json`, this text should be replaced by a data binding (roadmap P7-A).
+- **Dataset facts** in the dataset explorer (UCI ID, DOI, licence, label mapping, the source-reported 11,000,000 samples and 28 features, the provisional partition and the storage figures) are static text in `index.html`, copied from `docs/DATASET.md`, `docs/FEATURE_SCHEMA.md` and `docs/DATA_PARTITION_AND_RESOURCES.md` (P1-A, Pushes 01 to 04). Counts are labelled *Source-reported*, storage figures *Derived* or *Estimate*, and the partition *Provisional*. None is read from a data file and none is measured. When P1-E produces `results/dataset-statistics.json`, measured values should come from a data binding (roadmap P7-A). `tests/web/dataset-section.test.mjs` checks this text against the documentation.
+- **Links to repository documents** are absolute `https://github.com/.../blob/main/...` URLs, because Pages publishes only `web/` and a relative `../docs/` link would break under the repository prefix.
 - **Empty chart frames** are labelled *No data yet* and say which file and phase will fill them. Nothing is drawn in them.
 
 ## Data contract in brief
@@ -65,7 +66,7 @@ A missing value is `null` with a reason, never `0`. Verification `pass` needs a 
 
 ## Deployment
 
-`.github/workflows/deploy-pages.yml` runs only when started by hand. By default it runs the tests and stops. It publishes only if "deploy" is ticked, and then only if the owner has set *Settings → Pages → Source: GitHub Actions*. The workflow does not change any setting. The early preview was deployed this way on 1 December 2026 (owner-run). Final deployment sign-off is sub-phase P7-D, a manual owner step; the action pins should be re-resolved then.
+`.github/workflows/deploy-pages.yml` runs only when started by hand. By default it runs the tests and stops. It publishes only if "deploy" is ticked, and then only if the owner has set *Settings → Pages → Source: GitHub Actions*. The workflow does not change any setting. The early preview was deployed this way on 1 December 2026 (owner-run) from commit `1c56143`. As checked on 5 December 2026 it has not been redeployed since, so later source changes (the P0 closure and the P1-A dataset integration) are committed but not live until the owner runs the workflow again with "deploy" ticked. Final deployment sign-off is sub-phase P7-D, a manual owner step; the action pins should be re-resolved then.
 
 ## Known limitations
 

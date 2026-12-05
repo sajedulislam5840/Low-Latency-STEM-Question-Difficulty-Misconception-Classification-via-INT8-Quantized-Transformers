@@ -5,13 +5,13 @@
   "repository": "https://github.com/sajedulislam5840/riscv-int8-benchmark",
   "current_day": 1,
   "day_note": "The day number is maintained by the owner in this file. It is not computed from the clock, and no phase changes status because a date passed.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-05",
   "last_verified_remote": {
-    "commit": "d9ee39c248cf769360a165de4031cb70fba6ac89",
-    "verified_on": "2026-12-01",
-    "method": "git fetch and git ls-remote of main. The deployed site was fetched over HTTPS. github.com pages and the Actions log could not be loaded from the build environment."
+    "commit": "88330ff39eebb6ee4b7568bdca616e52ddeedcbe",
+    "verified_on": "2026-12-05",
+    "method": "Fresh git clone of main on 2026-12-05: HEAD 88330ff with Pushes 01 to 03 (1d347cc, 88624f0, 88330ff) in its history. The deployed site was fetched over HTTPS the same day. github.com pages and the Actions log could not be loaded from the build environment."
   },
-  "headline": "P0 is complete. Planning stage, Day 01: 1 of 10 phases complete (10% of phases, not of effort). Next: P1. An early website preview is public. No dataset has been downloaded, no model trained, no hardware integrated and no experiment run, so this project has no results.",
+  "headline": "P0 is complete and P1 (dataset and environment verification) is in progress: HIGGS provenance, licence, column schema and a proposed partition are documented from the published sources, but P1-A is not complete. 1 of 10 phases complete (10% of phases, not of effort). No dataset has been downloaded, no model trained, no hardware integrated and no experiment run, so this project has no results.",
   "phases": [
     {
       "id": "P0",
@@ -77,14 +77,21 @@
         "start": 3,
         "end": 5
       },
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "Sub-phase P1-A started: Pushes 01 to 03 published on 2026-12-05 and confirmed on remote main 88330ff the same day. P1-B to P1-E have not started."
+      ],
       "subphases": [
         {
           "id": "P1-A",
           "name": "Dataset provenance and licence check",
-          "status": "pending",
-          "evidence": []
+          "status": "in_progress",
+          "evidence": [
+            "Push 01 (1d347cc): provenance, creator, dataset DOI 10.24432/C5V312, citations and CC BY 4.0 licence recorded from the UCI page in docs/DATASET.md.",
+            "Push 02 (88624f0): column order and label (1 signal, 0 background; 28 features, 21 low-level and 7 high-level) recorded from the sources in docs/FEATURE_SCHEMA.md and schemas/higgs-feature-schema.json.",
+            "Push 03 (88330ff): official test convention (the last 500,000 examples), a provisional 10,000,000 / 500,000 / 500,000 split and calculated storage and memory needs in docs/DATA_PARTITION_AND_RESOURCES.md.",
+            "Not complete: the dataset has not been downloaded, so the checksum and the row and column counts that P1-A's verification requires are not recorded."
+          ]
         },
         {
           "id": "P1-B",
@@ -419,7 +426,8 @@
     "Mermaid rendering on GitHub has not been confirmed from the build environment.",
     "SOP links to this repository and daily availability for the 30-day plan are unconfirmed.",
     "TPU quota and runtime for the extended milestones are unknown.",
-    "The live site shows the previous build until the owner re-runs the manual workflow with deploy ticked."
+    "The live site still serves the P0.2-A build: its index.html and status file were byte-identical to commit 1c56143 when fetched over HTTPS on 2026-12-05. Later commits, including the P0 closure and this status update, appear only after the owner runs the manual workflow with deploy ticked.",
+    "P1-A needs owner approval to download HIGGS before its checksum and row and column counts can be recorded."
   ],
   "progress": {
     "completed_phases": 1,

@@ -53,7 +53,7 @@
 - **It leaves no source-given validation set to contradict.** UCI names none, so the proposal does not conflict with the source.
 - **The sizes are large enough that sampling noise is small.** For a 500,000-row set the standard error of a measured proportion is at most sqrt(0.25 / 500,000) = 0.000707, i.e. 0.07 percentage points (**Calculated**, worst case p = 0.5). Differences between models smaller than a few tenths of a point need a paired comparison on the same rows. No accuracy value is claimed here.
 - **It spends 4.5% of the data on validation, which is generous for a small MLP.** The paper's 500,000-row early-stopping validation size is the same, which is a coincidence of convenience and not evidence for this choice.
-- **Open risk:** whether the file rows are in random order is unknown. If the last rows differ systematically from the first rows, a random validation sample would not mimic the test block. This is checked in P1-E after download (section 4).
+- **Open risk:** whether the file rows are in random order is unknown. If the last rows differ systematically from the first rows, a random validation sample would not mimic the test block. P1-D can look for row-order drift **inside the development partition only** (section 4); the test block itself stays sealed. A shift confined to the last 500,000 rows therefore cannot be detected before final evaluation. That residual risk is accepted, because inspecting the test block to choose the validation method would leak test information into a design decision.
 
 ## 3. Row-index protocol (Proposed)
 
@@ -78,27 +78,35 @@
 | Rank development rows by SHA-256 of (salt, `row_id`) and take the 500,000 smallest | Yes (standard hash only) | No | Removes the NumPy-version dependence; slightly more code |
 | Contiguous block (`row_id` 10,000,000 to 10,499,999, just before test) | Yes | Yes | Best if the file has a time or batch order, but a poor sample if the first rows differ from the last |
 
-The choice between these is **P1-D's decision**, after block-wise class balance and feature means have been compared across the file in P1-E.
+The choice between these is **P1-D's decision**, made after P1-D has compared block-wise class balance and feature means within the development partition (rows 0 to 10,499,999) of the file downloaded in P1-A. No test-row label or feature statistic is used.
 
 **Stratification: not yet decided.** The provisional proposal stays an **unstratified seeded random sample**. That is a starting point, not a conclusion that stratification is unnecessary.
 
 - **Scale of sampling noise (Calculated, for orientation only).** *If* the positive rate were near 53%, the standard error of the positive fraction in a random 500,000-row sample would be about 0.07 percentage points (0.000706 without, and 0.000689 with, the finite-population correction for sampling from 10,500,000 rows). This only says how much such a sample would vary under that assumption.
 - **Why this does not settle the question.** The 53% positive rate is the paper's statement about its data (**Paper**). It has **not** been measured on this file, and nothing is known yet about the class balance of the development partition, of the official test block, or of any other part of the file. The 53% therefore says nothing that justifies or rules out stratification.
 
-**What P1-E must inspect after download** (all measured from the data, none assumed here):
+**What P1-D inspects before it freezes the protocol: development partition only** (`row_id` 0 to 10,499,999 of the file downloaded in P1-A; all measured, none assumed here):
 
-1. Class balance across the whole development partition.
-2. Class balance in the official test block (the last 500,000 rows).
-3. Class balance across several row-order blocks of the file (the block size is fixed in P1-E).
-4. Feature means across the same blocks.
+1. **Predefined blocks.** The development partition is divided in file order into **21 contiguous blocks of 500,000 rows** (block *k* = `row_id` 500,000·*k* to 500,000·*k* + 499,999, for *k* = 0 to 20; 21 × 500,000 = 10,500,000, **Calculated**). The blocks are fixed here, before any data is read.
+2. **Class balance:** the positive rate of the whole development partition and of each block.
+3. **Feature means:** the mean of each of the 28 features over the development partition and in each block.
 
-The threshold for calling a difference "large" is written down in P1-E **before** the comparison is looked at, so it is not chosen after seeing the result.
+**Not inspected:** the official test block (`row_id` 10,500,000 to 10,999,999). Its labels, feature values and any statistic of them are not computed or viewed when choosing the validation method, the stratification or the seed.
 
-**How to read the result.** A large difference between the development partition and the test block, beyond what sampling noise explains, may indicate an ordering effect in the file or a distribution shift between the test block and the rest. The same applies to a trend across the row-order blocks.
+**Threshold, fixed before the data is examined (Proposed; frozen in the P1-D specification before any data is loaded, and not changed after the data is seen).** The question is whether the file order is random, so the test is against sampling noise under random order:
 
-**Limit of stratifying by label.** Stratification by label alone fixes only the class proportions in the validation sample. It cannot repair a difference in feature distributions. If P1-E finds such a shift, neither an unstratified nor a label-stratified random validation sample would resemble the test block, and other selection methods (for example the contiguous block in the table above) would have to be weighed.
+- **Class balance.** For each block, z = (p_block − p_dev) / sqrt(p_dev (1 − p_dev) / 500,000 × 20/21), where p_dev is the development positive rate and 20/21 is the finite-population correction. A block is **flagged** if |z| > 4.
+- **Feature means.** For each block and feature, z = (m_block − m_dev) / (s_dev / sqrt(500,000) × sqrt(20/21)), with the development mean m_dev and standard deviation s_dev. A pair is **flagged** if |z| > 4.5.
+- **False-alarm rate under random order** (**Calculated**, approximate, treating the tests as independent): P(|Z| > 4) = 6.3 × 10^-5, so about 0.13% that any of the 21 class-balance tests is flagged by chance; P(|Z| > 4.5) = 6.8 × 10^-6, so about 0.40% for the 21 × 28 = 588 feature tests.
 
-**Decision.** The final validation selection method, including whether to stratify, is left to **P1-D**, after the P1-E investigation.
+**How to read the result.**
+
+- **No flag:** no row-order drift was detected under the predefined thresholds. This does not prove that the row order is random or that distribution shift is absent. The provisional proposal (an unstratified seeded random sample) then stands unless P1-D records another reason to change it.
+- **Any flag:** the result provides evidence of a possible row-order effect. P1-D records the affected blocks and features and investigates before selecting the validation method, then chooses among the methods in the table above and states why. The investigation and the choice use the development partition only and do **not** look at the test block.
+
+**Limit of stratifying by label.** Stratification by label alone fixes only the class proportions in the validation sample. It cannot repair a difference in feature distributions. If P1-D finds feature drift across the development blocks, a random validation sample (stratified or not) averages over that drift, and other selection methods (for example the contiguous block in the table above) have to be weighed.
+
+**Decision and sequence.** This follows the order in ROADMAP.md: P1-A downloads the file (after owner approval) and records its checksum and row and column counts; **P1-D** runs the development-only inspection above against the predefined blocks and thresholds, then **freezes the validation protocol** (selection method, whether to stratify, seed and the resulting index files) in its specification; **P1-E** implements that frozen protocol, produces the published dataset statistics, and does not reopen the decision. The last 500,000 rows stay sealed until final model evaluation (section 5).
 
 ## 5. Leakage prevention (Proposed rules)
 
@@ -109,6 +117,7 @@ The threshold for calling a difference "large" is written down in P1-E **before*
 5. The test set is scored once per final model, after all choices are frozen. Its results are labelled as test results.
 6. Index files are checked for exact sizes, sortedness, no duplicates, and an empty intersection between every pair of partitions, before any training.
 7. The processed test array is written once and not opened by training code. Later tests assert that no code path computes a statistic over test rows.
+8. **Sealed test partition.** The last 500,000 rows stay sealed until final model evaluation. Before then, the only operations on them are the whole-file row count and checksum (P1-A) and their conversion to the stored format with training-derived transforms (P1-E). No label count, class balance, feature statistic, plot or sample of test rows is computed or viewed. The dataset statistics published in P1-E cover the development partition only.
 
 ## 6. Storage calculations
 
@@ -226,7 +235,7 @@ The file format for shards (NumPy arrays or TFRecord) is left open for P1-D.
 
 - **The decompressed CSV size is unknown.** Only an estimate range (2.9 to 8.6 GB) exists, and it is not a measurement.
 - **The unit of UCI's "2.6 GB" is unclear.** The secondary sources point to a binary size of about 2.62 GiB. The size of the `higgs.zip` that UCI serves is unverified.
-- **Row order and shuffling are unknown.** The test block is "the last 500,000", and whether earlier rows resemble it is not known.
+- **Row order and shuffling are unknown.** The test block is "the last 500,000", and whether earlier rows resemble it is not known. By design it stays unknown until final evaluation, because the test block is sealed (section 5, rule 8); P1-D checks for drift within the development partition only.
 - **The header row and delimiter are unverified** ([FEATURE_SCHEMA.md](FEATURE_SCHEMA.md) section 8). The row-index protocol is defined to survive a header.
 - **The paper's 53% positive rate is the paper's statement,** not a measured value. The paper's test set is not confirmed to be the same rows as the UCI test set.
 - **The pandas 2x to 3x peak, the Adam factor of 3 and the format overhead are assumptions.** None was measured.

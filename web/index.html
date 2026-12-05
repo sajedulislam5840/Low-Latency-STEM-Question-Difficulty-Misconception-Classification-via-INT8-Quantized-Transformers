@@ -63,7 +63,7 @@
         <li><span class="badge badge-pending">Pending</span> nothing has been produced yet</li>
         <li><span class="badge badge-planned">Planned</span> intended, not yet produced or verified</li>
         <li><span class="badge badge-derived">Derived</span> arithmetic from stated inputs</li>
-        <li><span class="badge badge-reference">Reference</span> quoted from another project</li>
+        <li><span class="badge badge-reference">Reference</span> quoted from another project or source; dataset facts carry the label <em>Source-reported</em></li>
         <li><span class="badge badge-estimated">Estimate</span> computed, not directly measured</li>
         <li><span class="badge badge-measured">Measured</span> produced by this project's own experiment</li>
       </ul>
@@ -116,25 +116,76 @@
     <!-- 02 ------------------------------------------------------------ -->
     <section id="dataset" class="panel" aria-labelledby="dataset-h">
       <header class="panel-head"><span class="panel-no" aria-hidden="true">02</span><h2 id="dataset-h">Dataset explorer</h2></header>
-      <p class="lead">The study plans to use HIGGS, a binary classification dataset of simulated particle-collision events. <strong>The dataset has not been downloaded</strong> and its provenance has not been verified.</p>
+      <p class="lead">HIGGS is the selected research dataset: a binary classification dataset of simulated particle-collision events. <strong>Its provenance, licence and column schema have been verified from the published sources.</strong> <strong>The dataset has not been downloaded</strong> and has not been used in any experiment: no dataset statistic has been measured and no preprocessing has been run.</p>
 
       <div class="grid grid-2">
         <article class="card">
-          <h3>Planned dataset facts</h3>
+          <h3>Verified dataset facts</h3>
           <dl class="facts" id="dataset-facts">
-            <div><dt>Name</dt><dd>HIGGS</dd></div>
-            <div><dt>Samples</dt><dd class="mono">about 11,000,000 <span class="badge badge-planned">Planned</span></dd></div>
-            <div><dt>Input features</dt><dd class="mono">28 numerical <span class="badge badge-planned">Planned</span></dd></div>
-            <div><dt>Task</dt><dd>Binary classification <span class="badge badge-planned">Planned</span></dd></div>
-            <div><dt>Source and licence</dt><dd><span class="badge badge-pending">Pending</span> verified in sub-phase P1-A</dd></div>
-            <div><dt>Train / validation / test split</dt><dd><span class="badge badge-pending">Pending</span> fixed in P1-D</dd></div>
+            <div><dt>Dataset</dt><dd>HIGGS</dd></div>
+            <div><dt>UCI ID</dt><dd class="mono">280</dd></div>
+            <div><dt>DOI</dt><dd class="mono"><a href="https://doi.org/10.24432/C5V312">10.24432/C5V312</a></dd></div>
+            <div><dt>Samples</dt><dd class="mono">11,000,000 <span class="badge badge-reference">Source-reported</span></dd></div>
+            <div><dt>Input features</dt><dd class="mono">28 <span class="badge badge-reference">Source-reported</span></dd></div>
+            <div><dt>Feature groups</dt><dd class="mono">21 low-level + 7 high-level <span class="badge badge-reference">Source-reported</span></dd></div>
+            <div><dt>Classes</dt><dd>Signal and background (binary)</dd></div>
+            <div><dt>Label</dt><dd class="mono">1 = signal, 0 = background</dd></div>
+            <div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, as stated by UCI</dd></div>
+            <div><dt>Download</dt><dd><span class="badge badge-pending">Pending</span> not downloaded; needs owner approval</dd></div>
           </dl>
-          <p class="muted">These figures are the plan, not a verification. Counts will be written by a script that reads the data (P1-E).</p>
+          <p class="muted">Counts are as reported by the source, not measured here. They are checked against the file after download (P1-A, P1-E).</p>
+          <p class="muted">Sources: <a href="https://archive.ics.uci.edu/dataset/280/higgs">UCI dataset page</a> · <a href="https://doi.org/10.24432/C5V312">dataset DOI</a> · <a href="https://doi.org/10.1038/ncomms5308">original paper</a> (Baldi, Sadowski and Whiteson, 2014).</p>
         </article>
         <article class="card">
           <h3>Why this dataset</h3>
-          <p>A large, real scientific dataset gives the networks a meaningful task and lets model size vary without the data becoming the limit. The study is about the hardware, not about a better classifier: accuracy is reported so the networks are shown to be meaningful, and it is not the goal.</p>
+          <p>A large, real scientific dataset is meant to give the networks a meaningful task and to let model size vary without the data becoming the limit. The study is about the hardware, not about a better classifier: accuracy will be reported to show the networks are meaningful, and it is not the goal.</p>
           <p class="muted">Nothing is downloaded by this site or by the repository. Raw data never goes into Git.</p>
+          <h3>Documentation</h3>
+          <ul class="plain" id="dataset-docs">
+            <li><a href="https://github.com/sajedulislam5840/riscv-int8-benchmark/blob/main/docs/DATASET.md">DATASET.md</a>: provenance, citations and licence</li>
+            <li><a href="https://github.com/sajedulislam5840/riscv-int8-benchmark/blob/main/docs/FEATURE_SCHEMA.md">FEATURE_SCHEMA.md</a>: the 28 features in file order and the label</li>
+            <li><a href="https://github.com/sajedulislam5840/riscv-int8-benchmark/blob/main/docs/DATA_PARTITION_AND_RESOURCES.md">DATA_PARTITION_AND_RESOURCES.md</a>: partition convention, storage and memory</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grid grid-2" id="dataset-partition">
+        <article class="card">
+          <h3>Proposed partition <span class="badge badge-planned">Provisional</span></h3>
+          <p><strong>Provisional — final protocol pending P1-D.</strong></p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Provisional partition of the 11,000,000 rows">
+            <table id="partition-table">
+              <caption>Row numbers are zero-based positions in file order. No partition file exists.</caption>
+              <thead><tr><th scope="col">Partition</th><th scope="col">Rows</th><th scope="col">Taken from</th></tr></thead>
+              <tbody>
+                <tr><td>Training</td><td class="num">10,000,000</td><td>Development rows not chosen for validation</td></tr>
+                <tr><td>Validation</td><td class="num">500,000</td><td>Chosen from rows 0 to 10,499,999; method not final</td></tr>
+                <tr><td>Official test</td><td class="num">500,000</td><td>Rows 10,500,000 to 10,999,999</td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td class="num">11,000,000</td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <ul class="plain">
+            <li>UCI reserves the last 500,000 examples as the test set. It names no validation set.</li>
+            <li>Validation selection has not been finalized. Whether to stratify is not decided. Sequence: P1-A downloads the file after owner approval; P1-D inspects class balance and feature means only within the 10,500,000 development rows, in 21 predefined blocks against thresholds fixed in advance, then freezes the validation protocol; P1-E implements that protocol without reopening it.</li>
+            <li>The last 500,000 rows stay sealed until final model evaluation: none of their labels or feature statistics is used to choose the validation method, stratification or seed.</li>
+            <li>No training, validation or test file has been created.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Storage figures</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Storage figures, derived and estimated">
+            <table id="storage-table">
+              <caption>Decimal units (1 GB = 10<sup>9</sup> bytes). None of these is measured.</caption>
+              <thead><tr><th scope="col">Quantity</th><th scope="col">Size</th><th scope="col">Basis</th></tr></thead>
+              <tbody>
+                <tr><td>Float32 features, all rows</td><td class="mono">1.232&nbsp;GB</td><td><span class="badge badge-derived">Derived</span> 11,000,000 × 28 × 4 bytes</td></tr>
+                <tr><td>Float32 features + labels, all rows</td><td class="mono">1.276&nbsp;GB</td><td><span class="badge badge-derived">Derived</span> 11,000,000 × 29 × 4 bytes</td></tr>
+                <tr><td>Decompressed CSV</td><td class="mono">2.87–8.61&nbsp;GB</td><td><span class="badge badge-estimated">Estimate</span> assumes 8 to 26 bytes per value; the source publishes no size</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted">Real sizes are recorded after the download. Memory estimates and the Colab plan are in <a href="https://github.com/sajedulislam5840/riscv-int8-benchmark/blob/main/docs/DATA_PARTITION_AND_RESOURCES.md">DATA_PARTITION_AND_RESOURCES.md</a>.</p>
         </article>
       </div>
 
