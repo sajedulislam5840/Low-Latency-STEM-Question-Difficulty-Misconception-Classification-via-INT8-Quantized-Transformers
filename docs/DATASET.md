@@ -1,6 +1,6 @@
 # HIGGS dataset: provenance
 
-**Scope of this file (Push 01 of P1-A).** Source, creators, citations, licence and official download location only. Everything measured or specified about the data is listed in section 9 as **pending**. Nothing has been downloaded; no dataset file exists in this repository and raw data will never be committed to it.
+**Scope of this file (Push 01 of P1-A).** Source, creators, citations, licence and official download location only. The column schema lives in [FEATURE_SCHEMA.md](FEATURE_SCHEMA.md) (Push 02). Everything else measured or specified about the data is listed in section 9 as **pending**. Nothing has been downloaded; no dataset file exists in this repository and raw data will never be committed to it.
 
 **Verification date:** 4 December 2026 (UTC). Sources were read on that date; pages can change afterwards.
 
@@ -88,7 +88,7 @@ Reports and the website from this project cite the dataset using the dataset cit
 
 | Item | Status |
 |---|---|
-| Feature schema (names, order, types, label definition) | **Pending** |
+| Feature schema (names, order, label definition) | **Documented from the sources in [FEATURE_SCHEMA.md](FEATURE_SCHEMA.md) (Push 02), not yet checked against the data file.** Per-feature types, the header row and the numeric encodings stay unverified there |
 | Dataset partition protocol (train, validation, test) | **Pending** |
 | Storage and RAM requirements | **Pending** |
 | Preprocessing specification | **Pending** |

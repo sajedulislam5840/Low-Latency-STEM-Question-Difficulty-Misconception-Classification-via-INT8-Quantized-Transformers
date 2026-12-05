@@ -79,7 +79,7 @@ Verified on 4 December 2026 (UTC) in P1-A Push 01. Full detail, limitations and 
 
 **Paper citation (separate work):** Baldi, P., Sadowski, P., & Whiteson, D. (2014). Searching for exotic particles in high-energy physics with deep learning. *Nature Communications*, 5, 4308. https://doi.org/10.1038/ncomms5308 (arXiv:1402.4735).
 
-Source-declared, not measured: 11,000,000 instances and 28 features. Feature schema, partition protocol, storage and RAM needs, preprocessing, download integrity and measured statistics are **pending** and will be recorded in later P1-A pushes. The licence of the paper itself was not verified.
+Source-declared, not measured: 11,000,000 instances and 28 features. The feature order and class label (1 signal, 0 background) are documented from the UCI page and the paper in [FEATURE_SCHEMA.md](FEATURE_SCHEMA.md) and `schemas/higgs-feature-schema.json` (Push 02, read 5 December 2026); they have not been checked against the data file. Partition protocol, storage and RAM needs, preprocessing, download integrity and measured statistics are **pending** and will be recorded in later P1-A pushes. The licence of the paper itself was not verified.
 
 ## 5. Planned software (versions recorded when first used)
 

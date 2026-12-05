@@ -1,0 +1,806 @@
+{
+  "$comment": "Machine-readable HIGGS feature schema. Facts come from the sources listed below; fields ending in _status say how well each is supported. Position numbering is explicit in 'indexing'. No dataset file was read to produce this.",
+  "schema_version": "1.0.0",
+  "dataset": {
+    "id": "higgs",
+    "name": "HIGGS",
+    "uci_id": 280,
+    "doi": "10.24432/C5V312",
+    "provenance_doc": "docs/DATASET.md"
+  },
+  "indexing": {
+    "csv_position": "one-based; the label is csv_position 1 and the features are csv_position 2 to 29",
+    "csv_index_0based": "zero-based; the label is 0 and the features are 1 to 28",
+    "feature_index": "one-based position among the 28 input features, in file order (project-defined numbering)",
+    "order": "file order exactly as listed by UCI; never sorted"
+  },
+  "csv": {
+    "column_count": 29,
+    "header_row": {
+      "present": null,
+      "status": "unverified",
+      "note": "UCI documentation does not mention a header row. To be checked on the downloaded file in a later push; none is assumed."
+    },
+    "delimiter": {
+      "value": ",",
+      "status": "implied by the .csv file name; not stated in the UCI text"
+    }
+  },
+  "counts": {
+    "csv_columns": 29,
+    "labels": 1,
+    "features": 28,
+    "low_level_features": 21,
+    "high_level_features": 7
+  },
+  "label": {
+    "id": "label",
+    "csv_position": 1,
+    "csv_index_0based": 0,
+    "dtype": "binary",
+    "values": [
+      {
+        "value": 1,
+        "meaning": "signal (a process that produces Higgs bosons)"
+      },
+      {
+        "value": 0,
+        "meaning": "background (a process that does not)"
+      }
+    ],
+    "status": "officially_documented",
+    "sources": [
+      "uci_higgs_page"
+    ]
+  },
+  "groups": [
+    {
+      "id": "low_level",
+      "feature_index_first": 1,
+      "feature_index_last": 21,
+      "count": 21,
+      "description": "Kinematic properties measured by the (simulated) particle detectors. Source: UCI."
+    },
+    {
+      "id": "high_level",
+      "feature_index_first": 22,
+      "feature_index_last": 28,
+      "count": 7,
+      "description": "Functions of the 21 low-level features, derived by physicists. Source: UCI."
+    }
+  ],
+  "missing_values": {
+    "statement": "no missing values",
+    "status": "source_declared_not_measured",
+    "sources": [
+      "uci_higgs_page"
+    ]
+  },
+  "features": [
+    {
+      "feature_index": 1,
+      "csv_position": 2,
+      "csv_index_0based": 1,
+      "id": "lepton_pt",
+      "id_status": "project_defined",
+      "official_name": "lepton pT",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Transverse momentum of the single observed lepton (an electron or a muon).",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 2,
+      "csv_position": 3,
+      "csv_index_0based": 2,
+      "id": "lepton_eta",
+      "id_status": "project_defined",
+      "official_name": "lepton eta",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Pseudorapidity of the lepton. The paper describes particle momentum as pT plus two angles, with pseudorapidity used at hadron colliders; it gives no per-feature definition.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 3,
+      "csv_position": 4,
+      "csv_index_0based": 3,
+      "id": "lepton_phi",
+      "id_status": "project_defined",
+      "official_name": "lepton phi",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Azimuthal angle of the lepton. The paper gives no per-feature definition.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 4,
+      "csv_position": 5,
+      "csv_index_0based": 4,
+      "id": "missing_energy_magnitude",
+      "id_status": "project_defined",
+      "official_name": "missing energy magnitude",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Magnitude of the missing transverse momentum (the paper's term). UCI calls it 'missing energy magnitude'.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 5,
+      "csv_position": 6,
+      "csv_index_0based": 5,
+      "id": "missing_energy_phi",
+      "id_status": "project_defined",
+      "official_name": "missing energy phi",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Azimuthal angle of the missing transverse momentum. The paper text read for this verification shows no angle for it.",
+      "meaning_status": "name_only",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page"
+      ]
+    },
+    {
+      "feature_index": 6,
+      "csv_position": 7,
+      "csv_index_0based": 6,
+      "id": "jet1_pt",
+      "id_status": "project_defined",
+      "official_name": "jet 1 pt",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Transverse momentum of jet 1. Whether jets are ordered by pT is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 7,
+      "csv_position": 8,
+      "csv_index_0based": 7,
+      "id": "jet1_eta",
+      "id_status": "project_defined",
+      "official_name": "jet 1 eta",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Pseudorapidity of jet 1. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 8,
+      "csv_position": 9,
+      "csv_index_0based": 8,
+      "id": "jet1_phi",
+      "id_status": "project_defined",
+      "official_name": "jet 1 phi",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Azimuthal angle of jet 1. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 9,
+      "csv_position": 10,
+      "csv_index_0based": 9,
+      "id": "jet1_btag",
+      "id_status": "project_defined",
+      "official_name": "jet 1 b-tag",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "b-tagging information for jet 1: whether the jet is consistent with originating from a b-quark. The numeric encoding is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 10,
+      "csv_position": 11,
+      "csv_index_0based": 10,
+      "id": "jet2_pt",
+      "id_status": "project_defined",
+      "official_name": "jet 2 pt",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Transverse momentum of jet 2. Whether jets are ordered by pT is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 11,
+      "csv_position": 12,
+      "csv_index_0based": 11,
+      "id": "jet2_eta",
+      "id_status": "project_defined",
+      "official_name": "jet 2 eta",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Pseudorapidity of jet 2. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 12,
+      "csv_position": 13,
+      "csv_index_0based": 12,
+      "id": "jet2_phi",
+      "id_status": "project_defined",
+      "official_name": "jet 2 phi",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Azimuthal angle of jet 2. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 13,
+      "csv_position": 14,
+      "csv_index_0based": 13,
+      "id": "jet2_btag",
+      "id_status": "project_defined",
+      "official_name": "jet 2 b-tag",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "b-tagging information for jet 2: whether the jet is consistent with originating from a b-quark. The numeric encoding is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 14,
+      "csv_position": 15,
+      "csv_index_0based": 14,
+      "id": "jet3_pt",
+      "id_status": "project_defined",
+      "official_name": "jet 3 pt",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Transverse momentum of jet 3. Whether jets are ordered by pT is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 15,
+      "csv_position": 16,
+      "csv_index_0based": 15,
+      "id": "jet3_eta",
+      "id_status": "project_defined",
+      "official_name": "jet 3 eta",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Pseudorapidity of jet 3. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 16,
+      "csv_position": 17,
+      "csv_index_0based": 16,
+      "id": "jet3_phi",
+      "id_status": "project_defined",
+      "official_name": "jet 3 phi",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Azimuthal angle of jet 3. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 17,
+      "csv_position": 18,
+      "csv_index_0based": 17,
+      "id": "jet3_btag",
+      "id_status": "project_defined",
+      "official_name": "jet 3 b-tag",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "b-tagging information for jet 3: whether the jet is consistent with originating from a b-quark. The numeric encoding is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 18,
+      "csv_position": 19,
+      "csv_index_0based": 18,
+      "id": "jet4_pt",
+      "id_status": "project_defined",
+      "official_name": "jet 4 pt",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Transverse momentum of jet 4. Whether jets are ordered by pT is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 19,
+      "csv_position": 20,
+      "csv_index_0based": 19,
+      "id": "jet4_eta",
+      "id_status": "project_defined",
+      "official_name": "jet 4 eta",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Pseudorapidity of jet 4. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "not_applicable",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 20,
+      "csv_position": 21,
+      "csv_index_0based": 20,
+      "id": "jet4_phi",
+      "id_status": "project_defined",
+      "official_name": "jet 4 phi",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Azimuthal angle of jet 4. No per-feature definition in the paper.",
+      "meaning_status": "paper_general",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms"
+      ]
+    },
+    {
+      "feature_index": 21,
+      "csv_position": 22,
+      "csv_index_0based": 21,
+      "id": "jet4_btag",
+      "id_status": "project_defined",
+      "official_name": "jet 4 b-tag",
+      "name_status": "officially_documented",
+      "group": "low_level",
+      "group_status": "officially_documented",
+      "kind": "detector_level",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "b-tagging information for jet 4: whether the jet is consistent with originating from a b-quark. The numeric encoding is not stated in the sources read.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": null,
+      "unit_status": "unverified",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 22,
+      "csv_position": 23,
+      "csv_index_0based": 22,
+      "id": "m_jj",
+      "id_status": "project_defined",
+      "official_name": "m_jj",
+      "name_status": "officially_documented",
+      "group": "high_level",
+      "group_status": "officially_documented",
+      "kind": "derived",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Derived from the 21 low-level features (UCI). Invariant mass of two jets (the paper uses it for the hadronic W). Which two jets is not stated.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 23,
+      "csv_position": 24,
+      "csv_index_0based": 23,
+      "id": "m_jjj",
+      "id_status": "project_defined",
+      "official_name": "m_jjj",
+      "name_status": "officially_documented",
+      "group": "high_level",
+      "group_status": "officially_documented",
+      "kind": "derived",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Derived from the 21 low-level features (UCI). Invariant mass of three jets. The paper shows its distribution but does not define which jets are combined.",
+      "meaning_status": "name_only",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 24,
+      "csv_position": 25,
+      "csv_index_0based": 24,
+      "id": "m_lv",
+      "id_status": "project_defined",
+      "official_name": "m_lv",
+      "name_status": "officially_documented",
+      "group": "high_level",
+      "group_status": "officially_documented",
+      "kind": "derived",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Derived from the 21 low-level features (UCI). Invariant mass of the lepton and the reconstructed neutrino (the leptonic W). The neutrino rapidity is chosen so the mass is closest to 80.4 GeV.",
+      "meaning_status": "paper_stated",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 25,
+      "csv_position": 26,
+      "csv_index_0based": 25,
+      "id": "m_jlv",
+      "id_status": "project_defined",
+      "official_name": "m_jlv",
+      "name_status": "officially_documented",
+      "group": "high_level",
+      "group_status": "officially_documented",
+      "kind": "derived",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Derived from the 21 low-level features (UCI). The feature name suggests an invariant-mass quantity involving a jet, the lepton and the neutrino. Paper-supported context: the paper presents the high-level features as invariant masses in GeV, and reports that the top-quark decay t to W b gives a peak at the top-quark mass in the quantity it labels m_jlν (matched to this feature by name). Exact construction (unverified): which jet is used and how the three objects are combined are not stated in the sources read.",
+      "meaning_status": "paper_contextual",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_nature_comms",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 26,
+      "csv_position": 27,
+      "csv_index_0based": 26,
+      "id": "m_bb",
+      "id_status": "project_defined",
+      "official_name": "m_bb",
+      "name_status": "officially_documented",
+      "group": "high_level",
+      "group_status": "officially_documented",
+      "kind": "derived",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Derived from the 21 low-level features (UCI). The feature name suggests an invariant-mass quantity involving a pair of b-quark jets. Paper-supported context: the paper presents the high-level features as invariant masses in GeV, and expects a peak at the light-Higgs mass for the signal decay of the light Higgs to a b-quark pair. Exact construction (unverified): whether it uses one specific b-jet pair, and which jets form it, are not stated in the sources read.",
+      "meaning_status": "paper_contextual",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 27,
+      "csv_position": 28,
+      "csv_index_0based": 27,
+      "id": "m_wbb",
+      "id_status": "project_defined",
+      "official_name": "m_wbb",
+      "name_status": "officially_documented",
+      "group": "high_level",
+      "group_status": "officially_documented",
+      "kind": "derived",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Derived from the 21 low-level features (UCI). The feature name suggests an invariant-mass quantity involving a W boson and the b-quark pair. Paper-supported context: the paper presents the high-level features as invariant masses in GeV, and states that the charged Higgs decays to a W and the light Higgs (which decays to a b-quark pair), with a peak expected at the charged-Higgs mass for signal. Exact construction (unverified): how the W and the b-jet pair are combined is not stated in the sources read.",
+      "meaning_status": "paper_contextual",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_arxiv"
+      ]
+    },
+    {
+      "feature_index": 28,
+      "csv_position": 29,
+      "csv_index_0based": 28,
+      "id": "m_wwbb",
+      "id_status": "project_defined",
+      "official_name": "m_wwbb",
+      "name_status": "officially_documented",
+      "group": "high_level",
+      "group_status": "officially_documented",
+      "kind": "derived",
+      "measured_or_derived_status": "officially_documented",
+      "meaning": "Derived from the 21 low-level features (UCI). The feature name suggests an invariant-mass quantity involving two W bosons and the b-quark pair. Paper-supported context: the paper presents the high-level features as invariant masses in GeV, and states that the neutral heavy Higgs decays to a W and the charged Higgs, with a peak expected at the neutral-Higgs mass for signal. Exact construction (unverified): how the two W bosons and the b-jet pair are combined is not stated in the sources read.",
+      "meaning_status": "paper_contextual",
+      "dtype": "real",
+      "dtype_status": "officially_documented_dataset_level",
+      "unit": "GeV",
+      "unit_status": "paper_stated",
+      "position_status": "officially_documented",
+      "sources": [
+        "uci_higgs_page",
+        "baldi_2014_arxiv"
+      ]
+    }
+  ],
+  "status_vocabulary": {
+    "officially_documented": "stated by the UCI page",
+    "officially_documented_dataset_level": "stated by UCI for the dataset as a whole (feature type Real), not per feature",
+    "paper_stated": "stated in the original paper",
+    "paper_contextual": "the paper gives relevant physical interpretation or particle-decay context, but does not explicitly define the exact feature construction",
+    "paper_general": "follows from the paper's general description of momentum coordinates; the paper gives no per-feature definition",
+    "name_only": "only the name is documented; no meaning could be verified",
+    "project_defined": "identifier chosen by this project for stable machine use",
+    "source_declared_not_measured": "declared by the source, not checked against the data here",
+    "not_applicable": "a dimensionless quantity or no unit applies",
+    "unverified": "not established by the sources read"
+  },
+  "unverified_items": [
+    "whether the CSV has a header row",
+    "units of the phi angles (radians are likely but not stated)",
+    "numeric encoding of the b-tag features",
+    "which jets enter m_jj, m_jjj, m_jlv and m_bb",
+    "whether jets are ordered by pT",
+    "the value ranges and numeric precision of every feature",
+    "the absence of missing values in the actual file"
+  ],
+  "sources": {
+    "uci_higgs_page": {
+      "title": "HIGGS, UCI Machine Learning Repository (dataset 280)",
+      "url": "https://archive.ics.uci.edu/dataset/280/higgs",
+      "retrieved": "2026-12-05",
+      "used_for": "label definition, column order, feature names, 21 + 7 grouping, no-missing-values statement"
+    },
+    "baldi_2014_nature_comms": {
+      "title": "Searching for exotic particles in high-energy physics with deep learning (Nature Communications 5, 4308)",
+      "url": "https://doi.org/10.1038/ncomms5308",
+      "retrieved": "2026-12-05",
+      "used_for": "scientific meaning, units, processes (read as extracted web text; some symbols were garbled)"
+    },
+    "baldi_2014_arxiv": {
+      "title": "arXiv:1402.4735, preprint of the same paper",
+      "url": "https://arxiv.org/abs/1402.4735",
+      "retrieved": "2026-12-05",
+      "used_for": "high-level mass quantities and units (read as extracted text)"
+    }
+  }
+}

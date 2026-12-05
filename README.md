@@ -179,7 +179,7 @@ Under H4, the unit gains in estimated time for a given model only if its cycle s
 
 ## 5. Dataset and training plan
 
-**Dataset: HIGGS.** A binary classification dataset of simulated particle-collision events, about 11 million samples with 28 features each. The source, licence, exact schema and recommended train/test convention will be **verified in sub-phase P1-A before anything is downloaded**. Source, creator, citations and licence terms are recorded in [docs/DATASET.md](docs/DATASET.md); the schema and train/test convention are still pending. Nothing has been downloaded yet.
+**Dataset: HIGGS.** A binary classification dataset of simulated particle-collision events, about 11 million samples with 28 features each. The source, licence, exact schema and recommended train/test convention will be **verified in sub-phase P1-A before anything is downloaded**. Source, creator, citations and licence terms are recorded in [docs/DATASET.md](docs/DATASET.md) and the column schema in [docs/FEATURE_SCHEMA.md](docs/FEATURE_SCHEMA.md); the train/test convention is still pending. Nothing has been downloaded yet.
 
 **Model: multi-layer perceptron** (fully connected layers with ReLU), built in TensorFlow/Keras. Three sizes are proposed in [section 7](#7-provisional-mlp-architectures).
 
